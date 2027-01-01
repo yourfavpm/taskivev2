@@ -7,18 +7,23 @@ export const runtime = 'nodejs';
 async function loadInvoice(ctx: Awaited<ReturnType<typeof getAdminContext>>, id: string) {
   if (!ctx) return null;
   const { data } = await ctx.db.from('contract_invoices')
-    .select('*, contracts(client_name,client_email,title,contract_value,notes), contract_milestones(name,description)')
+    .select('*, contracts(client_name,client_email,enquiry_id,title,contract_value,notes), contract_milestones(name,description)')
     .eq('id', id).maybeSingle();
   if (!data) return null;
   const contract = Array.isArray(data.contracts) ? data.contracts[0] : data.contracts;
   const milestone = Array.isArray(data.contract_milestones) ? data.contract_milestones[0] : data.contract_milestones;
   if (!contract || !milestone) return null;
+  let clientEmail = contract.client_email;
+  if (!clientEmail && contract.enquiry_id) {
+    const { data: enquiry } = await ctx.db.from('enquiries').select('email').eq('id', contract.enquiry_id).maybeSingle();
+    clientEmail = enquiry?.email ?? null;
+  }
   const pdf: InvoicePdfData = {
     invoiceNumber: data.invoice_number,
     issueDate: data.issue_date,
     dueDate: data.due_date,
     clientName: contract.client_name,
-    clientEmail: contract.client_email,
+    clientEmail,
     companyName: contract.client_name,
     contractTitle: contract.title,
     milestoneName: milestone.name,

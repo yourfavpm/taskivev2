@@ -18,7 +18,7 @@ const relationships: Record<ServiceSlug, { services: ServiceSlug[]; work: string
   },
   "custom-software-engineering": {
     services: ["product-technology-strategy", "enterprise-integrations", "ai-automation"],
-    work: ["skeduley", "opsly-hr", "eduplan360", "kemuko"],
+    work: ["skeduley", "opsly-hr", "eduplan360", "kongila"],
   },
   "platform-modernization": {
     services: ["product-technology-strategy", "custom-software-engineering", "enterprise-integrations"],

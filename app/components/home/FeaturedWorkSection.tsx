@@ -35,19 +35,19 @@ const projects = [
     layout: "support",
   },
   {
-    name: "Kemuko",
-    focus: "Consumer product · Early access",
-    description: "A consumer product with an early-access growth model.",
-    status: "Early access",
-    href: "/work/kemuko",
-    image: "/images/website-assets/jakub-zerdzicki-zXA0jx1vrVk-unsplash.jpg",
-    alt: "Digital work dashboards",
+    name: "Kongila",
+    focus: "Talent operations · Product engineering",
+    description: "A live talent operations platform built around flexible ways to build and manage teams.",
+    status: "Live in production",
+    href: "/work/kongila",
+    image: "/images/kongila-product.png",
+    alt: "Kongila talent operations product interface",
     layout: "wide",
   },
 ];
 
 export default async function FeaturedWorkSection() {
-  const managed = await getCmsRecords<CaseStudy & {featuredImage?:string;imageAlt?:string}>('case_study');
+  const managed = (await getCmsRecords<CaseStudy & {featuredImage?:string;imageAlt?:string}>('case_study')).filter((row) => !['kemuko', 'kongila'].includes(row.slug));
   const bySlug = new Map(managed.map((row)=>[row.slug,row]));
   const currentProjects = projects.flatMap((project)=>{
     const slug=project.href.split('/').pop()??'';const row=bySlug.get(slug);

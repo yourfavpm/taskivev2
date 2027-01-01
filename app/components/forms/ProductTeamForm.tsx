@@ -70,7 +70,7 @@ export default function ProductTeamForm() {
             onChange={(e) => form.setValue('fullName', e.target.value)} {...bind('fullName')}
           />
           <TextInput
-            id="email" type="email" label={productTeamLabels.email} autoComplete="email"
+            id="email" type="email" label={productTeamLabels.email} autoComplete="email" required
             onChange={(e) => form.setValue('email', e.target.value)} {...bind('email')}
           />
         </div>

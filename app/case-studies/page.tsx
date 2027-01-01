@@ -5,13 +5,13 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Case studies",
   description:
-    "Selected Taskive engagements in production: Skeduley, Opsly HR, EduPlan360, Kemuko and a confidential build.",
+    "Selected Taskive engagements: Skeduley, Opsly HR, EduPlan360 and Kongila.",
   alternates: { canonical: "/work" },
   openGraph: {
     url: `${site.url}/work`,
     title: `Case studies â€” ${site.shortName}`,
     description:
-      "Selected Taskive engagements in production: Skeduley, Opsly HR, EduPlan360, Kemuko and a confidential build.",
+      "Selected Taskive engagements: Skeduley, Opsly HR, EduPlan360 and Kongila.",
   },
 };
 
@@ -72,16 +72,16 @@ export default function CaseStudiesPage() {
               <div className="work-cta"><span className="work-cta-label">View case study</span><span className="work-cta-arrow">â†’</span></div>
             </Link>
 
-            <Link id="kemuko" className="work-row reveal" href="/work/kemuko">
+            <Link id="kongila" className="work-row reveal" href="/work/kongila">
               <div>
                 <div className="work-name-wrap">
                   <span className="work-swatch" style={{ background: "var(--line-strong)" }}></span>
-                  <span className="work-name">Kemuko</span>
+                  <span className="work-name">Kongila</span>
                 </div>
-                <div className="work-tags">CONSUMER Â· GROWTH Â· PRE-LAUNCH</div>
-                <div className="status-live"><span className="dot"></span>Early access</div>
+                <div className="work-tags">TALENT OPERATIONS · PRODUCT ENGINEERING</div>
+                <div className="status-live"><span className="dot"></span>Live in production</div>
               </div>
-              <div className="work-desc">A consumer waitlist product with early-access growth mechanics ahead of a full public launch.</div>
+              <div className="work-desc">A live talent operations platform built around flexible ways to build and manage teams.</div>
               <div className="work-cta"><span className="work-cta-label">View case study</span><span className="work-cta-arrow">â†’</span></div>
             </Link>
 </div>

@@ -17,8 +17,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === "kongila") return { title: "Case study not found", robots: { index: false, follow: false } };
-  const row = await getCmsRecord<CaseStudy>("case_study", slug);
+  if (slug === "kemuko") return { title: "Case study not found", robots: { index: false, follow: false } };
+  const row = slug === "kongila" ? null : await getCmsRecord<CaseStudy>("case_study", slug);
   const caseStudy = cmsData(row, getCaseStudy(slug) as CaseStudy | undefined);
   if (!caseStudy) return { title: "Case study not found", robots: { index: false, follow: false } };
   const path = "/work/" + caseStudy.slug;
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (slug === "kongila") notFound();
-  const row = await getCmsRecord<CaseStudy>("case_study", slug);
+  if (slug === "kemuko") notFound();
+  const row = slug === "kongila" ? null : await getCmsRecord<CaseStudy>("case_study", slug);
   const caseStudy = cmsData(row, getCaseStudy(slug) as CaseStudy | undefined);
 
   if (!caseStudy) {

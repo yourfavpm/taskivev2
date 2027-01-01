@@ -12,20 +12,25 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   if (!ctx) return NextResponse.json({ error: 'Not authorised' }, { status: 401 });
   const { id } = await params;
   const { data, error } = await ctx.db.from('contract_invoices')
-    .select('*, contracts(client_name,client_email,title,contract_value,notes), contract_milestones(name,description)')
+    .select('*, contracts(client_name,client_email,enquiry_id,title,contract_value,notes), contract_milestones(name,description)')
     .eq('id', id).maybeSingle();
   if (error || !data) return NextResponse.json({ error: 'Invoice not found.' }, { status: 404 });
   const contract = Array.isArray(data.contracts) ? data.contracts[0] : data.contracts;
   const milestone = Array.isArray(data.contract_milestones) ? data.contract_milestones[0] : data.contract_milestones;
   if (!contract || !milestone) return NextResponse.json({ error: 'Invoice details are incomplete.' }, { status: 409 });
-  if (!contract.client_email) return NextResponse.json({ error: 'Add the client email to this contract before sending its invoice.' }, { status: 400 });
+  let clientEmail = contract.client_email;
+  if (!clientEmail && contract.enquiry_id) {
+    const { data: enquiry } = await ctx.db.from('enquiries').select('email').eq('id', contract.enquiry_id).maybeSingle();
+    clientEmail = enquiry?.email ?? null;
+  }
+  if (!clientEmail) return NextResponse.json({ error: 'Add the client email to this contract before sending its invoice.' }, { status: 400 });
   if (data.status === 'paid' || data.status === 'void') return NextResponse.json({ error: 'This invoice is already paid or void.' }, { status: 409 });
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return NextResponse.json({ error: 'Invoice email is not configured. Set RESEND_API_KEY on the server.' }, { status: 503 });
 
   const pdf: InvoicePdfData = {
     invoiceNumber: data.invoice_number, issueDate: data.issue_date, dueDate: data.due_date,
-    clientName: contract.client_name, clientEmail: contract.client_email, companyName: contract.client_name,
+    clientName: contract.client_name, clientEmail, companyName: contract.client_name,
     contractTitle: contract.title, milestoneName: milestone.name,
     description: milestone.description || contract.notes || 'Milestone delivery under the agreed contract.',
     currency: data.currency, amount: Number(data.amount), contractValue: Number(contract.contract_value),
@@ -37,8 +42,8 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   try {
     const resend = new Resend(apiKey);
     const { error: sendError } = await resend.emails.send({
-      from: process.env.LEAD_FROM_EMAIL || 'Taskive Tech <info@taskivetech.tech>',
-      to: [contract.client_email],
+      from: process.env.LEAD_FROM_EMAIL || 'Taskive <info@taskive.tech>',
+      to: [clientEmail],
       replyTo: process.env.LEAD_NOTIFICATION_EMAIL || site.email,
       subject: `Invoice ${data.invoice_number} · ${contract.title}`,
       html: contractInvoiceEmail({ clientName: contract.client_name, invoiceNumber: data.invoice_number, contractTitle: contract.title, milestoneName: milestone.name, currency: data.currency, amount: formattedAmount, dueDate: data.due_date }),

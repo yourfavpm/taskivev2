@@ -43,7 +43,7 @@ export default function ContactForm() {
           onChange={(e) => form.setValue('fullName', e.target.value)} {...bind('fullName')}
         />
         <TextInput
-          id="email" type="email" label={contactLabels.email} autoComplete="email"
+          id="email" type="email" label={contactLabels.email} autoComplete="email" required
           onChange={(e) => form.setValue('email', e.target.value)} {...bind('email')}
         />
       </div>

@@ -50,7 +50,7 @@ export default function EngagementForm() {
             onChange={(e) => form.setValue('fullName', e.target.value)} {...bind('fullName')}
           />
           <TextInput
-            id="email" type="email" label={engagementLabels.email} autoComplete="email"
+            id="email" type="email" label={engagementLabels.email} autoComplete="email" required
             onChange={(e) => form.setValue('email', e.target.value)} {...bind('email')}
           />
         </div>

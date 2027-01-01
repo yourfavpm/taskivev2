@@ -22,8 +22,7 @@ const columnOne: Card[] = [
 ];
 
 const columnTwo: Card[] = [
-  { tag: "KEMUKO", kind: "chip", chip: "Early access +240", bars: ["w60", "w40"] },
-  { tag: "KONGILA", kind: "chip", chip: "In development", bars: ["w80", "w60"] },
+  { tag: "KONGILA", kind: "chip", chip: "Live · kongila.com", bars: ["w80", "w60"] },
   { tag: "EDUPLAN360", kind: "graph", heights: [50, 80, 65, 90, 45] },
 ];
 

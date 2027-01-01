@@ -10,12 +10,6 @@ const testimonials = [
     outcome: "Full platform · concept to production",
   },
   {
-    quote: "We didn't need a contractor to execute a spec. We needed a product team that could think alongside us. Taskive put together a dedicated team that's been embedded in our roadmap for over a year now. The consistency, the quality, the direct communication — it's exactly what a scaling company needs without the overhead of building that in-house.",
-    who: "Kemuko Team",
-    role: "Kemuko",
-    outcome: "Outsourced product team · 12+ months",
-  },
-  {
     quote: "Our platform had to serve thousands of users across multiple touchpoints without breaking. Taskive built it to actually perform at that scale — not just function in a demo. The multi-platform experience is seamless, and our clients notice it. We still get compliments on how the product feels.",
     who: "Opsly HR",
     role: "Opsly HR Platform",

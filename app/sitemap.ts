@@ -9,7 +9,7 @@ import type { CmsSeo } from "@/lib/seo";
 const publicCmsRow = (row: { slug: string; status: string; updated_at: string; published_seo: Record<string, unknown> | null; published_data: unknown }) => {
   const data = (row.published_data && typeof row.published_data === "object" ? row.published_data : {}) as Record<string, unknown>;
   const seo = (row.published_seo ?? {}) as CmsSeo;
-  return row.status === "published" && !seo.noIndex && row.slug !== "kongila" && data.confidential !== true && data.isConfidential !== true && String(data.visibility ?? "").toLowerCase() !== "confidential";
+  return row.status === "published" && !seo.noIndex && row.slug !== "kemuko" && data.confidential !== true && data.isConfidential !== true && String(data.visibility ?? "").toLowerCase() !== "confidential";
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -57,9 +57,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...dynamicRows.map((row) => ({ url: `${site.url}${row.path}`, lastModified: new Date(row.updated), changeFrequency: row.changeFrequency, priority: row.priority })),
     ...caseStudies.filter((item) => {
       const cms = managedCaseStudies.find((row) => row.slug === item.slug);
-      return item.slug !== "kongila" && (!cms || publicCmsRow(cms));
+      return item.slug === "kongila" || !cms || publicCmsRow(cms);
     }).map((item) => ({ url: `${site.url}/work/${item.slug}`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.7 })),
-    ...managedCaseStudies.filter(publicCmsRow).filter((row) => !caseStudies.some((item) => item.slug === row.slug)).map((row) => ({ url: `${site.url}/work/${row.slug}`, lastModified: new Date(row.updated_at), changeFrequency: "yearly" as const, priority: 0.7 })),
+    ...managedCaseStudies.filter(publicCmsRow).filter((row) => row.slug !== "kemuko" && !caseStudies.some((item) => item.slug === row.slug)).map((row) => ({ url: `${site.url}/work/${row.slug}`, lastModified: new Date(row.updated_at), changeFrequency: "yearly" as const, priority: 0.7 })),
     ...insightArticles.filter((item) => {
       const cms = managedInsights.find((row) => row.slug === item.slug);
       return !cms || publicCmsRow(cms);

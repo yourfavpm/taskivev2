@@ -8,7 +8,13 @@ export async function GET() {
   if (!ctx) return NextResponse.json({ error: 'Not authorised' }, { status: 401 });
   const { data, error } = await ctx.db.from('contracts').select('*, contract_milestones(*), contract_invoices(*)').order('created_at', { ascending: false }).limit(300);
   if (error) return NextResponse.json({ error: 'Could not load contracts' }, { status: 503 });
-  return NextResponse.json({ contracts: data ?? [] });
+  const enquiryIds = [...new Set((data ?? []).map((contract) => contract.enquiry_id).filter((id): id is string => Boolean(id)))];
+  const enquiryEmails = new Map<string, string>();
+  if (enquiryIds.length) {
+    const { data: enquiries } = await ctx.db.from('enquiries').select('id,email').in('id', enquiryIds);
+    for (const enquiry of enquiries ?? []) if (enquiry.email) enquiryEmails.set(enquiry.id, enquiry.email);
+  }
+  return NextResponse.json({ contracts: (data ?? []).map((contract) => ({ ...contract, client_email: contract.client_email || (contract.enquiry_id ? enquiryEmails.get(contract.enquiry_id) ?? null : null) })) });
 }
 export async function POST(req: Request) {
   const ctx = await getAdminContext(['super_admin','finance_admin','sales_admin']);
@@ -18,7 +24,14 @@ export async function POST(req: Request) {
   if (!client_name || !title || !/^[A-Z]{3}$/.test(currency) || !Number.isFinite(contract_value) || contract_value <= 0) return NextResponse.json({ error: 'Enter a client, title, three-letter currency and positive contract value.' }, { status: 400 });
   const clientEmail = String(body?.client_email ?? '').trim().toLowerCase();
   if (clientEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) return NextResponse.json({ error: 'Enter a valid client email address.' }, { status: 400 });
-  const { data: contract, error } = await ctx.db.from('contracts').insert({ client_name, client_email: clientEmail || null, title, currency, contract_value, status: body?.status === 'active' ? 'active' : 'draft', signed_at: body?.signed_at || null, starts_at: body?.starts_at || null, ends_at: body?.ends_at || null, enquiry_id: body?.enquiry_id || null, notes: String(body?.notes ?? ''), created_by: ctx.userId, updated_by: ctx.userId }).select('*').single();
+  let resolvedClientEmail = clientEmail;
+  const enquiryId = String(body?.enquiry_id ?? '').trim() || null;
+  if (enquiryId && !resolvedClientEmail) {
+    const { data: enquiry, error: enquiryError } = await ctx.db.from('enquiries').select('email').eq('id', enquiryId).maybeSingle();
+    if (enquiryError || !enquiry?.email) return NextResponse.json({ error: 'The linked lead has no billing email. Add a client email before creating this contract.' }, { status: 400 });
+    resolvedClientEmail = String(enquiry.email).trim().toLowerCase();
+  }
+  const { data: contract, error } = await ctx.db.from('contracts').insert({ client_name, client_email: resolvedClientEmail || null, title, currency, contract_value, status: body?.status === 'active' ? 'active' : 'draft', signed_at: body?.signed_at || null, starts_at: body?.starts_at || null, ends_at: body?.ends_at || null, enquiry_id: enquiryId, notes: String(body?.notes ?? ''), created_by: ctx.userId, updated_by: ctx.userId }).select('*').single();
   if (error || !contract) return NextResponse.json({ error: 'Could not create contract.' }, { status: 400 });
   const milestones = Array.isArray(body?.milestones) ? body.milestones as Record<string, unknown>[] : [];
   const parsed = milestones.map((m, i) => ({ contract_id: contract.id, sequence: i + 1, name: String(m.name ?? '').trim(), description: String(m.description ?? ''), amount: Number(m.amount), due_at: m.due_at || null, is_final: i === milestones.length - 1 || Boolean(m.is_final), status: 'planned', created_by: ctx.userId, updated_by: ctx.userId }));
