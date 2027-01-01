@@ -1,4 +1,19 @@
+import type { Metadata } from "next";
 import StartEngagementForm from "./StartEngagementForm";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Start an engagement",
+  description:
+    "Tell us what problem you need solved. A senior team member reviews every submission personally and replies within one business day.",
+  alternates: { canonical: "/start-engagement" },
+  openGraph: {
+    url: `${site.url}/start-engagement`,
+    title: `Start an engagement — ${site.shortName}`,
+    description:
+      "Tell us what problem you need solved. A senior team member reviews every submission personally and replies within one business day.",
+  },
+};
 
 export default function StartEngagement() {
   return (
@@ -6,11 +21,11 @@ export default function StartEngagement() {
       <section style={{ paddingBottom: "20px" }}>
         <div className="wrap">
           <div className="eyebrow reveal"><span className="dot"></span>START AN ENGAGEMENT</div>
-          <h1 className="reveal" style={{ fontSize: "clamp(34px,5vw,54px)", margin: "18px 0 16px", maxWidth: "760px" }}>
+          <h1 className="reveal page-intro-title" style={{ margin: "18px 0 16px" }}>
             Tell us what problem you need solved.
           </h1>
           <p className="reveal" style={{ color: "var(--slate)", fontSize: "17.5px", maxWidth: "620px", fontWeight: 500 }}>
-            The right engagement depends on the system, the workflow, and the outcome you need. Share the details and we’ll tell you honestly if Taskive is the right fit, usually within one business day.
+            The right engagement depends on the system, the workflow, and the outcome you need. Share the details and we’ll tell you honestly if Taskive is the right fit, usually {site.responsePromise}.
           </p>
         </div>
       </section>
@@ -26,7 +41,7 @@ export default function StartEngagement() {
               <h4>How engagements begin</h4>
               <div className="step-mini">
                 <span className="num">01</span>
-                <p><strong>We review, usually within 24 hours.</strong>A senior person reads every submission personally.</p>
+                <p><strong>We review, usually {site.responsePromise}.</strong>A senior person reads every submission personally.</p>
               </div>
               <div className="step-mini">
                 <span className="num">02</span>
@@ -41,18 +56,18 @@ export default function StartEngagement() {
             <div className="side-card">
               <h4>Direct contact</h4>
               <p style={{ color: "var(--slate)", fontSize: "14px", marginBottom: "10px" }}>Prefer email? Reach us directly:</p>
-              <a href="mailto:info@taskivetech.tech" className="btn btn-ghost btn-block">info@taskivetech.tech</a>
+              <a href={`mailto:${site.email}`} className="btn btn-ghost btn-block">{site.email}</a>
             </div>
 
             <div className="side-card" style={{ marginBottom: 0 }}>
               <h4>Common questions</h4>
               <details className="faq-item" open>
                 <summary>How fast do you actually respond?</summary>
-                <p>Within one business day for the initial review, every time - not just for large budgets.</p>
+                <p>{site.responsePromise.charAt(0).toUpperCase() + site.responsePromise.slice(1)} for the initial review, every time, not just for large budgets.</p>
               </details>
               <details className="faq-item">
                 <summary>Do you sign NDAs?</summary>
-                <p>Yes - routinely, including for the confidential engagement currently on our case studies page.</p>
+                <p>Yes, routinely, including for the confidential engagement currently on our case studies page.</p>
               </details>
               <details className="faq-item">
                 <summary>Do you work with earlier-stage companies too?</summary>
@@ -60,7 +75,7 @@ export default function StartEngagement() {
               </details>
               <details className="faq-item">
                 <summary>Is there a minimum engagement size?</summary>
-                <p>There's no public number - it depends on scope and complexity, which is exactly why we start with a conversation, not a price list.</p>
+                <p>There&apos;s no public number. It depends on scope and complexity, which is exactly why we start with a conversation, not a price list.</p>
               </details>
             </div>
           </div>

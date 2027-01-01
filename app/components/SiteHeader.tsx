@@ -1,84 +1,81 @@
 'use client';
-import { useState, useEffect } from 'react';
+
 import { usePathname } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
+import { primaryNav, primaryCta, visible } from '@/lib/navigation';
+import NavEntry from './NavEntry';
+import ServicesMenu from './ServicesMenu';
+import MobileNav from './MobileNav';
+import { useEffect, useState } from 'react';
+import type { NavGroup, NavItem } from '@/lib/navigation';
 
+/**
+ * TASK-022. The global header: branding, primary navigation, the main CTA,
+ * and the mobile trigger. Identical on every public page.
+ *
+ * Navigation comes from lib/navigation.ts and is filtered to routes that
+ * exist, so the six items UIUX 3.1 specifies appear as their pages land
+ * rather than as dead links now.
+ */
 export default function SiteHeader() {
-  const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-
-  // Prevent scrolling when open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [isOpen]);
-
-  // Close menu when route changes
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
+  const [config,setConfig] = useState<{primaryNav?:NavItem[];primaryCta?:NavItem;serviceGroups?:NavGroup[];tagline?:string} | null>(null);
+  useEffect(()=>{let active=true;fetch('/api/site-config').then((r)=>r.json()).then((j)=>{if(active&&j.config)setConfig(j.config)}).catch(()=>undefined);return()=>{active=false}},[]);
+  const items = visible(config?.primaryNav ?? primaryNav);
+  const cta = config?.primaryCta ?? primaryCta;
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
+      <a className="skip-link" href="#main">Skip to main content</a>
+
       <header className="site-header">
         <div className="utility-bar">
           <div className="wrap">
-            <span>Software consulting and product engineering for business-critical systems</span>
-            <a href="/case-studies">View our case studies →</a>
+            <span>{config?.tagline ?? 'Software consulting and product engineering for business-critical systems'}</span>
+            <Link href="/work">View our case studies →</Link>
           </div>
         </div>
+
         <div className="wrap">
-          <nav className="main-nav">
-            <a href="/" className="logo">
-              <img src="/img/taskivelogo.png" alt="Taskive" style={{ width: "140px", height: "auto", display: "block" }} />
-            </a>
+          <nav className="main-nav" aria-label="Primary">
+            <Link href="/" className="logo" aria-label="Taskive Technologies, home">
+              <Image
+                src="/brand/logos/taskive-wordmark-chartreuse.svg"
+                alt="Taskive"
+                width={120}
+                height={47}
+                priority
+                unoptimized
+                style={{ width: '120px', height: 'auto', display: 'block' }}
+              />
+            </Link>
+
             <div className="nav-links desktop-only">
-              <a href="/#about" data-section="true">About</a>
-              <a href="/#process" data-section="true">How We Work</a>
-              <a href="/case-studies">Case studies</a>
-              <a href="/services" data-section="true">Services</a>
-              <a href="/#industries" data-section="true">Industries</a>
+              {items.map((item) =>
+                item.label === 'Services' ? (
+                  <ServicesMenu key={item.href} active={isActive(item.href)} groups={config?.serviceGroups} />
+                ) : (
+                  <NavEntry
+                    key={item.href}
+                    item={item}
+                    active={isActive(item.href)}
+                    className={item.live && isActive(item.href) ? 'active' : ''}
+                  />
+                )
+              )}
             </div>
-            <a href="/start-engagement" className="btn btn-primary nav-cta desktop-only">Start an Engagement</a>
-            
-            <button className="hamburger-btn mobile-only" onClick={() => setIsOpen(true)} aria-label="Open Menu">
-              <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            </button>
+
+            <Link href={cta.href} className="btn btn-primary nav-cta desktop-only">
+              {cta.label}
+            </Link>
+
+            <MobileNav navItems={config?.primaryNav} cta={config?.primaryCta} groups={config?.serviceGroups} />
           </nav>
         </div>
       </header>
-
-      {/* Mobile Menu Modal */}
-      <div className={`mobile-menu-modal ${isOpen ? 'open' : ''}`}>
-        <div className="mobile-menu-header">
-          <a href="/" className="logo" onClick={() => setIsOpen(false)}>
-            <img src="/img/taskivelogo.png" alt="Taskive" style={{ width: "140px", height: "auto", display: "block" }} />
-          </a>
-          <button className="close-btn" onClick={() => setIsOpen(false)} aria-label="Close Menu">
-            <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <div className="mobile-menu-body">
-          <a href="/#about" onClick={() => setIsOpen(false)}>About</a>
-          <a href="/#process" onClick={() => setIsOpen(false)}>How We Work</a>
-          <a href="/case-studies" onClick={() => setIsOpen(false)}>Case studies</a>
-          <a href="/services" onClick={() => setIsOpen(false)}>Services</a>
-          <a href="/#industries" onClick={() => setIsOpen(false)}>Industries</a>
-        </div>
-        <div className="mobile-menu-footer">
-          <a href="/start-engagement" className="btn btn-primary btn-lg btn-block" onClick={() => setIsOpen(false)}>Start an Engagement</a>
-        </div>
-      </div>
     </>
   );
 }

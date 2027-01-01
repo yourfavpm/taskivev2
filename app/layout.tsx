@@ -1,13 +1,84 @@
-import type { Metadata } from "next";
-import Script from "next/script";
+import type { Metadata, Viewport } from "next";
+
+import "@fontsource/geist-sans/500.css";
+import "@fontsource/geist-sans/600.css";
+import "@fontsource/geist-sans/700.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
+
 import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
 import ScrollToTop from "./components/ScrollToTop";
+import RevealOnScroll from "./components/RevealOnScroll";
+import ScrollEffects from "./components/ScrollEffects";
+import ConsentBanner from "./components/ConsentBanner";
+import StructuredData from "./components/StructuredData";
+import { site } from "@/lib/site";
+import { getCmsRecord } from "@/lib/admin/content";
+import "./brand/tokens.css";
 import "./globals.css";
 import "../public/style.css";
 
-export const metadata: Metadata = {
-  title: "Taskive Technologies — Software consulting and product engineering",
-  description: "Software consulting and product engineering for business-critical systems",
+const baseMetadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — Software consulting and product engineering`,
+    template: `%s — ${site.shortName}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  keywords: [
+    "software consulting",
+    "product engineering",
+    "outsourced development team",
+    "platform modernization",
+    "custom software Nigeria",
+    "software company Lagos",
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_US",
+    url: site.url,
+    title: `${site.name} — Software consulting and product engineering`,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — Software consulting and product engineering`,
+    description: site.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  category: "technology",
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const global = await getCmsRecord<Record<string, unknown>>('global_config', 'site');
+  const seo = ((global?.status === 'draft' ? global.draft_seo : global?.published_seo) ?? {}) as { title?: string; description?: string; keywords?: string[] };
+  return {
+    ...baseMetadata,
+    ...(seo.title ? { title: { default: seo.title, template: `%s — ${site.shortName}` } } : {}),
+    ...(seo.description ? { description: seo.description } : {}),
+    ...(seo.keywords ? { keywords: seo.keywords } : {}),
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#0A0B0D",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -15,76 +86,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-      </head>
-      <body suppressHydrationWarning>
+      <body>
+        <StructuredData />
         <SiteHeader />
-        
-        {children}
 
-        <footer>
-          <div className="wrap">
-            <div className="footer-grid">
-              <div className="footer-col">
-                <div className="logo" style={{ marginBottom: "14px" }}>
-                  <img src="/img/taskivelogo.png" alt="Taskive" style={{ width: "140px", height: "auto", display: "block" }} />
-                </div>
-                <p style={{ color: "var(--slate)", fontSize: "14px", maxWidth: "260px" }}>A software consulting and product engineering partner for businesses with operationally complex systems.</p>
-              </div>
-              <div className="footer-col">
-                <h5>Services</h5>
-                <a href="/services#strategy">Product Strategy</a>
-                <a href="/services#engineering">Custom Engineering</a>
-                <a href="/services#modernization">Modernization</a>
-                <a href="/services#ai-automation">AI &amp; Automation</a>
-                <a href="/services#outsourced-team">Outsourced Teams</a>
-              </div>
-              <div className="footer-col">
-                <h5>Company</h5>
-                <a href="/case-studies">Portfolio</a>
-                <a href="/#process">How We Work</a>
-                <a href="/#about">About</a>
-                <a href="/privacy-policy">Privacy Policy</a>
-                <a href="/terms-of-service">Terms of Service</a>
-                <a href="/cookie-policy">Cookie Policy</a>
-              </div>
-              <div className="footer-col">
-                <h5>Get in touch</h5>
-                <p style={{ color: "var(--slate)", fontSize: "14px", marginBottom: "12px" }}>
-                  <strong style={{ color: "var(--ink)" }}>Lagos</strong><br />
-                  44, Commercial Avenue, Sabo, Yaba, Lagos, Nigeria<br />
-                  <a href="tel:+2348165097555">+234 816 509 7555</a>
-                </p>
-                <p style={{ color: "var(--slate)", fontSize: "14px", marginBottom: "12px" }}>
-                  <strong style={{ color: "var(--ink)" }}>Winnipeg</strong><br />
-                  167, Lombard Ave, Winnipeg, Canada<br />
-                  <a href="tel:+13682107661">+1 368 210 7661</a>
-                </p>
-                <a href="mailto:info@taskivetech.tech">info@taskivetech.tech</a>
-                <div style={{ marginTop: "12px", display: "flex", flexWrap: "wrap", gap: "12px" }}>
-                  <a href="#" aria-label="LinkedIn">LinkedIn</a>
-                  <a href="#" aria-label="Instagram">Instagram</a>
-                  <a href="#" aria-label="Twitter">Twitter</a>
-                  <a href="#" aria-label="Facebook">Facebook</a>
-                </div>
-              </div>
-            </div>
-            <div className="footer-bottom">
-              <span>© 2026 Taskive Technologies. All rights reserved.</span>
-              <span style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-                <a href="/privacy-policy" style={{ color: "var(--slate-soft)" }}>Privacy Policy</a>
-                <a href="/terms-of-service" style={{ color: "var(--slate-soft)" }}>Terms of Service</a>
-                <a href="/cookie-policy" style={{ color: "var(--slate-soft)" }}>Cookie Policy</a>
-              </span>
-            </div>
-          </div>
-        </footer>
+        <main id="main">{children}</main>
+
+        <SiteFooter />
+
         <ScrollToTop />
-        <Script src="/script.js" strategy="lazyOnload" />
+        <RevealOnScroll />
+        <ScrollEffects />
+        <ConsentBanner />
       </body>
     </html>
   );

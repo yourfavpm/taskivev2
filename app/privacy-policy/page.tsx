@@ -1,16 +1,26 @@
 import type { Metadata } from 'next';
+import Link from "next/link";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Taskive Technologies',
-  description: 'Privacy Policy for Taskive Technologies.',
+  title: "Privacy policy",
+  description:
+    "How Taskive Technologies collects, uses, shares and protects personal information submitted through this site.",
+  alternates: { canonical: "/privacy-policy" },
+  openGraph: {
+    url: `${site.url}/privacy-policy`,
+    title: `Privacy policy — ${site.shortName}`,
+    description:
+      "How Taskive Technologies collects, uses, shares and protects personal information submitted through this site.",
+  },
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="tsk">
+    <div className="tsk">
       <div className="breadcrumb">
         <div className="wrap">
-          <a href="/">Home</a><span className="sep">/</span><span className="current">Privacy Policy</span>
+          <Link href="/">Home</Link><span className="sep">/</span><span className="current">Privacy Policy</span>
         </div>
       </div>
 
@@ -37,7 +47,7 @@ export default function PrivacyPolicyPage() {
             <a href="#security">Data Security</a>
             <a href="#your-rights">Your Rights</a>
             <a href="#transfers">International Transfers</a>
-            <a href="#children">Children's Privacy</a>
+            <a href="#children">Children&apos;s Privacy</a>
             <a href="#third-party-links">Third-Party Links</a>
             <a href="#changes">Changes to This Policy</a>
             <a href="#contact">Contact Us</a>
@@ -45,16 +55,16 @@ export default function PrivacyPolicyPage() {
 
           <div className="cs-body reveal">
             <h3 id="overview">1. Overview</h3>
-            <p>Taskive Technologies ("Taskive," "we," "us," or "our") provides software consulting, custom engineering, and outsourced product development team services (the "Services"). This Privacy Policy explains how we collect, use, disclose, and safeguard information when you visit taskivetech.tech (the "Site"), submit a form, or otherwise interact with us.</p>
+            <p>Taskive Technologies (&quot;Taskive,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) provides software consulting, custom engineering, and outsourced product development team services (the &quot;Services&quot;). This Privacy Policy explains how we collect, use, disclose, and safeguard information when you visit taskivetech.tech (the &quot;Site&quot;), submit a form, or otherwise interact with us.</p>
             <p>This Policy applies to visitors, prospective clients, and clients of the Site. It does not apply to information we process on behalf of a client as part of a signed engagement (for example, data contained within a software system we build for a client) — that processing is governed by the separate services agreement and any data processing addendum entered into with that client.</p>
             <p>By using the Site, you agree to the collection and use of information in accordance with this Policy. If you do not agree with this Policy, please do not use the Site.</p>
 
             <h3 id="info-we-collect">2. Information We Collect</h3>
             <p>We collect information in the following ways:</p>
             <ul>
-              <li><strong>Information you provide directly.</strong> When you submit our "Start an Engagement" form, "Build an Outsourced Team" form, or otherwise contact us (including by email), we collect information such as your full name, work email address, company name, company size, project type, timeline, budget range, requested roles, team size, engagement length, and any project details, documents, or other content you choose to share with us.</li>
-              <li><strong>Information collected automatically.</strong> When you visit the Site, we and our service providers may automatically collect certain information about your device and usage, including your IP address, browser type and version, device type, operating system, referring/exit pages, pages viewed, time spent on pages, and general location data (such as country or city, derived from IP address). This information is collected primarily through cookies and similar tracking technologies — see our <a href="/cookie-policy" style={{ color: 'var(--signal)', fontWeight: 600 }}>Cookie Policy</a> for full detail.</li>
-              <li><strong>Information from third parties.</strong> We may receive limited information about you from third-party services you use to contact us (for example, if you reach us via a scheduling tool, email provider, or a connected messaging platform), consistent with that third party's own privacy practices.</li>
+              <li><strong>Information you provide directly.</strong> When you submit our &quot;Start an Engagement&quot; form, &quot;Build an Outsourced Team&quot; form, or otherwise contact us (including by email), we collect information such as your full name, work email address, company name, company size, project type, timeline, budget range, requested roles, team size, engagement length, and any project details, documents, or other content you choose to share with us.</li>
+              <li><strong>Information collected automatically.</strong> When you visit the Site, we and our service providers may automatically collect certain information about your device and usage, including your IP address, browser type and version, device type, operating system, referring/exit pages, pages viewed, time spent on pages, and general location data (such as country or city, derived from IP address). This information is collected primarily through cookies and similar tracking technologies — see our <Link href="/cookie-policy" style={{ color: 'var(--signal)', fontWeight: 600 }}>Cookie Policy</Link> for full detail.</li>
+              <li><strong>Information from third parties.</strong> We may receive limited information about you from third-party services you use to contact us (for example, if you reach us via a scheduling tool, email provider, or a connected messaging platform), consistent with that third party&apos;s own privacy practices.</li>
             </ul>
             <p>We do not knowingly collect sensitive categories of personal information (such as health data, financial account credentials, or government identification numbers) through the Site, and we ask that you do not submit such information to us through our forms.</p>
 
@@ -80,16 +90,52 @@ export default function PrivacyPolicyPage() {
             </ul>
 
             <h3 id="cookies">5. Cookies &amp; Tracking Technologies</h3>
-            <p>The Site uses cookies and similar technologies to operate correctly, understand usage, and (where applicable) support analytics. Full detail on the categories of cookies we use, their purposes, and how to manage your preferences is available in our <a href="/cookie-policy" style={{ color: 'var(--signal)', fontWeight: 600 }}>Cookie Policy</a>, which forms part of this Privacy Policy by reference.</p>
+            <p>The Site uses cookies and similar technologies to operate correctly, understand usage, and (where applicable) support analytics. Full detail on the categories of cookies we use, their purposes, and how to manage your preferences is available in our <Link href="/cookie-policy" style={{ color: 'var(--signal)', fontWeight: 600 }}>Cookie Policy</Link>, which forms part of this Privacy Policy by reference.</p>
 
             <h3 id="sharing">6. How We Share Your Information</h3>
             <p>We do not sell your personal information. We may share information with:</p>
             <ul>
-              <li><strong>Service providers.</strong> Third parties that perform services on our behalf, such as email delivery (for sending confirmation and follow-up emails), hosting and infrastructure providers, analytics providers, and scheduling tools — bound by contractual obligations to protect your information and use it only for the purposes we specify.</li>
+              <li><strong>Service providers.</strong> Third parties that process information on our behalf under contract, and only for the purposes we specify. The ones that handle information submitted through this Site are named in the table below.</li>
               <li><strong>Professional advisors.</strong> Lawyers, accountants, and other professional advisors where necessary in the ordinary course of operating our business.</li>
               <li><strong>Business transfers.</strong> In connection with a merger, acquisition, financing, or sale of all or a portion of our business or assets, in which case information may be transferred as part of that transaction.</li>
               <li><strong>Legal requirements.</strong> Where we believe disclosure is necessary to comply with a legal obligation, protect our rights or property, or protect the safety of any person.</li>
             </ul>
+
+
+            <p>The processors we rely on for this Site are:</p>
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="Data processors used by this site">
+              <table className="cookie-table">
+              <thead>
+                <tr>
+                  <th>Processor</th>
+                  <th>What it does for us</th>
+                  <th>What it receives</th>
+                  <th>Where it processes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Supabase</td>
+                  <td>Stores engagement and outsourced-team submissions in our database</td>
+                  <td>Everything you enter in the form: name, work email, company, and the detail you write about your project</td>
+                  <td>Cloud infrastructure in the region configured for our project</td>
+                </tr>
+                <tr>
+                  <td>Resend</td>
+                  <td>Delivers the notification to our team and the confirmation email back to you</td>
+                  <td>Your name, work email, company and submission detail, as the content of those emails</td>
+                  <td>United States</td>
+                </tr>
+                <tr>
+                  <td>Vercel</td>
+                  <td>Hosts the Site and, if you accept analytics, provides cookieless Web Analytics</td>
+                  <td>Request data such as IP address and user agent, and aggregated page views</td>
+                  <td>Global edge network</td>
+                </tr>
+              </tbody>
+              </table>
+            </div>
+            <p>Each of these processors publishes its own privacy notice and sub-processor list. If you would like the current data processing terms we hold with any of them, write to us at the address in Section 14.</p>
 
             <h3 id="retention">7. Data Retention</h3>
             <p>We retain personal information submitted through our forms for as long as necessary to evaluate and respond to your request, to pursue a potential or actual engagement with you, and thereafter for a reasonable period to comply with our legal obligations, resolve disputes, and enforce our agreements. If your engagement or outsourced-team request does not proceed, we will retain your submission for <strong>24 months</strong> before deleting or anonymizing it, unless you request earlier deletion in accordance with Section 9 below.</p>
@@ -114,14 +160,14 @@ export default function PrivacyPolicyPage() {
             <h3 id="transfers">10. International Data Transfers</h3>
             <p>Taskive Technologies is headquartered in Lagos, Nigeria and has a branch in Winnipeg, Canada. If you are located outside of that country, your information may be transferred to, stored, and processed in a country with data protection laws that differ from those of your home jurisdiction. Where required, we rely on appropriate safeguards — such as Standard Contractual Clauses — to protect information transferred internationally.</p>
 
-            <h3 id="children">11. Children's Privacy</h3>
+            <h3 id="children">11. Children&apos;s Privacy</h3>
             <p>The Site and Services are directed at businesses and are not intended for individuals under the age of 18. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us so we can take appropriate action.</p>
 
             <h3 id="third-party-links">12. Third-Party Links</h3>
             <p>The Site may contain links to third-party websites, including the live products of our clients (for example, in our case studies) and services we do not control. This Policy does not apply to those third-party sites, and we encourage you to review the privacy policies of any third-party site you visit.</p>
 
             <h3 id="changes">13. Changes to This Policy</h3>
-            <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for legal, operational, or regulatory reasons. We will post the updated Policy on this page with a revised "Last updated" date. Material changes will be communicated through reasonable means, such as a notice on the Site.</p>
+            <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for legal, operational, or regulatory reasons. We will post the updated Policy on this page with a revised &quot;Last updated&quot; date. Material changes will be communicated through reasonable means, such as a notice on the Site.</p>
 
             <h3 id="contact">14. Contact Us</h3>
             <p>If you have questions about this Privacy Policy or wish to exercise your privacy rights, contact us at:</p>
@@ -138,6 +184,6 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,0 +1,147 @@
+/* Taskive brand tokens — generated from the brand book, v1.0 (2026-12-30).
+   This file is the source for every brand value in the app.
+   Never hard-code a hex, a size or a spacing step that has a token here.
+   Reference: the Taskive brand book, sections 04, 05 and 06. */
+
+:root {
+  /* ---- surfaces · dark is the brand's home ---- */
+  --t-surface-void:    #0a0b0d;  /* default page surface */
+  --t-surface-panel:   #16181c;  /* cards, rows, anything lifted off the page */
+  --t-surface-raised:  #1e2127;  /* menus, popovers, the layer above a panel */
+  --t-hairline:        #262a30;  /* separators and table rules; decorative only */
+  --t-boundary:        #5e6570;  /* control edges. 3.35 on void, 3.02 on panel.
+                                    FAILS 3:1 on raised: use a fill there instead */
+
+  /* ---- text ---- */
+  --t-text-primary:    #e8e9e6;  /* 16.15 on void */
+  --t-text-secondary:  #a9aeb5;  /*  8.82 on void */
+  --t-text-muted:      #8a9099;  /*  5.02 on raised, the tightest surface */
+  --t-text-disabled:   #5a6069;  /*  3.11 on void. Below AA by design */
+  --t-text-on-accent:  #0a0b0d;  /* 15.06 on accent. The ONLY colour allowed there */
+
+  /* ---- accent · the brand and the primary action, never a status ---- */
+  --t-accent:          #cbf03a;  /* 15.06 on void · 1.19 on paper, so never on light */
+  --t-accent-pressed:  #b8db34;
+  --t-focus-ring:      #cbf03a;
+
+  /* ---- states · always paired with an icon and a word ---- */
+  --t-state-positive:  #3fd68b;  /* 10.50 on void */
+  --t-state-caution:   #ffc94d;  /* 12.86 on void. Interface only, never marketing */
+  --t-state-negative:  #ff6b6b;  /*  7.09 on void */
+
+  /* ---- light surfaces · print, documents, invoices. No accent here ---- */
+  --t-light-paper:     #f4f4f1;
+  --t-light-panel:     #ffffff;
+  --t-light-raised:    #faf9f6;
+  --t-light-ink:       #101216;  /* 17.01 on paper */
+  --t-light-body:      #3a3f48;  /*  9.60 on paper */
+  --t-light-muted:     #6a6f78;  /*  4.58 on paper */
+  --t-light-rule:      #dededa;
+  --t-light-boundary:  #767b84;  /*  3.93 on paper */
+  --t-light-positive:  #0f7a4a;
+  --t-light-caution:   #8a5a00;
+  --t-light-negative:  #b32424;
+
+  /* ---- type ---- */
+  --t-font-display: Geist, "Geist Sans", system-ui, sans-serif;  /* headings only, >= 21px */
+  --t-font-sans:    Inter, system-ui, sans-serif;                /* everything read in sentences */
+  --t-font-mono:    "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --t-size-display: 64px;  --t-lh-display: 1.02;  --t-ls-display: -2.5px;
+  --t-size-h1:      48px;  --t-lh-h1:      1.05;  --t-ls-h1:      -1.7px;
+  --t-size-h2:      36px;  --t-lh-h2:      1.10;  --t-ls-h2:      -1.1px;
+  --t-size-h3:      27px;  --t-lh-h3:      1.20;  --t-ls-h3:      -0.6px;
+  --t-size-h4:      21px;  --t-lh-h4:      1.30;  --t-ls-h4:      -0.3px;
+  --t-size-lead:    19px;  --t-lh-lead:    1.60;
+  --t-size-body:    16px;  --t-lh-body:    1.70;
+  --t-size-small:   14px;  --t-lh-small:   1.60;
+  --t-size-caption: 13px;  --t-lh-caption: 1.50;
+  --t-size-label:   11px;  --t-lh-label:   1.40;  --t-ls-label:   0.14em;
+  --t-size-data:    13px;  --t-lh-data:    1.40;
+
+  /* ---- spacing · 4px base ---- */
+  --t-space-1:   4px;   --t-space-2:   8px;   --t-space-3:  12px;
+  --t-space-4:  16px;   --t-space-5:  24px;   --t-space-6:  32px;
+  --t-space-7:  48px;   --t-space-8:  64px;   --t-space-9:  96px;
+  --t-space-10:128px;
+
+  /* ---- radius · the brand owns one angle, so corners stay near square ---- */
+  --t-radius-none: 0;
+  --t-radius-sm:   2px;
+  --t-radius-md:   4px;
+
+  /* ---- grid ---- */
+  --t-grid-columns:  12;
+  --t-grid-gutter:   24px;
+  --t-grid-max:      1280px;
+  --t-grid-margin:   80px;
+
+  /* ---- the 45 degree cut ---- */
+  --t-cut-section: 48px;  /* fixed depth on a full-width section */
+  --t-cut-plate:   38%;   /* share of the short side on a plate */
+
+  /* ---- motion ---- */
+  /* ---- elevation ---- *\
+     Shadow is depth, not decoration. On a dark ground a lifted surface is
+     read by its own lightness first; the shadow only separates it from what
+     it covers. Three steps, no more. */
+  --t-shadow-sm: 0 1px 2px rgba(0,0,0,.40);
+  --t-shadow-md: 0 8px 24px rgba(0,0,0,.45);
+  --t-shadow-lg: 0 20px 48px rgba(0,0,0,.55);
+  --t-shadow-focus: 0 0 0 3px rgba(203,240,58,.28);
+
+  /* ---- containers ---- */
+  --t-container-max:   1280px;  /* the grid's full width */
+  --t-container-text:  760px;   /* prose, where line length governs */
+  --t-container-pad:   24px;    /* mobile gutter; the media queries raise it */
+
+  /* ---- breakpoints ----
+     Declared so that one list governs the layout. CSS cannot read a custom
+     property inside a media query, so the same four numbers appear in the
+     @media rules of style.css and nowhere else. lib/brand.ts exports them
+     for any JavaScript that needs to agree. */
+  --t-bp-sm:  600px;
+  --t-bp-md:  860px;
+  --t-bp-lg: 1024px;
+  --t-bp-xl: 1280px;
+
+  --t-dur-fast: 120ms;  --t-dur-base: 200ms;  --t-dur-slow: 320ms;
+  --t-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --t-ease-in:  cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* The brand's own rule: printed, Taskive runs on ink with no accent.
+   See brand book section 04. */
+@media print {
+  :root {
+    --t-surface-void:   #ffffff;
+    --t-surface-panel:  #f4f4f1;
+    --t-surface-raised: #faf9f6;
+    --t-hairline:       #dededa;
+    --t-boundary:       #767b84;
+    --t-text-primary:   #101216;
+    --t-text-secondary: #3a3f48;
+    --t-text-muted:     #6a6f78;
+    --t-accent:         #101216;
+    --t-text-on-accent: #ffffff;
+    --t-state-positive: #0f7a4a;
+    --t-state-caution:  #8a5a00;
+    --t-state-negative: #b32424;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-dur-fast: 0.01ms; --t-dur-base: 0.01ms; --t-dur-slow: 0.01ms; }
+}
+
+/* The cut, as a utility. Once per composition. Exactly 45 degrees. */
+.t-cut-section {
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--t-cut-section)),
+                     calc(100% - var(--t-cut-section)) 100%, 0 100%);
+}
+.t-cut-plate {
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--t-cut-plate) 100%,
+                     0 calc(100% - var(--t-cut-plate)));
+}

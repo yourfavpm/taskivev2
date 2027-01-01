@@ -1,21 +1,24 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { site } from '@/lib/site';
+
+type Status = 'idle' | 'sending' | 'sent';
 
 export default function StartEngagementForm() {
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
-  // Scroll to top of form wrapper whenever success state becomes true
+  const success = status === 'sent';
+  const loading = status === 'sending';
+
   useEffect(() => {
-    if (success && wrapperRef.current) {
-      // Small delay to let the DOM settle after re-render
-      setTimeout(() => {
-        wrapperRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 80);
-    }
+    if (!success || !wrapperRef.current) return;
+    const timer = setTimeout(() => {
+      wrapperRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+    return () => clearTimeout(timer);
   }, [success]);
 
   const handleFocus = (e: React.FocusEvent<HTMLElement>) => {
@@ -28,7 +31,7 @@ export default function StartEngagementForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
+    setStatus('sending');
     setError('');
 
     const formData = new FormData(e.currentTarget);
@@ -41,36 +44,44 @@ export default function StartEngagementForm() {
         body: JSON.stringify(data),
       });
 
+      const payload = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        const resData = await response.json();
-        throw new Error(resData.error || 'Failed to submit the form');
+        throw new Error(
+          payload.error ||
+            `We could not send that just now. Please try again, or email ${site.email}.`
+        );
       }
 
-      setSuccess(true);
-    } catch (err: any) {
-      setError(err.message || 'There was an error submitting your request. Please try again.');
-    } finally {
-      setLoading(false);
+      setStatus('sent');
+    } catch (err) {
+      setStatus('idle');
+      setError(
+        err instanceof Error
+          ? err.message
+          : `Something went wrong. Please try again, or email ${site.email}.`
+      );
     }
   };
 
   return (
-    // Single persistent wrapper — ref is always attached regardless of success/form state
     <div ref={wrapperRef}>
       {success ? (
         /* ── SUCCESS STATE ──────────────────────────────────────── */
         <div style={{ padding: '48px 0 24px' }}>
-          <div style={{
-            width: '56px',
-            height: '56px',
-            borderRadius: '50%',
-            background: 'var(--signal-dim)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: '20px',
-          }}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--signal)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <div
+            style={{
+              width: '56px',
+              height: '56px',
+              borderRadius: '50%',
+              background: 'var(--signal-dim)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: '20px',
+            }}
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--signal)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
@@ -78,36 +89,43 @@ export default function StartEngagementForm() {
             <span className="dot"></span>REQUEST RECEIVED
           </div>
           <h2 style={{ fontSize: 'clamp(22px,3vw,32px)', marginBottom: '14px', lineHeight: 1.2 }}>
-            We'll be in touch within 1–2 business days.
+            We&apos;ll be in touch {site.responsePromise}.
           </h2>
           <p style={{ color: 'var(--slate)', fontSize: '15px', lineHeight: 1.7, maxWidth: '520px', marginBottom: '20px' }}>
-            A senior team member is reviewing your submission now. Check your inbox — we've sent a confirmation with everything you told us and what happens next.
+            A senior team member is reviewing your submission now. Check your inbox, we&apos;ve sent
+            a confirmation with everything you told us and what happens next.
           </p>
           <p style={{ fontSize: '13.5px', color: 'var(--slate-soft)' }}>
             Questions in the meantime?{' '}
-            <a href="mailto:info@taskivetech.tech" style={{ color: 'var(--signal)' }}>info@taskivetech.tech</a>
+            <a href={`mailto:${site.email}`} style={{ color: 'var(--signal)' }}>{site.email}</a>
           </p>
         </div>
       ) : (
         /* ── FORM STATE ─────────────────────────────────────────── */
-        <form id="engagement-form" onSubmit={handleSubmit}>
+        <form id="engagement-form" onSubmit={handleSubmit} noValidate={false}>
+          {/* Honeypot. Hidden from people, irresistible to bots. */}
+          <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+            <label htmlFor="companyWebsite">Company website</label>
+            <input type="text" id="companyWebsite" name="companyWebsite" tabIndex={-1} autoComplete="off" />
+          </div>
+
           <div className="field-row">
             <div className="field">
-              <label>Full name</label>
-              <input type="text" id="fullName" name="fullName" placeholder="Jordan Lee" required onFocus={handleFocus} />
+              <label htmlFor="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Jordan Lee" maxLength={120} autoComplete="name" required onFocus={handleFocus} />
             </div>
             <div className="field">
-              <label>Work email</label>
-              <input type="email" id="email" name="email" placeholder="jordan@company.com" required onFocus={handleFocus} />
+              <label htmlFor="email">Work email</label>
+              <input type="email" id="email" name="email" placeholder="jordan@company.com" maxLength={254} autoComplete="email" required onFocus={handleFocus} />
             </div>
           </div>
           <div className="field-row">
             <div className="field">
-              <label>Company name</label>
-              <input type="text" id="companyName" name="companyName" placeholder="Company Inc." required onFocus={handleFocus} />
+              <label htmlFor="companyName">Company name</label>
+              <input type="text" id="companyName" name="companyName" placeholder="Company Inc." maxLength={160} autoComplete="organization" required onFocus={handleFocus} />
             </div>
             <div className="field">
-              <label>Company size</label>
+              <label htmlFor="companySize">Company size</label>
               <select id="companySize" name="companySize" required onFocus={handleFocus}>
                 <option value="">Select one</option>
                 <option>1–10 employees</option>
@@ -120,7 +138,7 @@ export default function StartEngagementForm() {
           </div>
           <div className="field-row">
             <div className="field">
-              <label>Project type</label>
+              <label htmlFor="projectType">Project type</label>
               <select id="projectType" name="projectType" required onFocus={handleFocus}>
                 <option value="">Select one</option>
                 <option>New platform or product build</option>
@@ -132,7 +150,7 @@ export default function StartEngagementForm() {
               </select>
             </div>
             <div className="field">
-              <label>Timeline</label>
+              <label htmlFor="timeline">Timeline</label>
               <select id="timeline" name="timeline" required onFocus={handleFocus}>
                 <option value="">Select one</option>
                 <option>ASAP / urgent</option>
@@ -144,7 +162,7 @@ export default function StartEngagementForm() {
             </div>
           </div>
           <div className="field">
-            <label>Estimated budget range (optional)</label>
+            <label htmlFor="budget">Estimated budget range (optional)</label>
             <select id="budget" name="budget" onFocus={handleFocus}>
               <option value="">Prefer not to say yet</option>
               <option>$15,000 – $50,000</option>
@@ -154,18 +172,22 @@ export default function StartEngagementForm() {
             </select>
           </div>
           <div className="field">
-            <label>What are you building, and what's at stake?</label>
-            <textarea id="description" name="description" rows={6} placeholder="Tell us about the business problem, the workflow, and what needs to be true for this to work." required onFocus={handleFocus}></textarea>
+            <label htmlFor="description">What are you building, and what&apos;s at stake?</label>
+            <textarea id="description" name="description" rows={6} maxLength={4000} placeholder="Tell us about the business problem, the workflow, and what needs to be true for this to work." required onFocus={handleFocus}></textarea>
           </div>
 
           {error && (
-            <div id="error-msg" style={{ marginTop: '16px', color: '#B91C1C', fontSize: '14px', padding: '12px', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '6px', marginBottom: '16px' }}>
+            <div
+              id="error-msg"
+              role="alert"
+              style={{ marginTop: '16px', color: 'var(--state-error)', fontSize: '14px', padding: '12px', backgroundColor: 'rgba(255,107,107,0.10)', border: '1px solid var(--state-error)', borderRadius: 'var(--radius)', marginBottom: '16px' }}
+            >
               {error}
             </div>
           )}
 
           <button type="submit" className="btn btn-primary btn-lg btn-block" id="submit-btn" disabled={loading}>
-            {loading ? 'Sending...' : 'Send to Taskive →'}
+            {loading ? 'Sending…' : 'Send to Taskive →'}
           </button>
         </form>
       )}

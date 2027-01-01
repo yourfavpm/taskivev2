@@ -1,0 +1,3 @@
+'use client';
+import { useState } from 'react';
+export default function PreviewButton({id}:{id:string}){const[busy,setBusy]=useState(false);const[error,setError]=useState('');async function open(){setBusy(true);setError('');const r=await fetch('/api/admin/content/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});const j=await r.json();setBusy(false);if(!r.ok){setError(j.error??'Could not create preview');return}window.open(j.url,'_blank','noopener,noreferrer')}return <span><button className="admin-button-secondary" type="button" onClick={()=>void open()} disabled={busy}>{busy?'Creating preview…':'Preview draft'}</button>{error&&<small role="alert" style={{marginLeft:8,color:'#9b3221'}}>{error}</small>}</span>}

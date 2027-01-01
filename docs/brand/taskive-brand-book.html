@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taskive brand book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0a0b0d; --panel:#16181c; --raised:#1e2127; --hairline:#262a30; --boundary:#5e6570;
+  --text-primary:#e8e9e6; --text-secondary:#a9aeb5; --text-muted:#8a9099; --text-disabled:#5a6069;
+  --accent:#cbf03a; --accent-pressed:#b8db34; --on-accent:#0a0b0d;
+  --positive:#3fd68b; --caution:#ffc94d; --negative:#ff6b6b;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  --display:Geist,system-ui,sans-serif; --sans:Inter,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--text-primary);font-family:var(--sans);
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto}
+
+/* ---- contents rail ---- */
+nav{position:sticky;top:0;width:260px;flex:none;height:100vh;overflow-y:auto;
+  padding:var(--s8) var(--s5) var(--s8) var(--s6);border-right:1px solid var(--hairline)}
+nav .brand{display:block;margin-bottom:var(--s7)}
+nav .brand svg{max-width:100%;height:auto}
+main svg{max-width:100%}
+nav .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:var(--s3)}
+nav ol{list-style:none;margin:0;padding:0;counter-reset:s}
+nav li{margin-bottom:2px}
+nav a{display:flex;gap:var(--s3);font-size:13.5px;line-height:1.45;color:var(--text-secondary);
+  text-decoration:none;padding:7px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--text-primary)}
+nav a .n{font-family:var(--mono);font-size:10.5px;color:var(--text-muted);padding-top:3px;flex:none;width:18px}
+
+main{flex:1;min-width:0;padding:0 var(--s8) var(--s10)}
+
+/* ---- cover ---- */
+.cover{padding:var(--s10) 0 var(--s9);position:relative}
+.cover .plate{position:absolute;top:var(--s8);right:0;width:180px;height:180px;background:var(--accent);
+  clip-path:polygon(0 0,100% 0,100% 100%,38% 100%,0 62%)}
+.cover h1{font-family:var(--display);font-weight:700;font-size:72px;line-height:1;letter-spacing:-2.6px;
+  margin:var(--s7) 0 var(--s4);max-width:14ch}
+.cover .tag{font-size:19px;line-height:1.6;color:var(--text-secondary);max-width:46ch;margin:0}
+.cover .meta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-muted);margin-top:var(--s7);display:flex;gap:var(--s5);flex-wrap:wrap}
+
+/* ---- sections ---- */
+section{padding-top:var(--s9);scroll-margin-top:var(--s5)}
+section>.rule{height:2px;background:var(--text-primary);margin-bottom:var(--s5)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h2{font-family:var(--display);font-weight:700;font-size:40px;line-height:1.08;letter-spacing:-1.3px;margin:var(--s4) 0 var(--s4)}
+h3{font-family:var(--display);font-weight:600;font-size:25px;line-height:1.2;letter-spacing:-.6px;margin:var(--s7) 0 var(--s3)}
+h4{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-.3px;margin:var(--s5) 0 var(--s2)}
+p{max-width:68ch;margin:0 0 var(--s4)}
+.lead{font-size:19px;line-height:1.6;color:var(--text-secondary);max-width:58ch}
+small,.cap{font-size:13px;line-height:1.55;color:var(--text-muted)}
+strong{color:var(--text-primary);font-weight:600}
+em{font-style:normal;color:var(--text-muted)}
+a.inline{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--hairline)}
+code{font-family:var(--mono);font-size:.88em;color:var(--accent);background:var(--panel);
+  padding:2px 5px;border-radius:2px}
+blockquote{margin:var(--s5) 0;padding:var(--s5);background:var(--panel);border-radius:4px}
+blockquote p{font-family:var(--display);font-weight:700;font-size:27px;line-height:1.2;
+  letter-spacing:-.7px;margin:0;max-width:22ch}
+
+ul.plain{list-style:none;margin:0 0 var(--s4);padding:0;max-width:68ch}
+ul.plain li{display:flex;gap:var(--s3);margin-bottom:var(--s3)}
+ul.plain li .n{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:5px;flex:none;width:20px}
+ul.bul{margin:0 0 var(--s4) 18px;padding:0;max-width:68ch}
+ul.bul li{margin-bottom:var(--s2)}
+ul.bul li::marker{color:var(--text-muted)}
+
+table{border-collapse:collapse;width:100%;max-width:860px;margin:var(--s4) 0 var(--s5)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);
+  text-align:left;font-weight:500;padding:0 var(--s4) var(--s3) 0;border-bottom:1px solid var(--boundary)}
+td{font-size:14px;color:var(--text-secondary);padding:var(--s3) var(--s4) var(--s3) 0;
+  border-bottom:1px solid var(--hairline);vertical-align:top}
+td:first-child{color:var(--text-primary)}
+td.num,th.num{text-align:right;padding-right:0;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.fail{color:var(--negative)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);max-width:900px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);max-width:980px}
+.card{background:var(--panel);border:1px solid var(--hairline);border-radius:4px;padding:var(--s5)}
+.card h4{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.spec{background:var(--panel);border-radius:4px;padding:var(--s6);margin:var(--s4) 0 var(--s5);
+  display:flex;gap:var(--s7);align-items:flex-end;flex-wrap:wrap}
+.spec.lt{background:#f4f4f1}
+
+/* value blocks */
+.val{border-left:2px solid var(--accent);padding-left:var(--s4);margin-bottom:var(--s5);max-width:68ch}
+.val h4{margin-top:0}
+.val .cx{color:var(--text-muted);font-size:13.5px}
+.val .cx b{color:var(--negative);font-weight:600}
+.val .cx i{color:var(--positive);font-style:normal;font-weight:600}
+
+/* colour swatches */
+.sw{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--hairline)}
+.sw .chip{width:56px;height:34px;border-radius:2px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.sw .tk{font-family:var(--mono);font-size:12.5px;width:140px;flex:none;color:var(--text-primary)}
+.sw .hx{font-family:var(--mono);font-size:11.5px;width:84px;flex:none;color:var(--text-muted)}
+.sw .ra{font-family:var(--mono);font-size:11.5px;width:60px;flex:none;color:var(--text-muted);text-align:right}
+.sw .us{font-size:12.5px;line-height:1.45;color:var(--text-muted)}
+
+/* type scale */
+.ts{display:flex;align-items:baseline;gap:var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--hairline)}
+.ts .n{font-family:var(--mono);font-size:10.5px;color:var(--text-muted);width:66px;flex:none}
+.ts .m{font-family:var(--mono);font-size:10.5px;color:var(--text-muted);width:150px;flex:none}
+.ts .x{flex:1;min-width:0;overflow:hidden;white-space:nowrap;color:var(--text-primary)}
+
+/* spacing */
+.sp{display:flex;align-items:center;gap:var(--s4);padding:5px 0}
+.sp .n{font-family:var(--mono);font-size:11px;width:72px;flex:none;color:var(--text-primary)}
+.sp .bar{height:10px;background:var(--accent);border-radius:1px}
+.sp .u{font-size:12.5px;color:var(--text-muted)}
+
+/* icons */
+.iset{display:grid;grid-template-columns:repeat(8,1fr);gap:var(--s5) var(--s3);max-width:720px;margin:var(--s5) 0}
+.icell{margin:0;display:flex;flex-direction:column;align-items:center;gap:var(--s2);color:var(--text-primary)}
+.icell figcaption{font-family:var(--mono);font-size:9px;color:var(--text-muted);text-align:center;line-height:1.3}
+
+/* status demo */
+.st{display:inline-flex;align-items:center;gap:var(--s2);font-family:var(--mono);font-size:13px}
+.st.p{color:var(--positive)} .st.c{color:var(--caution)} .st.n{color:var(--negative)}
+
+/* cut demo */
+.cutband{height:88px;background:var(--panel);display:flex;align-items:center;padding-left:var(--s5);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 48px),calc(100% - 48px) 100%,0 100%);
+  font-family:var(--display);font-weight:600;font-size:19px;margin:var(--s4) 0}
+.cutplate{width:120px;height:120px;background:var(--accent);
+  clip-path:polygon(0 0,100% 0,100% 100%,38% 100%,0 62%)}
+
+.never{color:var(--negative);font-weight:600}
+.banned{font-family:var(--mono);font-size:13px;line-height:2;color:var(--negative);max-width:68ch}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column}
+  nav{position:static;width:100%;height:auto;border-right:none;border-bottom:1px solid var(--hairline);
+    padding:var(--s6) var(--s5)}
+  nav ol{columns:2;column-gap:var(--s5)}
+  main{padding:0 var(--s5) var(--s9)}
+  .cover h1{font-size:44px;letter-spacing:-1.6px}
+  .cover .plate{width:96px;height:96px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .iset{grid-template-columns:repeat(4,1fr)}
+  .ts{flex-wrap:wrap;gap:var(--s3)}
+  table{font-size:13px}
+}
+
+/* The book obeys its own rule: printed, it runs on ink with no accent. */
+@media print{
+  :root{
+    --void:#ffffff; --panel:#f4f4f1; --raised:#faf9f6; --hairline:#dededa; --boundary:#767b84;
+    --text-primary:#101216; --text-secondary:#3a3f48; --text-muted:#6a6f78;
+    --accent:#101216; --on-accent:#ffffff;
+    --positive:#0f7a4a; --caution:#8a5a00; --negative:#b32424;
+  }
+  nav{display:none}
+  main{padding:0}
+  body{font-size:11pt}
+  section{page-break-before:always;padding-top:0}
+  .cover{page-break-after:always}
+  h2,h3,h4{page-break-after:avoid}
+  table,.val,.card{page-break-inside:avoid}
+  a.inline{color:var(--text-primary)}
+  code{background:none;color:var(--text-primary);border:1px solid var(--hairline)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style></head>
+<body><div class="wrap">
+<nav aria-label="Contents">
+  <span class="brand"><svg class="" viewBox="0 0 379.29 150" width="176" height="69.61" fill="none" aria-hidden="true"><path d="M20.516 71.12 L20.516 50.456 L1.012 50.456 L1.012 38.68 L52.956 38.68 L41.18 50.456 L34.592 50.456 L34.592 57.044 Z M20.516 104.0 L20.516 83.848 L54.188 50.176 L54.188 50.456 L53.908 50.456 L34.592 69.772 L34.592 104.0 Z M53.855999999999995 104.0 77.408 38.68000000000001H93.96799999999999L117.51999999999998 104.0H102.984L98.19999999999999 90.108H73.084L68.3 104.0ZM77.03999999999999 78.608H94.336L85.68799999999999 53.4Z M148.928 105.472Q140.464 105.472 134.392 102.62Q128.32 99.768 124.916 94.616Q121.512 89.464 121.052 82.47200000000001L135.128 81.828Q135.68 85.69200000000001 137.382 88.406Q139.084 91.12 141.982 92.5Q144.88 93.88 149.112 93.88Q152.608 93.88 155.046 93.05199999999999Q157.484 92.224 158.772 90.52199999999999Q160.06 88.82 160.06 86.336Q160.06 84.036 158.95600000000002 82.334Q157.852 80.632 154.724 79.206Q151.596 77.78 145.524 76.4Q137.152 74.468 132.046 72.076Q126.94 69.684 124.64 66.05Q122.34 62.416000000000004 122.34 56.896Q122.34 51.008 125.238 46.592Q128.136 42.176 133.656 39.692Q139.176 37.208 146.812 37.208Q154.90800000000002 37.208 160.52 40.06Q166.132 42.912 169.30599999999998 47.879999999999995Q172.48 52.848 173.124 59.288000000000004L159.14 60.024Q158.864 56.62 157.3 54.09Q155.736 51.56 153.06799999999998 50.18000000000001Q150.4 48.800000000000004 146.628 48.800000000000004Q141.844 48.800000000000004 139.13 50.916000000000004Q136.416 53.032000000000004 136.416 56.436Q136.416 58.828 137.65800000000002 60.438Q138.9 62.048 141.798 63.244Q144.696 64.44 150.032 65.54400000000001Q159.14 67.384 164.43 70.19Q169.72 72.99600000000001 171.928 76.86000000000001Q174.136 80.724 174.136 85.69200000000001Q174.136 91.764 171.054 96.226Q167.972 100.688 162.31400000000002 103.08Q156.656 105.472 148.928 105.472Z M182.728 104.0V38.68000000000001H196.71200000000002V67.2L220.448 38.68000000000001H236.73200000000003L212.72000000000003 67.476L238.204 104.0H222.288L203.52 76.86L196.71200000000002 84.772V104.0Z M243.116 104.0V38.68000000000001H257.1V104.0Z M286.208 104.0 262.656 38.68000000000001H277.1L294.488 88.268L311.87600000000003 38.68000000000001H326.32L302.67600000000004 104.0Z M331.876 104.0V38.68000000000001H377.32399999999996V50.456H345.85999999999996V65.452H376.21999999999997V77.044H345.85999999999996V92.224H378.06V104.0Z" fill="var(--accent)"/></svg></span>
+  <div class="eyebrow">Brand book · v1.0</div>
+  <ol><li><a href="#strategy"><span class="n">01</span><span>Strategy</span></a></li><li><a href="#voice"><span class="n">02</span><span>Voice and messaging</span></a></li><li><a href="#logo"><span class="n">03</span><span>Logo</span></a></li><li><a href="#colour"><span class="n">04</span><span>Colour</span></a></li><li><a href="#type"><span class="n">05</span><span>Typography</span></a></li><li><a href="#grid"><span class="n">06</span><span>Grid and space</span></a></li><li><a href="#icons"><span class="n">07</span><span>Iconography</span></a></li><li><a href="#imagery"><span class="n">08</span><span>Imagery</span></a></li><li><a href="#motion"><span class="n">09</span><span>Motion</span></a></li><li><a href="#apps"><span class="n">10</span><span>Applications</span></a></li><li><a href="#a11y"><span class="n">11</span><span>Accessibility</span></a></li><li><a href="#gov"><span class="n">12</span><span>Governance</span></a></li></ol>
+</nav>
+<main><header class="cover">
+  <div class="plate" aria-hidden="true"></div>
+  <svg class="" viewBox="0 0 379.29 150" width="420" height="166.1" fill="none" aria-hidden="true"><path d="M20.516 71.12 L20.516 50.456 L1.012 50.456 L1.012 38.68 L52.956 38.68 L41.18 50.456 L34.592 50.456 L34.592 57.044 Z M20.516 104.0 L20.516 83.848 L54.188 50.176 L54.188 50.456 L53.908 50.456 L34.592 69.772 L34.592 104.0 Z M53.855999999999995 104.0 77.408 38.68000000000001H93.96799999999999L117.51999999999998 104.0H102.984L98.19999999999999 90.108H73.084L68.3 104.0ZM77.03999999999999 78.608H94.336L85.68799999999999 53.4Z M148.928 105.472Q140.464 105.472 134.392 102.62Q128.32 99.768 124.916 94.616Q121.512 89.464 121.052 82.47200000000001L135.128 81.828Q135.68 85.69200000000001 137.382 88.406Q139.084 91.12 141.982 92.5Q144.88 93.88 149.112 93.88Q152.608 93.88 155.046 93.05199999999999Q157.484 92.224 158.772 90.52199999999999Q160.06 88.82 160.06 86.336Q160.06 84.036 158.95600000000002 82.334Q157.852 80.632 154.724 79.206Q151.596 77.78 145.524 76.4Q137.152 74.468 132.046 72.076Q126.94 69.684 124.64 66.05Q122.34 62.416000000000004 122.34 56.896Q122.34 51.008 125.238 46.592Q128.136 42.176 133.656 39.692Q139.176 37.208 146.812 37.208Q154.90800000000002 37.208 160.52 40.06Q166.132 42.912 169.30599999999998 47.879999999999995Q172.48 52.848 173.124 59.288000000000004L159.14 60.024Q158.864 56.62 157.3 54.09Q155.736 51.56 153.06799999999998 50.18000000000001Q150.4 48.800000000000004 146.628 48.800000000000004Q141.844 48.800000000000004 139.13 50.916000000000004Q136.416 53.032000000000004 136.416 56.436Q136.416 58.828 137.65800000000002 60.438Q138.9 62.048 141.798 63.244Q144.696 64.44 150.032 65.54400000000001Q159.14 67.384 164.43 70.19Q169.72 72.99600000000001 171.928 76.86000000000001Q174.136 80.724 174.136 85.69200000000001Q174.136 91.764 171.054 96.226Q167.972 100.688 162.31400000000002 103.08Q156.656 105.472 148.928 105.472Z M182.728 104.0V38.68000000000001H196.71200000000002V67.2L220.448 38.68000000000001H236.73200000000003L212.72000000000003 67.476L238.204 104.0H222.288L203.52 76.86L196.71200000000002 84.772V104.0Z M243.116 104.0V38.68000000000001H257.1V104.0Z M286.208 104.0 262.656 38.68000000000001H277.1L294.488 88.268L311.87600000000003 38.68000000000001H326.32L302.67600000000004 104.0Z M331.876 104.0V38.68000000000001H377.32399999999996V50.456H345.85999999999996V65.452H376.21999999999997V77.044H345.85999999999996V92.224H378.06V104.0Z" fill="var(--accent)"/></svg>
+  <h1>Brand book</h1>
+  <p class="tag">The technical team behind your next platform. Everything Taskive is for, how it
+  speaks, and every rule for how it looks.</p>
+  <div class="meta"><span>Version 1.0</span><span>30 December 2026</span><span>taskive.tech</span></div>
+</header>
+
+<section id="how"><div class="rule"></div>
+  <div class="eyebrow">00 · How to use this</div>
+  <h2>This book is the source</h2>
+  <p class="lead">A website, a deck, a proposal or an invoice is correct when it matches what is
+  written here, and wrong when it does not, whoever made it.</p>
+  <p>If this book is wrong, change the book, then ship. Do not ship against it and do not keep a
+  second version of a value somewhere else.</p>
+  <div class="grid3">
+    <div class="card"><h4>Read first</h4><p class="cap">Sections 01 and 02 decide whether anything
+    else is right. Every visual rule exists to serve a position in there.</p></div>
+    <div class="card"><h4>Use daily</h4><p class="cap">03 to 07 are the foundations: the mark,
+    colour, type, space and icons. Most work only needs these.</p></div>
+    <div class="card"><h4>Check before shipping</h4><p class="cap">11 Accessibility is not an
+    appendix. A firm that sells engineering judgment cannot ship an interface people cannot use.</p></div>
+  </div>
+  <p class="cap" style="margin-top:var(--s5)">Printed, this book drops to ink on paper with no
+  accent anywhere, which is exactly what section 04 requires of every Taskive document. The rule
+  is demonstrated rather than described.</p>
+</section><section id="strategy"><div class="rule"></div><div class="eyebrow">01 · Strategy</div>
+  <h2>Why Taskive exists, and for whom</h2>
+  <p class="lead">Everything visual is judged against this page. If a logo, a colour or a sentence
+  of copy does not serve one of these positions, it does not go in.</p>
+
+  <h3>Purpose</h3>
+  <p>Most businesses do not fail at technology because they picked the wrong framework. They fail
+  because nobody owned the decisions. Taskive exists to be the party that takes technical
+  responsibility for the systems a business depends on.</p>
+
+  <div class="grid2">
+    <div class="card"><h4>Vision</h4><p>To be the engineering partner that businesses in Africa and
+    abroad trust with the systems they cannot afford to get wrong.</p></div>
+    <div class="card"><h4>Mission</h4><p>We design, build, modernise and operate software for
+    companies whose operations depend on it working.</p></div>
+  </div>
+
+  <h3>The promise</h3>
+  <blockquote><p>The people who decide are the people who deliver.</p></blockquote>
+  <p>Senior engineers own the system from the first architectural decision through to production.
+  No handover to a junior bench after the pitch. It is testable, which is the point of a promise:
+  a client can tell whether Taskive kept it.</p>
+
+  <h3>Positioning</h3>
+  <p>For businesses that need a platform built properly, Taskive is the technical team behind it:
+  senior engineers who take responsibility for the decisions, not only the tickets. Where agencies
+  sell capacity and staffing firms sell people, Taskive sells judgment and owns the outcome.</p>
+  <p><strong>The line:</strong> The technical team behind your next platform.</p>
+
+  <h3>Who this is for</h3>
+  <ul class="plain">
+    <li><span class="n">01</span><span>Founders and operators at growing businesses, roughly 10 to
+    200 staff, who need a platform built or rebuilt and have no senior engineering leadership in
+    house.</span></li>
+    <li><span class="n">02</span><span>CTOs and heads of product who need a team that can take a
+    workstream end to end without being managed.</span></li>
+    <li><span class="n">03</span><span>Organisations modernising a system that already runs their
+    operations and cannot go down.</span></li>
+  </ul>
+
+  <h3>What Taskive is not</h3>
+  <ul class="bul">
+    <li>Not a staffing agency. The brand must never be mistaken for one, which rules out the
+    recruitment visual language entirely.</li>
+    <li>Not an offshore development shop competing on rate.</li>
+    <li>Not a design studio that subcontracts the build.</li>
+  </ul>
+  <p><strong>Differentiators.</strong> Senior-led delivery. Business-first technical decisions.
+  Direct communication with the people doing the work. One line holds all three: no layer between
+  the thinking and the building.</p>
+
+  <h3>Values</h3>
+  <p class="cap">Each value carries what contradicts it. A value you cannot break is not a value,
+  it is a slogan.</p>
+
+  <div class="val"><h4>01 Decide in the open</h4>
+   <p>Every technical decision is written down, with the reasoning and the alternatives that were
+   considered. Clients inherit systems, not just software, and a decision nobody can reconstruct is
+   a liability.</p>
+   <p class="cx"><i>Shows as</i> decision records in every engagement; options presented with
+   trade-offs rather than a single recommendation. <b>Contradicted by</b> "trust us, it's the right
+   stack."</p></div>
+
+  <div class="val"><h4>02 Own the outcome</h4>
+   <p>We are accountable for whether the system works in production, not for whether the tickets
+   closed. The gap between delivered and working is where most projects die.</p>
+   <p class="cx"><i>Shows as</i> staying through launch and the first months of operation; reporting
+   our own problems before anyone asks. <b>Contradicted by</b> billing for a sprint that shipped
+   nothing usable.</p></div>
+
+  <div class="val"><h4>03 Engineer for the second year</h4>
+   <p>We build for the team that maintains it after us, which may not be us. The cost of software
+   sits in its second and third year, not its first.</p>
+   <p class="cx"><i>Shows as</i> documentation, tests and handover treated as deliverables rather
+   than extras. <b>Contradicted by</b> cleverness only its author can maintain.</p></div>
+
+  <div class="val"><h4>04 Say the hard thing early</h4>
+   <p>We raise the problem while it is still cheap to fix, including when raising it costs us the
+   work. A partner who only agrees is worth less than no partner.</p>
+   <p class="cx"><i>Shows as</i> telling a client they do not need what they asked for; scoping
+   down. <b>Contradicted by</b> quoting for a build that should have been a spreadsheet.</p></div>
+
+  <div class="val"><h4>05 Leave it better documented than we found it</h4>
+   <p>Every system we touch is clearer when we leave than when we arrived. Most of our work is on
+   systems other people started.</p>
+   <p class="cx"><i>Shows as</i> mapping what exists before changing it, and leaving the map behind.
+   <b>Contradicted by</b> a handover call and a repository link.</p></div>
+
+  <h3>Archetype</h3>
+  <p><strong>Sage, with Ruler.</strong> Sage leads: the authority comes from understanding,
+  explanation and telling the truth about trade-offs. Ruler supports: responsibility, order, and
+  stewardship of systems that matter. Together they give a brand that is calm, precise and
+  accountable.</p>
+  <ul class="bul">
+    <li><strong>Not Magician.</strong> Transformation as spectacle is the register of agencies that
+    overpromise.</li>
+    <li><strong>Not Creator.</strong> Novelty for its own sake is the opposite of engineering for
+    the second year.</li>
+    <li><strong>Not Hero.</strong> The client is the hero. The positioning line already says Taskive
+    stands behind them.</li>
+  </ul>
+</section><section id="voice"><div class="rule"></div>
+  <div class="eyebrow">02 · Voice and messaging</div>
+  <h2>How Taskive sounds</h2>
+  <p class="lead">Plain, specific and unhurried. Short sentences carry the weight.</p>
+
+  <h3>Principles</h3>
+  <ul class="plain">
+    <li><span class="n">01</span><span><strong>Plain, specific and unhurried.</strong> Short
+    sentences carry the weight.</span></li>
+    <li><span class="n">02</span><span><strong>Explain before claiming.</strong> A number with no
+    method behind it is marketing.</span></li>
+    <li><span class="n">03</span><span><strong>Name the trade-off out loud.</strong> Every
+    recommendation says what it costs.</span></li>
+    <li><span class="n">04</span><span><strong>Never boast in the first person plural.</strong>
+    "We are passionate about excellence" says nothing.</span></li>
+    <li><span class="n">05</span><span><strong>Write for one reader.</strong> An operator with a
+    problem, not an audience.</span></li>
+  </ul>
+
+  <h3>Tone by situation</h3>
+  <table><thead><tr><th>Situation</th><th>Dial</th></tr></thead><tbody>
+   <tr><td>Marketing page</td><td>Confident, concrete, no superlatives. Lead with what the reader gets.</td></tr>
+   <tr><td>Proposal</td><td>Plain and itemised. Say what is excluded as clearly as what is included.</td></tr>
+   <tr><td>Something went wrong</td><td>Direct and first. Name it, say the impact, say what happens next, no hedging.</td></tr>
+   <tr><td>Technical writing</td><td>Precise. Define a term once, then use it consistently.</td></tr>
+   <tr><td>Rejecting work</td><td>Warm and short. Say why, and point somewhere useful if you can.</td></tr>
+  </tbody></table>
+
+  <h3>Banned vocabulary</h3>
+  <p class="banned">cutting-edge · seamless · robust · leverage · world-class · revolutionary ·
+  synergy · best-in-class · game-changing · in today's fast-paced world</p>
+  <p class="cap">Also: em dashes as a default connector, and decorative quotation marks around a
+  word to signal emphasis.</p>
+
+  <h3>Before and after</h3>
+  <div class="grid2">
+    <div class="card"><h4>Before</h4><p class="cap">Taskive leverages cutting-edge technologies to
+    deliver robust, world-class digital solutions tailored to your unique business needs.</p></div>
+    <div class="card"><h4>After</h4><p class="cap">Taskive builds and runs the software your
+    business depends on. Senior engineers, from the first architecture call to production.</p></div>
+    <div class="card"><h4>Before</h4><p class="cap">We are passionate about quality and committed
+    to excellence in everything we do.</p></div>
+    <div class="card"><h4>After</h4><p class="cap">Every decision we make is written down, with the
+    options we rejected and why. You can audit the reasoning after we leave.</p></div>
+  </div>
+
+  <h3>Taglines</h3>
+  <table><tbody>
+   <tr><td>Primary</td><td>The technical team behind your next platform.</td></tr>
+   <tr><td>Supporting</td><td>The people who decide are the people who deliver.</td></tr>
+   <tr><td>Short form</td><td>Behind your platform.</td></tr>
+  </tbody></table>
+  <p class="cap">Do not invent new ones. Three is enough and a fourth dilutes the three.</p>
+
+  <h3>Boilerplate</h3>
+  <h4>One line</h4>
+  <p>Taskive is a software engineering firm that designs, builds and operates the platforms
+  businesses run on.</p>
+  <h4>Short, 40 words</h4>
+  <p>Taskive is the technical team behind your platform. Senior engineers own the decisions and the
+  delivery, from the first architecture call to the system running in production. We work with
+  businesses that need software built properly and have nobody in house to own it.</p>
+  <h4>Medium, 90 words</h4>
+  <p>Taskive is a software engineering firm working with businesses in Africa and abroad. We
+  design, build, modernise and operate the systems our clients depend on: platforms, internal
+  tools, integrations and the infrastructure under them. Engagements are led by senior engineers
+  who stay accountable through launch and into operation, and every significant technical decision
+  is written down with the alternatives that were considered. Where agencies sell capacity and
+  staffing firms sell people, Taskive sells judgment and owns the outcome. The people who decide
+  are the people who deliver.</p>
+
+  <h3>Elevator pitch</h3>
+  <p>Most companies we meet have already tried once. They have a half-finished platform, a
+  developer who left, and nobody senior who can say whether the thing is sound. Taskive takes that
+  over. Senior engineers, accountable from the architecture call through to the system running in
+  production, and every decision written down so you can audit it after we go.</p>
+
+  <h3>Mechanics</h3>
+  <ul class="bul">
+    <li>Sentence case for headings. No title case anywhere.</li>
+    <li>Numerals for anything countable: 4 engineers, 12 weeks, 30+ businesses.</li>
+    <li>Spell out the trade-off, do not imply it.</li>
+    <li>British spelling in prose. Code and product names stay as the source writes them.</li>
+  </ul>
+</section><section id="logo"><div class="rule"></div>
+  <div class="eyebrow">03 · Logo</div>
+  <h2>The severed T</h2>
+  <p class="lead">One 45 degree cut through the letter, the halves slipped apart along it. Not a
+  shape dropped into a tile: an action performed on a letterform.</p>
+
+  <div class="spec">
+    <div><svg class="" viewBox="0 0 256 256" width="120" height="120.0" fill="none" aria-hidden="true"><path d="M100.028 75.608 L100.028 54.664 L47.452 54.664 L47.452 22.92 L152.716 22.92 Z M118.028 217.0 L118.028 106.336 L183.444 40.92 L208.796 40.92 L208.796 72.664 L155.972 72.664 L155.972 217.0 Z" fill="var(--accent)"/></svg><div class="cap" style="margin-top:var(--s3)">Icon</div></div>
+    <div><svg class="" viewBox="0 0 379.29 150" width="240" height="94.91" fill="none" aria-hidden="true"><path d="M20.516 71.12 L20.516 50.456 L1.012 50.456 L1.012 38.68 L52.956 38.68 L41.18 50.456 L34.592 50.456 L34.592 57.044 Z M20.516 104.0 L20.516 83.848 L54.188 50.176 L54.188 50.456 L53.908 50.456 L34.592 69.772 L34.592 104.0 Z M53.855999999999995 104.0 77.408 38.68000000000001H93.96799999999999L117.51999999999998 104.0H102.984L98.19999999999999 90.108H73.084L68.3 104.0ZM77.03999999999999 78.608H94.336L85.68799999999999 53.4Z M148.928 105.472Q140.464 105.472 134.392 102.62Q128.32 99.768 124.916 94.616Q121.512 89.464 121.052 82.47200000000001L135.128 81.828Q135.68 85.69200000000001 137.382 88.406Q139.084 91.12 141.982 92.5Q144.88 93.88 149.112 93.88Q152.608 93.88 155.046 93.05199999999999Q157.484 92.224 158.772 90.52199999999999Q160.06 88.82 160.06 86.336Q160.06 84.036 158.95600000000002 82.334Q157.852 80.632 154.724 79.206Q151.596 77.78 145.524 76.4Q137.152 74.468 132.046 72.076Q126.94 69.684 124.64 66.05Q122.34 62.416000000000004 122.34 56.896Q122.34 51.008 125.238 46.592Q128.136 42.176 133.656 39.692Q139.176 37.208 146.812 37.208Q154.90800000000002 37.208 160.52 40.06Q166.132 42.912 169.30599999999998 47.879999999999995Q172.48 52.848 173.124 59.288000000000004L159.14 60.024Q158.864 56.62 157.3 54.09Q155.736 51.56 153.06799999999998 50.18000000000001Q150.4 48.800000000000004 146.628 48.800000000000004Q141.844 48.800000000000004 139.13 50.916000000000004Q136.416 53.032000000000004 136.416 56.436Q136.416 58.828 137.65800000000002 60.438Q138.9 62.048 141.798 63.244Q144.696 64.44 150.032 65.54400000000001Q159.14 67.384 164.43 70.19Q169.72 72.99600000000001 171.928 76.86000000000001Q174.136 80.724 174.136 85.69200000000001Q174.136 91.764 171.054 96.226Q167.972 100.688 162.31400000000002 103.08Q156.656 105.472 148.928 105.472Z M182.728 104.0V38.68000000000001H196.71200000000002V67.2L220.448 38.68000000000001H236.73200000000003L212.72000000000003 67.476L238.204 104.0H222.288L203.52 76.86L196.71200000000002 84.772V104.0Z M243.116 104.0V38.68000000000001H257.1V104.0Z M286.208 104.0 262.656 38.68000000000001H277.1L294.488 88.268L311.87600000000003 38.68000000000001H326.32L302.67600000000004 104.0Z M331.876 104.0V38.68000000000001H377.32399999999996V50.456H345.85999999999996V65.452H376.21999999999997V77.044H345.85999999999996V92.224H378.06V104.0Z" fill="var(--accent)"/></svg><div class="cap" style="margin-top:var(--s3)">Wordmark · the primary logo</div></div>
+  </div>
+
+  <h3>The two forms</h3>
+  <p><strong>The icon</strong> carries the slip open: both halves move along the cut, so the gap is
+  unmistakable and the mark reads as cut rather than broken.</p>
+  <p><strong>The wordmark</strong> takes the same cut straight out of the T with no displacement.
+  Slipping the pieces inside a word pushes the upper half left of the stem, the logo reads as
+  TTASKIVE, and the whole thing looks damaged. Same idea, two intensities: the mark states it, the
+  wordmark echoes it.</p>
+
+  <h3>Construction</h3>
+  <p>Drawn on a 256 unit grid, Geist 700 outlined. The cut runs at exactly 45 degrees through the
+  crossbar's right end and into the stem. The halves move 9 units each along the perpendicular. In
+  the wordmark the gap is 9 units wide at 92pt with no displacement. These are fixed: a cut
+  letterform reads as broken rather than engineered the moment the gap drifts or the angle softens.</p>
+
+  <h3>The family</h3>
+  <table><thead><tr><th>Variation</th><th>When</th><th>File</th></tr></thead><tbody>
+   <tr><td>Wordmark</td><td>The primary logo. Default everywhere.</td><td><code>taskive-wordmark-*.svg</code></td></tr>
+   <tr><td>Wordmark, plain</td><td>Only inside a lockup, where the icon already carries the cut.</td><td><code>taskive-wordmark-plain-*.svg</code></td></tr>
+   <tr><td>Icon</td><td>Square spaces where the name is present: favicon, avatar, app icon.</td><td><code>taskive-icon-*.svg</code></td></tr>
+   <tr><td>Lockup</td><td>Wide signs, email signatures, deck covers.</td><td><code>taskive-lockup-*.svg</code></td></tr>
+   <tr><td>Lockup, stacked</td><td>Narrow or square spaces, merchandise, signage.</td><td><code>taskive-lockup-stacked-*.svg</code></td></tr>
+  </tbody></table>
+  <p>Each comes in three inks: <code>chartreuse</code> for dark surfaces, <code>ink</code> for light
+  surfaces and print, <code>bone</code> for one-colour reversed work.</p>
+
+  <h3>It holds at size</h3>
+  <div class="spec">
+    <div style="text-align:center"><svg class="" viewBox="0 0 256 256" width="96" height="96.0" fill="none" aria-hidden="true"><path d="M100.028 75.608 L100.028 54.664 L47.452 54.664 L47.452 22.92 L152.716 22.92 Z M118.028 217.0 L118.028 106.336 L183.444 40.92 L208.796 40.92 L208.796 72.664 L155.972 72.664 L155.972 217.0 Z" fill="var(--accent)"/></svg><div class="cap">96</div></div>
+    <div style="text-align:center"><svg class="" viewBox="0 0 256 256" width="48" height="48.0" fill="none" aria-hidden="true"><path d="M100.028 75.608 L100.028 54.664 L47.452 54.664 L47.452 22.92 L152.716 22.92 Z M118.028 217.0 L118.028 106.336 L183.444 40.92 L208.796 40.92 L208.796 72.664 L155.972 72.664 L155.972 217.0 Z" fill="var(--accent)"/></svg><div class="cap">48</div></div>
+    <div style="text-align:center"><svg class="" viewBox="0 0 256 256" width="32" height="32.0" fill="none" aria-hidden="true"><path d="M100.028 75.608 L100.028 54.664 L47.452 54.664 L47.452 22.92 L152.716 22.92 Z M118.028 217.0 L118.028 106.336 L183.444 40.92 L208.796 40.92 L208.796 72.664 L155.972 72.664 L155.972 217.0 Z" fill="var(--accent)"/></svg><div class="cap">32</div></div>
+    <div style="text-align:center"><svg class="" viewBox="0 0 256 256" width="16" height="16.0" fill="none" aria-hidden="true"><path d="M100.028 75.608 L100.028 54.664 L47.452 54.664 L47.452 22.92 L152.716 22.92 Z M118.028 217.0 L118.028 106.336 L183.444 40.92 L208.796 40.92 L208.796 72.664 L155.972 72.664 L155.972 217.0 Z" fill="var(--accent)"/></svg><div class="cap">16</div></div>
+    <div class="cap" style="max-width:24ch">Below about 14px the gap closes and it becomes a plain
+    T. That is the floor.</div>
+  </div>
+
+  <h3>Clear space and minimum sizes</h3>
+  <p>Clear space on all four sides equals the height of the T's crossbar: one quarter of the icon's
+  height, or one quarter of the wordmark's cap height. Nothing enters it, including other logos,
+  rules and the edge of the page.</p>
+  <table><thead><tr><th>Form</th><th class="num">Minimum</th></tr></thead><tbody>
+   <tr><td>Icon</td><td class="num">16px</td></tr>
+   <tr><td>Wordmark</td><td class="num">88px wide</td></tr>
+   <tr><td>Lockup, horizontal</td><td class="num">150px</td></tr>
+   <tr><td>Lockup, stacked</td><td class="num">96px</td></tr>
+  </tbody></table>
+
+  <h3>The one rule</h3>
+  <blockquote><p>The cut appears once in any piece.</p></blockquote>
+  <p>Wordmark alone as the primary logo. Icon only where the space is square and the name is
+  already present. Where both must appear together, the wordmark runs plain.</p>
+
+  <h3 class="never">Misuse</h3>
+  <ul class="bul">
+    <li>Recolouring it to anything outside the three inks.</li>
+    <li>Putting the accent on a light surface. It measures 1.19 on paper.</li>
+    <li>Bone or white type on an accent fill. It measures 1.07.</li>
+    <li>Closing, widening or softening the cut, or changing its angle.</li>
+    <li>Rotating, skewing, stretching, or adding a shadow, outline, gradient or glow.</li>
+    <li>Placing the icon next to the nicked wordmark, which stutters.</li>
+    <li>Rebuilding it from live text. The shipped files are outlines for a reason.</li>
+    <li>Putting it over a busy photograph, or anywhere its clear space is broken.</li>
+  </ul>
+</section><section id="colour"><div class="rule"></div>
+  <div class="eyebrow">04 · Colour</div>
+  <h2>Dark-led, and measured</h2>
+  <p class="lead">Near-black surfaces are the default rather than a mode. The accent is luminous on
+  black and invisible on white, and that constraint shapes the system rather than being worked
+  around.</p>
+  <p>Every number here is a measured contrast ratio against the surface named, not an estimate. AA
+  needs 4.5 for body text, 3.0 for large text and for the edges of interactive components.</p>
+
+  <h3>Surfaces</h3>
+  <div class="sw"><span class="chip" style="background:#0a0b0d"></span><span class="tk">surface-void</span><span class="hx">#0a0b0d</span><span class="ra"></span><span class="us">The default page surface. Dark is the brand&#39;s home.</span></div>
+  <div class="sw"><span class="chip" style="background:#16181c"></span><span class="tk">surface-panel</span><span class="hx">#16181c</span><span class="ra"></span><span class="us">Cards, rows, anything lifted off the page.</span></div>
+  <div class="sw"><span class="chip" style="background:#1e2127"></span><span class="tk">surface-raised</span><span class="hx">#1e2127</span><span class="ra"></span><span class="us">Menus, popovers, the layer above a panel.</span></div>
+  <div class="sw"><span class="chip" style="background:#262a30"></span><span class="tk">hairline</span><span class="hx">#262a30</span><span class="ra"></span><span class="us">Separators and table rules. Decorative, so exempt from the 3:1 rule.</span></div>
+  <div class="sw"><span class="chip" style="background:#5e6570"></span><span class="tk">boundary</span><span class="hx">#5e6570</span><span class="ra">3.35</span><span class="us">The visible edge of inputs and secondary buttons.</span></div>
+
+  <h3>Text</h3>
+  <div class="sw"><span class="chip" style="background:#e8e9e6"></span><span class="tk">text-primary</span><span class="hx">#e8e9e6</span><span class="ra">16.15</span><span class="us">Headings and body.</span></div>
+  <div class="sw"><span class="chip" style="background:#a9aeb5"></span><span class="tk">text-secondary</span><span class="hx">#a9aeb5</span><span class="ra">8.82</span><span class="us">Supporting copy and captions.</span></div>
+  <div class="sw"><span class="chip" style="background:#8a9099"></span><span class="tk">text-muted</span><span class="hx">#8a9099</span><span class="ra">6.12</span><span class="us">Labels and metadata. Clears AA on all three surfaces.</span></div>
+  <div class="sw"><span class="chip" style="background:#5a6069"></span><span class="tk">text-disabled</span><span class="hx">#5a6069</span><span class="ra">3.11</span><span class="us">Disabled controls only. Below AA by design.</span></div>
+
+  <h3>Accent and states</h3>
+  <div class="sw"><span class="chip" style="background:#cbf03a"></span><span class="tk">accent</span><span class="hx">#cbf03a</span><span class="ra">15.06</span><span class="us">The brand and the primary action. Never a status.</span></div>
+  <div class="sw"><span class="chip" style="background:#3fd68b"></span><span class="tk">state-positive</span><span class="hx">#3fd68b</span><span class="ra">10.50</span><span class="us">Success, complete, healthy.</span></div>
+  <div class="sw"><span class="chip" style="background:#ffc94d"></span><span class="tk">state-caution</span><span class="hx">#ffc94d</span><span class="ra">12.86</span><span class="us">Needs attention. An interface state only, never marketing.</span></div>
+  <div class="sw"><span class="chip" style="background:#ff6b6b"></span><span class="tk">state-negative</span><span class="hx">#ff6b6b</span><span class="ra">7.09</span><span class="us">Error, failed, destructive.</span></div>
+
+  <h3>Where boundary fails</h3>
+  <table><thead><tr><th>Token</th><th class="num">On void</th><th class="num">On panel</th><th class="num">On raised</th></tr></thead><tbody>
+   <tr><td><code>boundary</code></td><td class="num">3.35</td><td class="num">3.02</td><td class="num fail">2.74</td></tr>
+   <tr><td><code>text-muted</code></td><td class="num">6.12</td><td class="num">5.53</td><td class="num">5.02</td></tr>
+  </tbody></table>
+  <p>No border exists that is both light enough to pass 3:1 on a raised surface and quiet enough to
+  look right. So <strong>components on a raised surface take a fill instead of an outline.</strong>
+  That is a rule discovered by measuring, not a preference.</p>
+
+  <h3>Light, for print and documents</h3>
+  <div class="sw"><span class="chip" style="background:#f4f4f1"></span><span class="tk">surface-void</span><span class="hx">#f4f4f1</span><span class="ra"></span><span class="us">Paper. Documents, invoices, anything printed.</span></div>
+  <div class="sw"><span class="chip" style="background:#101216"></span><span class="tk">text-primary</span><span class="hx">#101216</span><span class="ra">17.01</span><span class="us">Headings and body on paper.</span></div>
+  <div class="sw"><span class="chip" style="background:#3a3f48"></span><span class="tk">text-secondary</span><span class="hx">#3a3f48</span><span class="ra">9.60</span><span class="us">Reading copy on light.</span></div>
+  <div class="sw"><span class="chip" style="background:#6a6f78"></span><span class="tk">text-muted</span><span class="hx">#6a6f78</span><span class="ra">4.58</span><span class="us">Labels on light. Just clears AA.</span></div>
+  <div class="sw"><span class="chip" style="background:#767b84"></span><span class="tk">boundary</span><span class="hx">#767b84</span><span class="ra">3.93</span><span class="us">Control edges on light.</span></div>
+  <p>The accent measures <strong>1.19</strong> on paper. It never appears on a light surface.
+  Invoices, contracts, printed proposals and anything photocopied run on ink alone.</p>
+
+  <h3>The five rules</h3>
+  <ul class="plain">
+    <li><span class="n">01</span><span>The accent never signals a state. It means the brand and the
+    primary action, nothing else. The moment it also means success, neither meaning survives.</span></li>
+    <li><span class="n">02</span><span>Text on an accent fill is always <code>text-on-accent</code>,
+    which measures 15.06. Bone on accent measures 1.07 and is forbidden.</span></li>
+    <li><span class="n">03</span><span>The accent never touches a light surface.</span></li>
+    <li><span class="n">04</span><span>Boundary lives on void and panel only. On raised, components
+    take a fill.</span></li>
+    <li><span class="n">05</span><span>Colour never carries meaning by itself. Every state is also
+    an icon and a word.</span></li>
+  </ul>
+
+  <h3>States in use</h3>
+  <div class="spec">
+    <span class="st p"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="check"><path d="M4 12L10 18L20 6"/></svg>on track</span>
+    <span class="st c"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="alert"><path d="M12 3L22 20H2ZM12 9V14M12 16.5V18"/></svg>blocked</span>
+    <span class="st n"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="alert"><path d="M12 3L22 20H2ZM12 9V14M12 16.5V18"/></svg>failed</span>
+    <span class="cap" style="max-width:26ch">Remove the colour and the interface still reads. That
+    is the test.</span>
+  </div>
+
+  <h3>The caution colour</h3>
+  <p><code>state-caution</code> is the warmest value in the palette and the nearest neighbour to the
+  colour family the brand rules out. It is here because the three states have to be told apart at a
+  glance and a second yellow-green would collide with the accent. It is scoped to interface states
+  and never appears in marketing, on public pages, or in any printed piece.</p>
+</section><section id="type"><div class="rule"></div>
+  <div class="eyebrow">05 · Typography</div>
+  <h2>Three faces, one job each</h2>
+  <p class="lead">If a face is doing a second job, something is wrong.</p>
+
+  <table><thead><tr><th>Face</th><th>Job</th><th>Never</th></tr></thead><tbody>
+   <tr><td>Geist 600–700</td><td>Headings, down to 21px</td><td>Body copy. Anything under 21px.</td></tr>
+   <tr><td>Inter 400–600</td><td>Everything read in sentences</td><td>Headings.</td></tr>
+   <tr><td>IBM Plex Mono 400–500</td><td>Labels, figures, statuses, navigation</td><td>Prose. Headings.</td></tr>
+  </tbody></table>
+
+  <h3>The scale</h3>
+  <div class="ts"><span class="n">display</span><span class="m">Geist 700 · 64/1.02 · −2.5</span><span class="x" style="font-family:var(--display);font-weight:700;font-size:40px;letter-spacing:-2.5px">The technical team behind</span></div>
+  <div class="ts"><span class="n">h1</span><span class="m">Geist 700 · 48/1.05 · −1.7</span><span class="x" style="font-family:var(--display);font-weight:700;font-size:40px;letter-spacing:-1.7px">A platform you can depend on</span></div>
+  <div class="ts"><span class="n">h2</span><span class="m">Geist 700 · 36/1.10 · −1.1</span><span class="x" style="font-family:var(--display);font-weight:700;font-size:36px;letter-spacing:-1.1px">How an engagement runs</span></div>
+  <div class="ts"><span class="n">h3</span><span class="m">Geist 600 · 27/1.20 · −0.6</span><span class="x" style="font-family:var(--display);font-weight:600;font-size:27px;letter-spacing:-0.6px">Decide in the open</span></div>
+  <div class="ts"><span class="n">h4</span><span class="m">Geist 600 · 21/1.30 · −0.3</span><span class="x" style="font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-0.3px">Architecture decision records</span></div>
+  <div class="ts"><span class="n">lead</span><span class="m">Inter 400 · 19/1.60</span><span class="x" style="font-family:var(--sans);font-weight:400;font-size:19px;letter-spacing:0">Senior engineers own the decisions and the delivery.</span></div>
+  <div class="ts"><span class="n">body</span><span class="m">Inter 400 · 16/1.70</span><span class="x" style="font-family:var(--sans);font-weight:400;font-size:16px;letter-spacing:0">We design, build, modernise and operate software.</span></div>
+  <div class="ts"><span class="n">small</span><span class="m">Inter 400 · 14/1.60</span><span class="x" style="font-family:var(--sans);font-weight:400;font-size:14px;letter-spacing:0">Twelve weeks, four senior engineers.</span></div>
+  <div class="ts"><span class="n">caption</span><span class="m">Inter 400 · 13/1.50</span><span class="x" style="font-family:var(--sans);font-weight:400;font-size:13px;letter-spacing:0">Measured against surface-void.</span></div>
+  <div class="ts"><span class="n">label</span><span class="m">Plex Mono 500 · 11/1.40 · +.14em</span><span class="x" style="font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em">ENGAGEMENT · 12 WEEKS</span></div>
+  <div class="ts"><span class="n">data</span><span class="m">Plex Mono 400 · 13/1.40</span><span class="x" style="font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:0">99.97% · 400,000+ · on track</span></div>
+
+  <h3>Rules</h3>
+  <ul class="plain">
+    <li><span class="n">01</span><span><strong>Geist is for headings and nothing else.</strong> It
+    is drawn to be looked at, not read in paragraphs, and it stops at 21px.</span></li>
+    <li><span class="n">02</span><span><strong>Inter carries everything read in sentences.</strong>
+    If someone will read more than one line of it, it is Inter.</span></li>
+    <li><span class="n">03</span><span><strong>Plex Mono is for labels, figures and statuses.</strong>
+    The test: did a machine produce this value, or is it a field name? Then mono.</span></li>
+    <li><span class="n">04</span><span><strong>Body copy runs 60 to 75 characters per line.</strong>
+    Wider and people lose their place returning to the left edge.</span></li>
+    <li><span class="n">05</span><span><strong>One display per page.</strong> Two competing
+    statements means neither is one.</span></li>
+    <li><span class="n">06</span><span>Headings are sentence case. Only <code>label</code> is
+    uppercase, and it always is.</span></li>
+  </ul>
+
+  <h3>Fallbacks and hosting</h3>
+  <p>All three are on Google Fonts. <strong>Self-host them in production.</strong> Loading them
+  render-blocking from a third party costs more than it saves, and the site this governs already
+  measures its Largest Contentful Paint.</p>
+  <p>Only the weights in the scale are licensed into the build: Geist 600 and 700, Inter 400, 500
+  and 600, Plex Mono 400 and 500. Do not add a weight without adding it to this book first.</p>
+  <p><strong>Numerals.</strong> Tabular figures everywhere a number can change or be compared:
+  tables, dashboards, invoices, prices, statuses. Proportional figures in prose.</p>
+</section><section id="grid"><div class="rule"></div>
+  <div class="eyebrow">06 · Grid and space</div>
+  <h2>A four pixel base and one angle</h2>
+  <p class="lead">Nothing sits at a value that is not on the scale.</p>
+
+  <h3>Spacing</h3>
+  <div class="sp"><span class="n">space-1</span><span class="bar" style="width:8.8px"></span><span class="u">4px · Icon to its label</span></div>
+  <div class="sp"><span class="n">space-2</span><span class="bar" style="width:17.6px"></span><span class="u">8px · Inside a chip or tag</span></div>
+  <div class="sp"><span class="n">space-3</span><span class="bar" style="width:26.400000000000002px"></span><span class="u">12px · Label to field</span></div>
+  <div class="sp"><span class="n">space-4</span><span class="bar" style="width:35.2px"></span><span class="u">16px · Inside a card</span></div>
+  <div class="sp"><span class="n">space-5</span><span class="bar" style="width:52.800000000000004px"></span><span class="u">24px · Between cards. The grid gutter</span></div>
+  <div class="sp"><span class="n">space-6</span><span class="bar" style="width:70.4px"></span><span class="u">32px · Section padding, tight</span></div>
+  <div class="sp"><span class="n">space-7</span><span class="bar" style="width:105.60000000000001px"></span><span class="u">48px · Between sections on mobile. The depth of the cut on a section</span></div>
+  <div class="sp"><span class="n">space-8</span><span class="bar" style="width:140.8px"></span><span class="u">64px · Between sections</span></div>
+  <div class="sp"><span class="n">space-9</span><span class="bar" style="width:211.20000000000002px"></span><span class="u">96px · A major break in the page</span></div>
+  <div class="sp"><span class="n">space-10</span><span class="bar" style="width:281.6px"></span><span class="u">128px · Page top and tail</span></div>
+
+  <h3>Grid</h3>
+  <p>Twelve columns, a 24px gutter, 1280px maximum content width, 80px margin on desktop and 24px
+  on mobile. Twelve divides by two, three, four and six, so a row of two, three, four or six cards
+  all sit on the same grid without a special case.</p>
+  <table><thead><tr><th>Breakpoint</th><th class="num">Columns</th><th class="num">Margin</th></tr></thead><tbody>
+   <tr><td>≥ 1280</td><td class="num">12</td><td class="num">80</td></tr>
+   <tr><td>1024–1279</td><td class="num">12</td><td class="num">48</td></tr>
+   <tr><td>768–1023</td><td class="num">8</td><td class="num">32</td></tr>
+   <tr><td>&lt; 768</td><td class="num">4</td><td class="num">24</td></tr>
+  </tbody></table>
+  <p>Below 768 every multi-column row stacks, menus stack rather than sticking, toolbars wrap, and
+  a wide table scrolls inside its own box rather than pushing the page wide.</p>
+
+  <h3>Radius</h3>
+  <table><thead><tr><th>Token</th><th class="num">Value</th><th>Use</th></tr></thead><tbody>
+   <tr><td><code>radius-none</code></td><td class="num">0</td><td>Plates, section edges, anything the cut touches.</td></tr>
+   <tr><td><code>radius-sm</code></td><td class="num">2px</td><td>Buttons, inputs, chips. The default.</td></tr>
+   <tr><td><code>radius-md</code></td><td class="num">4px</td><td>Cards and panels. The largest in the system.</td></tr>
+  </tbody></table>
+  <p>There is no larger radius and no pill. The brand owns one angle; rounding everything else
+  would dilute it.</p>
+
+  <h3>The 45 degree cut</h3>
+  <p>The device that carries the brand where the logo is absent. It is the part people recognise
+  before they read the name, so its rules are the strictest here.</p>
+  <div class="cutband">Section transition · a fixed 48px</div>
+  <div class="spec"><div class="cutplate"></div>
+    <span class="cap" style="max-width:28ch">On a plate, 38 per cent of the short side, which is the
+    same ratio the logo uses.</span></div>
+  <ul class="plain">
+    <li><span class="n">01</span><span><strong>Exactly 45 degrees, every time.</strong> A cut at 40
+    or 50 reads as a mistake rather than a decision.</span></li>
+    <li><span class="n">02</span><span><strong>Once per composition.</strong> Two cut corners in one
+    view and the device becomes a pattern, which is the opposite of a signature.</span></li>
+    <li><span class="n">03</span><span><strong>Depth.</strong> 38 per cent of the short side on a
+    plate, a fixed 48px on a full-width section.</span></li>
+    <li><span class="n">04</span><span><strong>Never across a face, never across text.</strong> It
+    cuts containers, never content.</span></li>
+    <li><span class="n">05</span><span>Everything it does not touch stays at
+    <code>radius-sm</code>.</span></li>
+  </ul>
+  <p class="cap">Where it may appear: a section transition, the lower left of one feature card, an
+  image crop, a table header, a cover plate. Where it may not: cards in a repeating grid, buttons,
+  inputs, avatars, icons.</p>
+</section><section id="icons"><div class="rule"></div>
+  <div class="eyebrow">07 · Iconography</div>
+  <h2>Drawn from the same geometry as the mark</h2>
+  <p class="lead">If an icon could sit in any other brand's set, it is wrong.</p>
+
+  <div class="iset"><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="arrow-right"><path d="M3 12H21M14 5L21 12L14 19"/></svg><figcaption>arrow-right</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="arrow-up-right"><path d="M6 18L18 6M9 6H18V15"/></svg><figcaption>arrow-up-right</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="check"><path d="M4 12L10 18L20 6"/></svg><figcaption>check</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="close"><path d="M5 5L19 19M19 5L5 19"/></svg><figcaption>close</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="plus"><path d="M12 4V20M4 12H20"/></svg><figcaption>plus</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="chevron-right"><path d="M9 5L16 12L9 19"/></svg><figcaption>chevron-right</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="chevron-down"><path d="M5 9L12 16L19 9"/></svg><figcaption>chevron-down</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="document"><path d="M6 3H15L19 7V21H6ZM15 3V7H19"/></svg><figcaption>document</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="layers"><path d="M12 3L21 8L12 13L3 8ZM3 14L12 19L21 14"/></svg><figcaption>layers</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="grid"><path d="M4 4H11V11H4ZM13 4H20V11H13ZM4 13H11V20H4ZM13 13H20V20H13Z"/></svg><figcaption>grid</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="mail"><path d="M3 6H21V18H3ZM3 6L12 13L21 6"/></svg><figcaption>mail</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="download"><path d="M12 3V15M7 10L12 15L17 10M4 20H20"/></svg><figcaption>download</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="external"><path d="M14 4H20V10M20 4L11 13M17 14V20H4V7H10"/></svg><figcaption>external</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="menu"><path d="M4 7H20M4 12H20M4 17H20"/></svg><figcaption>menu</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="alert"><path d="M12 3L22 20H2ZM12 9V14M12 16.5V18"/></svg><figcaption>alert</figcaption></figure><figure class="icell"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="code"><path d="M9 7L4 12L9 17M15 7L20 12L15 17"/></svg><figcaption>code</figcaption></figure></div>
+
+  <h3>The rules</h3>
+  <ul class="plain">
+    <li><span class="n">01</span><span><strong>24 unit grid.</strong> Everything is drawn at 24 and
+    scaled from there, with a 2 unit margin so icons optically align in a row.</span></li>
+    <li><span class="n">02</span><span><strong>1.5 stroke, never filled.</strong> The only filled
+    form in the whole system is the logo. A filled icon reads as a different family.</span></li>
+    <li><span class="n">03</span><span><strong>Square caps, mitred joins.</strong> Corners stay as
+    sharp as the mark. No rounded caps, no rounded joins.</span></li>
+    <li><span class="n">04</span><span><strong>Right angles and 45 degrees only.</strong> No
+    arbitrary diagonals, and no curves unless a circle is the actual subject.</span></li>
+    <li><span class="n">05</span><span><strong>Stroke scales with the icon.</strong> 1.5 at 24, 2 at
+    32, 3 at 48.</span></li>
+    <li><span class="n">06</span><span><strong>One concept per icon.</strong> If it needs a badge to
+    explain it, the concept is wrong.</span></li>
+  </ul>
+
+  <div class="spec">
+    <span style="color:var(--text-primary)"><svg class="ic" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="layers"><path d="M12 3L21 8L12 13L3 8ZM3 14L12 19L21 14"/></svg></span>
+    <span style="color:var(--text-primary)"><svg class="ic" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="layers"><path d="M12 3L21 8L12 13L3 8ZM3 14L12 19L21 14"/></svg></span>
+    <span style="color:var(--text-primary)"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="layers"><path d="M12 3L21 8L12 13L3 8ZM3 14L12 19L21 14"/></svg></span>
+    <span style="color:var(--text-primary)"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="layers"><path d="M12 3L21 8L12 13L3 8ZM3 14L12 19L21 14"/></svg></span>
+    <span class="cap" style="max-width:30ch">An icon drawn at 24 and shown at 48 with a 1.5 stroke
+    looks starved. The stroke goes up with it.</span>
+  </div>
+
+  <h3>Pairing with text</h3>
+  <p>An icon sits 4px from its label and aligns to the text's cap height, not its bounding box. At
+  body size use a 16px icon; at small, 14px; at h3 and above, 24px.</p>
+  <p>An icon-only button always carries an <code>aria-label</code>. A decorative icon beside a label
+  that already says the same thing is <code>aria-hidden="true"</code>.</p>
+
+  <h3>Icons and state</h3>
+  <p>An icon never carries a meaning alone. Positive is <code>check</code> with
+  <code>state-positive</code>; caution and negative both use <code>alert</code>, separated by colour
+  and by the word beside them. They share a glyph deliberately, and the word is what a reader
+  relies on.</p>
+
+  <h3>Adding one</h3>
+  <p>Draw it at 24 with the rules above, name it for what it is rather than what it looks like
+  (<code>download</code>, not <code>down-arrow-tray</code>), and add it to this page. An icon that
+  is not listed here is not in the set.</p>
+
+  <h3>In code</h3>
+  <p>The shipped files carry <code>stroke="#101216"</code>. Inline the SVG and set
+  <code>stroke="currentColor"</code> so each icon takes the text colour around it, which is what
+  this page does. There is deliberately no second colour variant of every file.</p>
+</section><section id="imagery"><div class="rule"></div>
+  <div class="eyebrow">08 · Imagery</div>
+  <h2>Three kinds of picture, and no others</h2>
+  <p class="lead">Taskive does not have a photography style, and that is deliberate. A firm that
+  sells judgment has nothing to gain from stock pictures of people pointing at a monitor.</p>
+  <p>The brand's visual weight is carried by type, surface and the cut. Where a picture is
+  genuinely needed, there are three kinds.</p>
+
+  <h3>01 The work</h3>
+  <p>Screens of what was actually built. Product interfaces, dashboards, the real thing.</p>
+  <ul class="bul">
+    <li>Cropped to one idea. A full screenshot at thumbnail size says nothing.</li>
+    <li>Shown on <code>surface-panel</code> with a hairline edge, never floating with a shadow.</li>
+    <li>Real data where it can be shared, clearly plausible data where it cannot. Never lorem ipsum
+    in a screenshot: it reads as a mock-up of a mock-up.</li>
+    <li>The cut may crop one of these, once per page.</li>
+  </ul>
+
+  <h3>02 The people</h3>
+  <p>Only Taskive's own people, and only when the page is about them.</p>
+  <ul class="bul">
+    <li>Plain background, even light, no studio gloss and no props.</li>
+    <li>Consistent crop across the whole set, taken in one session. Three good photographs matching
+    each other beat ten that do not.</li>
+    <li>Never a stock photograph of a person presented as a team member, a client or a
+    testimonial.</li>
+  </ul>
+
+  <h3>03 Diagrams</h3>
+  <p>The most on-brand image Taskive can publish. Architecture, sequence, data flow, decision
+  trees.</p>
+  <ul class="bul">
+    <li>Drawn with the icon rules: right angles and 45 degrees, 1.5 stroke at a 24 base.</li>
+    <li><code>surface-panel</code> ground, primary labels, muted annotation.</li>
+    <li>The accent marks the one thing the diagram is about, and nothing else.</li>
+    <li>Labels in <code>label</code> or <code>data</code>, never in Geist.</li>
+    <li>Readable in one colour. If removing colour destroys it, it is a chart, not a diagram.</li>
+  </ul>
+
+  <h3 class="never">Never</h3>
+  <ul class="bul">
+    <li>Stock photography of offices, handshakes, laptops or lightbulbs.</li>
+    <li>Abstract 3D renders, glowing networks, circuit boards, or a globe with lines on it.</li>
+    <li>Gradient meshes and blurred colour washes.</li>
+    <li>AI-generated people, anywhere, for any purpose.</li>
+    <li>A photograph of a public figure, a client's staff, or anyone who has not agreed.</li>
+    <li>Illustration as decoration. If an illustration is not explaining something, it does not
+    belong.</li>
+  </ul>
+  <p>No filters, no duotones, no overlays other than a flat scrim where text must sit over an
+  image. Text never sits over a busy area of a photograph: move the text or crop the photograph.</p>
+</section>
+
+<section id="motion"><div class="rule"></div>
+  <div class="eyebrow">09 · Motion</div>
+  <h2>Functional, never performed</h2>
+  <p class="lead">Motion shows where something came from or that something changed. Nothing in this
+  system animates to be admired.</p>
+
+  <h3>Durations</h3>
+  <table><thead><tr><th>Token</th><th class="num">Value</th><th>Use</th></tr></thead><tbody>
+   <tr><td>instant</td><td class="num">0ms</td><td>State changes the user caused and expects to be immediate.</td></tr>
+   <tr><td>fast</td><td class="num">120ms</td><td>Hover, focus, small colour and border changes.</td></tr>
+   <tr><td>base</td><td class="num">200ms</td><td>Menus, popovers, disclosure, tab changes.</td></tr>
+   <tr><td>slow</td><td class="num">320ms</td><td>A panel or drawer entering from an edge.</td></tr>
+  </tbody></table>
+  <p>Nothing animates for longer than 320ms. If something needs longer, it is a page transition and
+  should be a page.</p>
+
+  <h3>Easing</h3>
+  <p>Entering uses <code>cubic-bezier(0.2, 0, 0, 1)</code>, leaving uses
+  <code>cubic-bezier(0.4, 0, 1, 1)</code>. Entering is slower than leaving. Nothing bounces,
+  overshoots or springs.</p>
+
+  <div class="grid2">
+    <div class="card"><h4>May move</h4><p class="cap">Opacity. Position, by no more than 16px.
+    Colour, between two tokens.</p></div>
+    <div class="card"><h4 class="never">May not move</h4><p class="cap">The logo, ever. It is never
+    animated, assembled, drawn on or made to slip apart. Scale on text. Anything that loops. Parallax.
+    The page's own scroll position.</p></div>
+  </div>
+
+  <h3>Reduce Motion</h3>
+  <p>Every animation ends inside a reduced-motion rule, and anything driven by script checks the
+  preference and puts the element at its finished position instead of starting.</p>
+  <p>An element's resting appearance lives in its own style, never in the end state of an
+  animation. Nothing starts invisible waiting for motion to reveal it, because for a reader with
+  the preference set it would never arrive.</p>
+</section>
+
+<section id="apps"><div class="rule"></div>
+  <div class="eyebrow">10 · Applications</div>
+  <h2>How the system lands</h2>
+  <p class="lead">Each entry says what is fixed. Anything not fixed here is yours to decide, within
+  the foundations.</p>
+
+  <h3>Website · taskive.tech</h3>
+  <ul class="bul">
+    <li>Void ground throughout. Light surfaces appear only inside a document the visitor downloads.</li>
+    <li>Header: lockup at 150px wide, left. Navigation in <code>label</code>. One accent button,
+    "Start an engagement", and it is the only accent above the fold.</li>
+    <li>Hero: one display, one lead paragraph at 480px maximum, two buttons.</li>
+    <li>Section rhythm: 64px between sections on desktop, 48px on mobile.</li>
+    <li>The cut appears once per page, on a single section transition.</li>
+    <li>Figures in <code>data</code> with tabular numerals.</li>
+    <li>Favicon: the icon <strong>with its near-black ground baked in</strong>, not the transparent
+    mark. The accent measures 1.19 against a light surface, so a transparent favicon is close to
+    invisible in a light browser chrome.</li>
+  </ul>
+
+  <h3>Deck</h3>
+  <ul class="bul">
+    <li>16:9, void throughout, 64px margins.</li>
+    <li>Cover: lockup bottom-left, title in h1, nothing else.</li>
+    <li>Section divider: one h2 on void, with the cut on the lower right.</li>
+    <li>Content slide: one h3, then content. Six lines of body maximum. If it needs more, it is a
+    document.</li>
+    <li>Slide numbers in <code>label</code>, bottom-right, muted. No slide has two accents on it.</li>
+  </ul>
+
+  <h3>Document, proposal, contract</h3>
+  <p>Light surface, because these are printed, signed and photocopied.</p>
+  <ul class="bul">
+    <li>Paper ground, body in Inter at 11pt.</li>
+    <li>Wordmark in ink at the top of page one, 120px wide.</li>
+    <li>Headings in Geist, h3 and h4 only. No display in a document.</li>
+    <li>No accent anywhere. It measures 1.19 on paper.</li>
+    <li>Footer: page number and document title in <code>label</code>, muted.</li>
+  </ul>
+
+  <h3>Email signature</h3>
+  <p>Name, then role and Taskive, then taskive.tech and the phone number. Inter at 13px, primary
+  for the name, muted for the rest, with the lockup in ink at 120px above it. No image-only
+  signatures, no social icons, no quotes.</p>
+
+  <h3>Invoice</h3>
+  <p>Light surface, ink only. Wordmark top-left at 100px. All figures in Plex Mono with tabular
+  numerals, right-aligned. Totals in primary, everything else secondary. One hairline rule above
+  the total. No accent.</p>
+
+  <h3>Social</h3>
+  <ul class="bul">
+    <li>Avatar: the icon on void, centred, 60 per cent of the frame.</li>
+    <li>Banner: the lockup left, with clear space respected against the platform's own crop.</li>
+    <li>Post images: void ground, one h3 or h2, mono attribution. Never put the logo and a headline
+    and a photograph and a button in one square.</li>
+  </ul>
+
+  <h3>Physical</h3>
+  <ul class="bul">
+    <li>Shirt, cap, sticker: the icon or wordmark in bone. Embroidery takes the icon only, at 40mm
+    minimum, in a single thread colour.</li>
+    <li>Signage: the stacked lockup, bone on a near-black panel, or ink on a light one.</li>
+    <li>Business card: void both sides. Front carries the icon alone at 18mm. Back carries name,
+    role and contact in Inter and Plex Mono. No accent on card stock unless it is printed as a spot
+    colour and proofed first.</li>
+  </ul>
+</section>
+
+<section id="a11y"><div class="rule"></div>
+  <div class="eyebrow">11 · Accessibility</div>
+  <h2>Measured, not assumed</h2>
+  <p class="lead">A brand that sells engineering judgment and ships an interface people cannot use
+  has contradicted itself.</p>
+
+  <p>Two of this system's rules exist because measuring found a problem that looked fine by eye.
+  <code>text-muted</code> moved from <code>#7e848c</code> to <code>#8a9099</code> because the first
+  value measured 4.28 on a raised surface, under the 4.5 threshold. And components on a raised
+  surface take a fill rather than a border, because no border colour is both light enough to pass
+  3:1 there and quiet enough to look right.</p>
+
+  <h3>The rules</h3>
+  <ul class="plain">
+    <li><span class="n">01</span><span>Body text 4.5:1, large text and control edges 3:1, against
+    the surface it actually sits on, not the page behind it.</span></li>
+    <li><span class="n">02</span><span>Colour never carries meaning alone. Every state is an icon
+    plus a word plus a colour, and the three state colours differ in lightness, not only hue.</span></li>
+    <li><span class="n">03</span><span>Focus is always visible: 2px with a 2px offset, on every
+    interactive element, never removed without a replacement at least as visible.</span></li>
+    <li><span class="n">04</span><span>Targets are 44 by 44 minimum, including on desktop.</span></li>
+    <li><span class="n">05</span><span>Real elements. A button is a <code>&lt;button&gt;</code>, a
+    link is an <code>&lt;a href&gt;</code>, a field has a label. A div with a click handler is not a
+    control: the keyboard skips it.</span></li>
+    <li><span class="n">06</span><span>Icon-only controls carry an <code>aria-label</code>.
+    Decorative icons are <code>aria-hidden</code>.</span></li>
+    <li><span class="n">07</span><span>Reduce Motion is honoured everywhere, including
+    script-driven motion.</span></li>
+    <li><span class="n">08</span><span>Text resizes to 200 per cent without loss of content or
+    function. No fixed pixel heights on anything containing text.</span></li>
+    <li><span class="n">09</span><span>One h1 per page, and heading levels never skip.</span></li>
+  </ul>
+
+  <h3>Checking, before anything ships</h3>
+  <ul class="bul">
+    <li>Run an automated check and fix every contrast failure. Automated checks catch roughly a
+    third of real problems, so they are the floor, not the ceiling.</li>
+    <li>Tab through the whole page. Every interactive element reachable, in a sensible order, with
+    a visible focus state.</li>
+    <li>Set the operating system to Reduce Motion and reload.</li>
+    <li>Zoom to 200 per cent at 1280 wide.</li>
+    <li>Render the page in greyscale. If a state becomes ambiguous, the word beside it was
+    missing.</li>
+  </ul>
+
+  <h3>Known exception</h3>
+  <p><code>text-disabled</code> measures 3.11 on void and is below AA. Disabled controls are exempt
+  under WCAG 1.4.3 and this system relies on that exemption. It is allowed only on a genuinely
+  disabled control, and the disabled state is never the only thing telling the user why they cannot
+  proceed.</p>
+</section>
+
+<section id="gov"><div class="rule"></div>
+  <div class="eyebrow">12 · Governance</div>
+  <h2>Who decides, and how this changes</h2>
+
+  <table><thead><tr><th>Decision</th><th>Who</th></tr></thead><tbody>
+   <tr><td>A change to the logo, the palette or the typefaces</td><td>The founder, and it comes back into this book before it ships.</td></tr>
+   <tr><td>A new component, icon or token</td><td>Whoever is building, then added to this book in the same week.</td></tr>
+   <tr><td>Copy on a public page</td><td>The founder signs off.</td></tr>
+   <tr><td>Everything else</td><td>Whoever is doing the work, against this book.</td></tr>
+  </tbody></table>
+  <p>Nothing ships against this book. If this book is wrong, change the book, then ship.</p>
+
+  <h3>How this changes</h3>
+  <p>This book is the source. A value here and a different value in the code means the code is out
+  of date, not that the brand has two values. Make the change here first, update the tokens, and
+  note what changed in the log. Do not fork the palette for one campaign, and do not add a weight,
+  a radius or a colour without adding it here in the same change.</p>
+
+  <h3>File naming</h3>
+  <p><code>taskive-&lt;form&gt;-&lt;ink&gt;.svg</code>, where form is icon, wordmark,
+  wordmark-plain, lockup or lockup-stacked, and ink is chartreuse, ink or bone. No dates, no
+  "final", no "v2" in a filename. Documents:
+  <code>taskive-&lt;client&gt;-&lt;thing&gt;-&lt;yyyy-mm-dd&gt;.pdf</code>, lower case, hyphens
+  only.</p>
+
+  <h3>Where things live</h3>
+  <ul class="bul">
+    <li>This book is the source for the brand.</li>
+    <li>Logos and icons are production SVG with outlined letterforms. Nothing depends on Geist being
+    installed.</li>
+    <li>Tokens are <code>tokens.json</code>, compiled to <code>tokens.css</code>.</li>
+    <li>The website is taskive.tech, and its repository follows this book.</li>
+  </ul>
+
+  <h3>Asking for an exception</h3>
+  <p>Write down what you want to do, which rule it breaks, and why the rule does not serve this
+  case. If the reason survives being written down, it is probably a change to the book rather than
+  an exception. If it does not survive, you have your answer.</p>
+
+  <h3>Version log</h3>
+  <table><thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead><tbody>
+   <tr><td>1.0</td><td>30 Dec 2026</td><td>First edition. Strategy, the severed T, the full visual system, sixteen icons, production assets.</td></tr>
+  </tbody></table>
+</section>
+
+</main></div></body></html>
