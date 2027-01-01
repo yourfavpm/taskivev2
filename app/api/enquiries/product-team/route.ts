@@ -15,6 +15,7 @@ const describeRoles = (roles: { capability: string; seniority: string; count: st
 export async function POST(req: Request) {
   return handleEnquiry(req, {
     type: 'product_team',
+    sourcePath: '/build-a-product-team',
     schema: productTeamSchema,
     labels: productTeamLabels,
     crossChecks: productTeamCrossChecks,

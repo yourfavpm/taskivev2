@@ -1,5 +1,6 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { absoluteUrl } from "@/lib/site";
+import { safeJsonLd } from "@/lib/seo";
 
 export interface Crumb {
   label: string;
@@ -54,9 +55,10 @@ export default function Breadcrumb({ items, structuredData = true }: BreadcrumbP
       {structuredData && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
         />
       )}
     </>
   );
 }
+

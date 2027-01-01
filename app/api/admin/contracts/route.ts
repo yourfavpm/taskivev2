@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { getAdminContext } from '@/lib/admin/server';
+import { contractIsFullyPaid } from '@/lib/admin/revenue';
 
 export const runtime = 'nodejs';
 export async function GET() {
   const ctx = await getAdminContext(['super_admin','finance_admin','sales_admin']);
   if (!ctx) return NextResponse.json({ error: 'Not authorised' }, { status: 401 });
-  const { data, error } = await ctx.db.from('contracts').select('*, contract_milestones(*)').order('created_at', { ascending: false }).limit(300);
+  const { data, error } = await ctx.db.from('contracts').select('*, contract_milestones(*), contract_invoices(*)').order('created_at', { ascending: false }).limit(300);
   if (error) return NextResponse.json({ error: 'Could not load contracts' }, { status: 503 });
   return NextResponse.json({ contracts: data ?? [] });
 }
@@ -15,7 +16,9 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null) as Record<string, unknown> | null;
   const client_name = String(body?.client_name ?? '').trim(); const title = String(body?.title ?? '').trim(); const currency = String(body?.currency ?? '').trim().toUpperCase(); const contract_value = Number(body?.contract_value);
   if (!client_name || !title || !/^[A-Z]{3}$/.test(currency) || !Number.isFinite(contract_value) || contract_value <= 0) return NextResponse.json({ error: 'Enter a client, title, three-letter currency and positive contract value.' }, { status: 400 });
-  const { data: contract, error } = await ctx.db.from('contracts').insert({ client_name, title, currency, contract_value, status: body?.status === 'active' ? 'active' : 'draft', signed_at: body?.signed_at || null, starts_at: body?.starts_at || null, ends_at: body?.ends_at || null, enquiry_id: body?.enquiry_id || null, notes: String(body?.notes ?? ''), created_by: ctx.userId, updated_by: ctx.userId }).select('*').single();
+  const clientEmail = String(body?.client_email ?? '').trim().toLowerCase();
+  if (clientEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) return NextResponse.json({ error: 'Enter a valid client email address.' }, { status: 400 });
+  const { data: contract, error } = await ctx.db.from('contracts').insert({ client_name, client_email: clientEmail || null, title, currency, contract_value, status: body?.status === 'active' ? 'active' : 'draft', signed_at: body?.signed_at || null, starts_at: body?.starts_at || null, ends_at: body?.ends_at || null, enquiry_id: body?.enquiry_id || null, notes: String(body?.notes ?? ''), created_by: ctx.userId, updated_by: ctx.userId }).select('*').single();
   if (error || !contract) return NextResponse.json({ error: 'Could not create contract.' }, { status: 400 });
   const milestones = Array.isArray(body?.milestones) ? body.milestones as Record<string, unknown>[] : [];
   const parsed = milestones.map((m, i) => ({ contract_id: contract.id, sequence: i + 1, name: String(m.name ?? '').trim(), description: String(m.description ?? ''), amount: Number(m.amount), due_at: m.due_at || null, is_final: i === milestones.length - 1 || Boolean(m.is_final), status: 'planned', created_by: ctx.userId, updated_by: ctx.userId }));
@@ -36,12 +39,23 @@ export async function PATCH(req: Request) {
   if (!ctx) return NextResponse.json({ error: 'Not authorised' }, { status: 401 });
   const body = await req.json().catch(() => null) as Record<string, unknown> | null;
   const id=String(body?.id??'');const status=String(body?.status??'');
-  if(!id||!['active','completed','cancelled'].includes(status))return NextResponse.json({error:'Invalid contract update.'},{status:400});
+  if(!id||(body?.status !== undefined&&!['active','completed','cancelled'].includes(status)))return NextResponse.json({error:'Invalid contract update.'},{status:400});
   if(status==='completed'){
-    const {data}=await ctx.db.from('contract_milestones').select('status').eq('contract_id',id);
-    if(!data?.length||data.some((m)=>m.status!=='paid'))return NextResponse.json({error:'Record every milestone payment before completing the contract.'},{status:409});
+    const { data: contract, error: contractError } = await ctx.db.from('contracts').select('contract_value').eq('id', id).single();
+    const { data: milestones, error: milestoneError } = await ctx.db.from('contract_milestones').select('status,amount').eq('contract_id',id);
+    if (contractError || milestoneError || !contract || !milestones?.length || !contractIsFullyPaid(contract.contract_value, milestones)) {
+      return NextResponse.json({error:'A contract can be completed after recorded payments reach its full contract value.'},{status:409});
+    }
   }
-  const {data,error}=await ctx.db.from('contracts').update({status,updated_by:ctx.userId}).eq('id',id).select('id,status').single();
+  const update: Record<string, unknown> = { updated_by: ctx.userId };
+  if (body?.status !== undefined) update.status = status;
+  if (body?.client_email !== undefined) {
+    const email = String(body.client_email).trim().toLowerCase();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: 'Enter a valid client email address.' }, { status: 400 });
+    update.client_email = email || null;
+  }
+  if (Object.keys(update).length === 1) return NextResponse.json({ error: 'No contract changes were provided.' }, { status: 400 });
+  const {data,error}=await ctx.db.from('contracts').update(update).eq('id',id).select('id,status,client_email').single();
   if(error)return NextResponse.json({error:'Could not update contract.'},{status:400});
   if(status==='cancelled')await ctx.db.from('contract_milestones').update({status:'cancelled',updated_by:ctx.userId}).eq('contract_id',id).neq('status','paid');
   await ctx.db.from('admin_audit_events').insert({actor_id:ctx.userId,actor_email:ctx.email,action:`contract_${status}`,entity_type:'contract',entity_id:id});

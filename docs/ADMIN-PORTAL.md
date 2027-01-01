@@ -16,14 +16,19 @@ CMS vendor or payment processor.
    `SUPABASE_SERVICE_ROLE_KEY` in the server environment. Keep the service role
    key server-only. The enquiry forms still require the variables documented
    in [`DEPLOYMENT.md`](./DEPLOYMENT.md).
-3. In Supabase Auth, invite the first admin account and set its password. Set
-   `ADMIN_INITIAL_ADMIN_EMAIL` to that exact email, sign in at `/admin`, and
-   then remove the bootstrap variable. The first successful matching sign-in
-   receives `super_admin` only while the membership table is empty.
-4. Add the deployed `/admin/login` URL to Supabase Auth's allowed redirect
-   URLs. Later administrators can be invited from **Access** in the portal.
+3. Set `ADMIN_INITIAL_ADMIN_EMAIL=info@taskive.tech` and
+   `ADMIN_SITE_URL=https://taskive.tech` in the deployed environment. The
+   one-time form at `/admin/setup` only accepts `info@taskive.tech` and only
+   appears while the membership table is empty. It assigns `super_admin`
+   immediately and emails the account confirmation link to that mailbox.
+4. Add `https://taskive.tech/admin/auth/callback` to Supabase Auth's allowed
+   redirect URLs. Open `https://taskive.tech/admin/setup`, create the password,
+   and follow the confirmation link. Then remove `ADMIN_INITIAL_ADMIN_EMAIL`.
+   Later administrators can be invited from **Access** in the portal; their
+   links also use `ADMIN_SITE_URL`, never the request's localhost origin.
 
-No public sign-up route exists. Admin roles are `super_admin`,
+The public setup route is one-time, exact-email restricted, and closes after
+the first membership is created. No general public sign-up exists. Admin roles are `super_admin`,
 `content_admin`, `editor`, `sales_admin`, `finance_admin` and `viewer`.
 Publishing and user/role management require `super_admin` or `content_admin`;
 editors can save drafts and preview; lead PII requires `sales_admin` or
@@ -48,21 +53,35 @@ Missing CMS records fall back to the site's existing content data.
 
 ## Leads and revenue records
 
+The admin overview includes a rolling 12-month lead trend, current pipeline
+distribution, qualification score, contract and payment summaries by currency,
+a monthly signed-value versus received-payment chart, upcoming and overdue
+milestones, content status totals and recent admin activity. Lead PII remains
+visible only to sales admins and super admins; financial figures remain visible
+only to finance admins and super admins.
+
 Lead statuses follow the PRD: new, under review, qualified, discovery
 scheduled/completed, assessment, proposal issued, negotiation, won, lost and
 archived. The portal adds priority, qualification score, assignment, notes,
 lost reason and contact activity. A won lead can be linked to a contract.
 
-Contracts store the entered value and ISO 4217 currency. A payment schedule
-can contain up to twelve named milestones; amounts must add up to the contract
-value and the final milestone is identified. Finance admins record invoice and
-payment dates and an optional reference by hand. This portal does not invoice,
-charge a client, connect to a bank or mark an external transaction as verified.
+Contracts store the entered value, client email and ISO 4217 currency. A
+payment schedule can contain up to twelve named milestones; amounts must add
+up to the contract value and the final milestone is identified. Finance admins
+record payment dates and an optional reference by hand. An unpaid milestone
+can have a branded Taskive PDF invoice generated for download or emailed to the
+client using the configured Resend mail service. Invoice records capture the
+milestone amount and currency; recording a milestone payment marks its invoice
+paid. This portal does not charge a client, connect to a bank or mark an
+external transaction as verified. A contract can be completed only after its
+recorded milestone payments reach the full contract value.
 
-Revenue views keep currencies separate. Signed active/completed contract
-values are reported as booked contract value; paid milestone amounts are
-reported as recorded payments. The monthly view separates these two measures
-and can be filtered by year. Unsigned drafts do not count as booked value.
+Revenue views keep currencies separate. A contract with a signature date (or
+an active/completed status) is reported as booked contract value unless it is
+cancelled; paid milestone amounts are reported as recorded payments. The
+outstanding balance is booked value less recorded payments, floored at zero.
+The monthly view separates these two measures and can be filtered by year.
+Unsigned drafts do not count as booked value.
 These records are operational tracking, not accounting or tax reports.
 
 ## Decisions and implementation limits
@@ -72,3 +91,9 @@ The named content approver in D12 is still unassigned; publication is therefore
 restricted by role but no individual approver is hard-coded. The migration and
 Auth setup are deployment steps and have not been applied to a remote Supabase
 project from this workspace.
+
+Invoice support requires applying
+[`20270101130000_contract_invoices.sql`](../supabase/migrations/20270101130000_contract_invoices.sql)
+to the target Supabase project. Invoice email delivery also requires the
+server-side `RESEND_API_KEY` and a verified sender configured through
+`LEAD_FROM_EMAIL` (or the project’s existing default sender).

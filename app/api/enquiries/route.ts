@@ -11,6 +11,7 @@ export const runtime = 'nodejs';
 export async function POST(req: Request) {
   return handleEnquiry(req, {
     type: 'engagement',
+    sourcePath: '/start-an-engagement',
     schema: engagementSchema,
     labels: engagementLabels,
     identity: (v) => ({ fullName: v.fullName, email: v.email, companyName: v.companyName }),

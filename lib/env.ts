@@ -34,7 +34,7 @@ export function readFormEnv(): FormEnv {
     resendApiKey,
     supabaseUrl,
     supabaseServiceKey,
-    notifyTo: process.env.LEAD_NOTIFICATION_EMAIL || 'info@taskivetech.tech',
+    notifyTo: process.env.LEAD_NOTIFICATION_EMAIL || 'info@taskive.tech',
     mailFrom: process.env.LEAD_FROM_EMAIL || 'Taskive Tech <info@taskivetech.tech>',
   };
 }

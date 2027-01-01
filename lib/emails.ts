@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Branded email bodies for the two lead forms.
  *
  * Every interpolated value passes through escapeHtml, so nothing a visitor
@@ -63,12 +63,12 @@ export function engagementReplyEmail({
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>We've received your request — Taskive Technologies</title>
+<title>We've received your request â€” Taskive Technologies</title>
 </head>
 <body style="margin:0; padding:0; background-color:#F1F0EA; font-family:Arial, Helvetica, sans-serif;">
 
   <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
-    Thanks for reaching out to Taskive — a senior team member is reviewing your request now. Here's what happens next.
+    Thanks for reaching out to Taskive â€” a senior team member is reviewing your request now. Here's what happens next.
   </div>
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F1F0EA; padding:32px 0;">
@@ -135,7 +135,7 @@ export function engagementReplyEmail({
                         <td width="28" valign="top" style="font-family:Arial, Helvetica, sans-serif; font-size:13px; font-weight:bold; color:#1F3FE0;">03</td>
                         <td valign="top" style="font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:1.5; color:#585E6B;">
                           <strong style="color:#101216;">A real scoping proposal.</strong><br>
-                          Timeline, team, and investment — specific to your project, not a template.
+                          Timeline, team, and investment â€” specific to your project, not a template.
                         </td>
                       </tr>
                     </table>
@@ -144,7 +144,7 @@ export function engagementReplyEmail({
               </table>
 
               <p style="margin:0 0 28px 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:1.6; color:#585E6B;">
-                If you have any existing docs, decks, or technical context, feel free to just reply directly to this email and attach them — it helps us come prepared to the intro call instead of spending it on discovery.
+                If you have any existing docs, decks, or technical context, feel free to just reply directly to this email and attach them â€” it helps us come prepared to the intro call instead of spending it on discovery.
               </p>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FAFAF7; border:1px solid #DAD8CF; border-radius:6px; margin-bottom:28px;">
@@ -210,7 +210,7 @@ export function engagementReplyEmail({
               </p>
               <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#8A8F99;">
                 Questions before we're in touch? Reply to this email or write to
-                <a href="mailto:info@taskivetech.tech" style="color:#1F3FE0; text-decoration:none;">info@taskivetech.tech</a>
+                <a href="mailto:info@taskive.tech" style="color:#1F3FE0; text-decoration:none;">info@taskive.tech</a>
               </p>
             </td>
           </tr>
@@ -255,12 +255,12 @@ export function teamReplyEmail({
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Let's shape your outsourced team — Taskive Technologies</title>
+<title>Let's shape your outsourced team â€” Taskive Technologies</title>
 </head>
 <body style="margin:0; padding:0; background-color:#F1F0EA; font-family:Arial, Helvetica, sans-serif;">
 
   <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
-    Thanks for telling us about your team needs — here's what happens next, and what you told us.
+    Thanks for telling us about your team needs â€” here's what happens next, and what you told us.
   </div>
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F1F0EA; padding:32px 0;">
@@ -295,7 +295,7 @@ export function teamReplyEmail({
               </p>
 
               <h1 style="margin:0 0 20px 0; font-family:Arial, Helvetica, sans-serif; font-size:26px; line-height:1.25; color:#101216;">
-                Thanks, ${e(fullName)} — let's shape your team.
+                Thanks, ${e(fullName)} â€” let's shape your team.
               </h1>
 
               <p style="margin:0 0 20px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.6; color:#585E6B;">
@@ -349,9 +349,9 @@ export function teamReplyEmail({
                       A quick reminder of how this works
                     </p>
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:1.6; color:#585E6B;">
-                      <tr><td style="padding:4px 0;">&#10003;&nbsp; A consistent, dedicated team assigned to you — not rotating contractors</td></tr>
+                      <tr><td style="padding:4px 0;">&#10003;&nbsp; A consistent, dedicated team assigned to you â€” not rotating contractors</td></tr>
                       <tr><td style="padding:4px 0;">&#10003;&nbsp; Senior-only talent, the same studio-led standard as every Taskive engagement</td></tr>
-                      <tr><td style="padding:4px 0;">&#10003;&nbsp; Direct daily access via Slack/Teams — no account manager relaying messages</td></tr>
+                      <tr><td style="padding:4px 0;">&#10003;&nbsp; Direct daily access via Slack/Teams â€” no account manager relaying messages</td></tr>
                       <tr><td style="padding:4px 0;">&#10003;&nbsp; Scales up or down as your roadmap changes, without a re-hiring cycle</td></tr>
                     </table>
                   </td>
@@ -396,7 +396,7 @@ export function teamReplyEmail({
               </table>
 
               <p style="margin:0 0 28px 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:1.6; color:#585E6B;">
-                If anything about the roles or scope changes on your end before we're in touch, just reply directly to this email — no need to resubmit the form.
+                If anything about the roles or scope changes on your end before we're in touch, just reply directly to this email â€” no need to resubmit the form.
               </p>
 
               <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:1.6; color:#585E6B;">
@@ -414,7 +414,7 @@ export function teamReplyEmail({
               </p>
               <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#8A8F99;">
                 Questions before we're in touch? Reply to this email or write to
-                <a href="mailto:info@taskivetech.tech" style="color:#1F3FE0; text-decoration:none;">info@taskivetech.tech</a>
+                <a href="mailto:info@taskive.tech" style="color:#1F3FE0; text-decoration:none;">info@taskive.tech</a>
               </p>
             </td>
           </tr>
@@ -447,6 +447,14 @@ const MUTED = '#8A8F99';
 const RULE = '#DAD8CF';
 const PAPER = '#FAFAF7';
 const ACCENT = '#5B6B10'; // chartreuse is unreadable on white, so the ink form of it
+const EMAIL_LOGO = `${site.url}/brand/taskive-email-logo.png`;
+
+function brandedEmailHeader(preheader: string): string {
+  return `<tr><td style="padding:22px 30px;background:#101216;border-bottom:4px solid #B8E831;">
+    <img src="${EMAIL_LOGO}" width="144" height="57" alt="Taskive" style="display:block;width:144px;height:57px;border:0;" />
+    <p style="margin:14px 0 0;color:#c9cbd0;font:12px/1.5 Arial,Helvetica,sans-serif;">${e(preheader)}</p>
+  </td></tr>`;
+}
 
 function rowsTable(rows: EmailRow[]): string {
   return rows
@@ -479,17 +487,17 @@ export function enquiryInternalEmail(input: {
   blocks?: EmailBlock[];
   submittedDate: string;
 }): string {
-  return `
-    <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;padding:22px;border:1px solid ${RULE};border-radius:6px;background:${PAPER};">
-      <p style="margin:0 0 4px;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${ACCENT};">${e(input.reference)}</p>
-      <h2 style="color:${INK};margin:0 0 18px;font-size:20px;">${e(input.heading)}</h2>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;">
-        ${rowsTable(input.rows)}
-        ${blocks(input.blocks ?? [])}
-      </table>
-      <p style="margin:22px 0 0;font-size:12px;color:${MUTED};">Submitted ${e(input.submittedDate)}</p>
-    </div>
-  `;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F0EA;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
+    <tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${PAPER};border:1px solid ${RULE};border-radius:8px;overflow:hidden;">
+      ${brandedEmailHeader('A new enquiry has been submitted through taskive.tech')}
+      <tr><td style="padding:26px 30px 28px;">
+        <p style="margin:0 0 6px;font:12px 'Courier New',monospace;letter-spacing:.08em;color:${ACCENT};">${e(input.reference)}</p>
+        <h1 style="color:${INK};margin:0 0 18px;font-size:22px;line-height:1.3;">${e(input.heading)}</h1>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;">${rowsTable(input.rows)}${blocks(input.blocks ?? [])}</table>
+        <p style="margin:22px 0 0;font-size:12px;color:${MUTED};">Submitted ${e(input.submittedDate)}</p>
+      </td></tr>
+    </table></td></tr>
+  </table>`;
 }
 
 /** What the visitor receives. Says what happens next and when. */
@@ -505,9 +513,7 @@ export function enquiryReplyEmail(input: {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F1F0EA;padding:32px 0;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF;max-width:600px;width:100%;border-radius:6px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;">
-        <tr><td style="padding:28px 32px 0;">
-          <p style="margin:0;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${ACCENT};">${e(site.shortName)}</p>
-        </td></tr>
+        ${brandedEmailHeader('Thank you for getting in touch with Taskive')}
         <tr><td style="padding:14px 32px 0;">
           <h1 style="margin:0 0 14px;font-size:22px;line-height:1.3;color:${INK};">Thanks, ${e(first)}. We have your enquiry.</h1>
           <p style="margin:0 0 18px;font-size:15px;line-height:1.65;color:#585E6B;">${e(input.intro)}</p>
@@ -534,3 +540,33 @@ export function enquiryReplyEmail(input: {
   </table>
   `;
 }
+
+export function contractInvoiceEmail(input: {
+  clientName: string;
+  invoiceNumber: string;
+  contractTitle: string;
+  milestoneName: string;
+  currency: string;
+  amount: string;
+  dueDate: string | null;
+}): string {
+  const firstName = input.clientName.trim().split(/\s+/)[0] || input.clientName;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F0EA;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
+    <tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fff;border:1px solid ${RULE};border-radius:8px;overflow:hidden;">
+      ${brandedEmailHeader('An invoice from Taskive')}
+      <tr><td style="padding:26px 30px 30px;">
+        <p style="margin:0 0 8px;color:${ACCENT};font:12px 'Courier New',monospace;letter-spacing:.08em;">${e(input.invoiceNumber)}</p>
+        <h1 style="margin:0 0 14px;color:${INK};font-size:23px;line-height:1.3;">Hello ${e(firstName)}, your invoice is ready.</h1>
+        <p style="margin:0 0 20px;color:#585E6B;font-size:15px;line-height:1.65;">Attached is the invoice for the agreed contract milestone. The PDF includes the amount due and payment timing.</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${RULE};border-bottom:1px solid ${RULE};font-size:14px;border-collapse:collapse;">
+          <tr><td style="padding:10px 0;color:${MUTED};">Contract</td><td style="padding:10px 0;color:${INK};text-align:right;">${e(input.contractTitle)}</td></tr>
+          <tr><td style="padding:10px 0;color:${MUTED};">Milestone</td><td style="padding:10px 0;color:${INK};text-align:right;">${e(input.milestoneName)}</td></tr>
+          <tr><td style="padding:10px 0;color:${MUTED};">Amount due</td><td style="padding:10px 0;color:${INK};text-align:right;font-weight:bold;">${e(input.amount)}</td></tr>
+          <tr><td style="padding:10px 0;color:${MUTED};">Due date</td><td style="padding:10px 0;color:${INK};text-align:right;">${e(input.dueDate || 'Per contract terms')}</td></tr>
+        </table>
+        <p style="margin:20px 0 0;color:${MUTED};font-size:13px;line-height:1.6;">If you have a question about this invoice, reply to this email and we will help.</p>
+      </td></tr>
+    </table></td></tr>
+  </table>`;
+}
+

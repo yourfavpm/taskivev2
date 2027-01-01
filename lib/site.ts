@@ -9,7 +9,7 @@ export const site = {
   description:
     "Software consulting and product engineering for business-critical systems. Taskive designs, builds and owns software for growing and enterprise companies.",
   tagline: "The technical team behind your next platform.",
-  email: "info@taskivetech.tech",
+  email: "info@taskive.tech",
   /**
    * One response promise, used in page copy, success states and both
    * auto-responder emails. Change it here and it changes everywhere.

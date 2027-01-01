@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms-of-service" },
   openGraph: {
     url: `${site.url}/terms-of-service`,
-    title: `Terms of service — ${site.shortName}`,
+    title: `Terms of service â€” ${site.shortName}`,
     description:
       "The terms that govern use of the Taskive Technologies website and the content published on it.",
   },
@@ -29,7 +29,7 @@ export default function TermsOfServicePage() {
           <div className="eyebrow reveal"><span className="dot"></span>LEGAL</div>
           <h1 className="reveal" style={{ fontSize: 'clamp(32px,4.6vw,50px)', margin: '16px 0 14px' }}>Terms of Service</h1>
           <p className="reveal" style={{ color: 'var(--slate)', fontSize: '16px', maxWidth: '640px' }}>
-            Last updated: <strong style={{ color: 'var(--ink)' }}>August 3, 2026</strong> · Effective date: <strong style={{ color: 'var(--ink)' }}>August 3, 2026</strong>
+            Last updated: <strong style={{ color: 'var(--ink)' }}>August 3, 2026</strong> Â· Effective date: <strong style={{ color: 'var(--ink)' }}>August 3, 2026</strong>
           </p>
         </div>
       </section>
@@ -68,9 +68,9 @@ export default function TermsOfServicePage() {
             <p>The Site is intended for business use by individuals acting on behalf of a company or organization evaluating or engaging Taskive&apos;s Services. You represent that you are at least 18 years old and have the authority to submit inquiries on behalf of the company you identify in any form submission.</p>
 
             <h3 id="ip">4. Intellectual Property</h3>
-            <p>Unless otherwise indicated, the Site and all content on it — including text, graphics, logos, the Taskive name and marks, case study descriptions, design elements, and underlying code — are the property of Taskive Technologies or its licensors and are protected by copyright, trademark, and other intellectual property laws. You may view and print content from the Site for your own personal or internal business evaluation of our Services, but you may not reproduce, distribute, modify, or create derivative works from any part of the Site without our prior written consent.</p>
+            <p>Unless otherwise indicated, the Site and all content on it â€” including text, graphics, logos, the Taskive name and marks, case study descriptions, design elements, and underlying code â€” are the property of Taskive Technologies or its licensors and are protected by copyright, trademark, and other intellectual property laws. You may view and print content from the Site for your own personal or internal business evaluation of our Services, but you may not reproduce, distribute, modify, or create derivative works from any part of the Site without our prior written consent.</p>
             <p>Case studies published on the Site describe work performed for named clients. Any client names, logos, or product names referenced remain the property of their respective owners and are used with permission or in a purely descriptive, factual capacity.</p>
-            <p>Nothing in these Terms transfers ownership of any intellectual property created for a client under a Services Agreement — ownership of deliverables produced during an engagement is governed exclusively by that Services Agreement.</p>
+            <p>Nothing in these Terms transfers ownership of any intellectual property created for a client under a Services Agreement â€” ownership of deliverables produced during an engagement is governed exclusively by that Services Agreement.</p>
 
             <h3 id="engagements">5. Client Engagements &amp; Separate Agreements</h3>
             <p>Any actual engagement for consulting, engineering, modernization, AI/automation, integration, advisory, or outsourced product team services will be governed by a separate, mutually signed Services Agreement setting out scope, fees, timeline, deliverables, ownership of work product, warranties, and liability specific to that engagement. In the event of any conflict between these Terms and a signed Services Agreement, the Services Agreement controls with respect to the Services it covers.</p>
@@ -123,7 +123,7 @@ export default function TermsOfServicePage() {
               <span style={{ fontWeight: 400, color: 'var(--slate)' }}>
                 44, Commercial Avenue, Sabo, Yaba, Lagos, Nigeria<br />
                 167, Lombard Ave, Winnipeg, Canada<br />
-                Email: <a href="mailto:info@taskivetech.tech" style={{ color: 'var(--signal)', fontWeight: 600 }}>info@taskivetech.tech</a>
+                Email: <a href="mailto:info@taskive.tech" style={{ color: 'var(--signal)', fontWeight: 600 }}>info@taskive.tech</a>
               </span>
             </p>
 
@@ -134,3 +134,4 @@ export default function TermsOfServicePage() {
     </div>
   );
 }
+

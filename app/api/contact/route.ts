@@ -8,6 +8,7 @@ export const runtime = 'nodejs';
 export async function POST(req: Request) {
   return handleEnquiry(req, {
     type: 'contact',
+    sourcePath: '/contact',
     schema: contactSchema,
     labels: contactLabels,
     identity: (v) => ({ fullName: v.fullName, email: v.email, companyName: v.companyName || undefined }),

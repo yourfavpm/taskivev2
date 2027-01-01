@@ -38,7 +38,7 @@ const MIN_COMPLETION_MS = 2000;
 const MAX_BODY_BYTES = 64 * 1024;
 
 const GENERIC_ERROR =
-  'We could not submit that just now. Please try again in a moment, or email info@taskivetech.tech.';
+  'We could not submit that just now. Please try again in a moment, or email info@taskive.tech.';
 
 export interface EnquiryResponse {
   ok: boolean;
@@ -49,6 +49,8 @@ export interface EnquiryResponse {
 
 export interface EnquiryConfig<S extends Schema> {
   type: EnquiryType;
+  /** Safe default attribution if an older form does not send its page path. */
+  sourcePath?: string;
   schema: S;
   labels: Labels;
   /** Rules that span more than one field, e.g. "roles or a recommendation". */
@@ -67,6 +69,18 @@ function submittedAtLabel(): string {
   return `${new Date().toLocaleString('en-GB', {
     dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC',
   })} UTC`;
+}
+
+async function sendWithRetry(
+  send: () => Promise<{ error: { statusCode?: number | null; message?: string } | null }>
+): Promise<void> {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const { error } = await send();
+    if (!error) return;
+    const transient = error.statusCode === 429 || (typeof error.statusCode === 'number' && error.statusCode >= 500);
+    if (!transient || attempt === 2) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 350 * (attempt + 1)));
+  }
 }
 
 export async function handleEnquiry<S extends Schema>(
@@ -90,8 +104,26 @@ export async function handleEnquiry<S extends Schema>(
   if (declared > MAX_BODY_BYTES) {
     return json({ ok: false, error: 'That submission is too large.' }, 413);
   }
-  const raw = await req.text();
-  if (raw.length > MAX_BODY_BYTES) {
+  const reader = req.body?.getReader();
+  if (!reader) return json({ ok: false, error: 'Malformed request.' }, 400);
+  const chunks: Uint8Array[] = [];
+  let bodyBytes = 0;
+  try {
+    while (true) {
+      const { done, value: chunk } = await reader.read();
+      if (done) break;
+      bodyBytes += chunk.byteLength;
+      if (bodyBytes > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return json({ ok: false, error: 'That submission is too large.' }, 413);
+      }
+      chunks.push(chunk);
+    }
+  } catch {
+    return json({ ok: false, error: 'Could not read that submission.' }, 400);
+  }
+  const raw = new TextDecoder().decode(Buffer.concat(chunks));
+  if (bodyBytes > MAX_BODY_BYTES) {
     return json({ ok: false, error: 'That submission is too large.' }, 413);
   }
 
@@ -169,7 +201,9 @@ export async function handleEnquiry<S extends Schema>(
         email: identity.email,
         companyName: identity.companyName,
         payload,
-        sourcePath: typeof body.sourcePath === 'string' ? body.sourcePath.slice(0, 200) : undefined,
+        sourcePath: typeof body.sourcePath === 'string' && body.sourcePath.startsWith('/') && !body.sourcePath.startsWith('//')
+          ? body.sourcePath.slice(0, 200)
+          : config.sourcePath,
       },
       hash
     );
@@ -184,37 +218,29 @@ export async function handleEnquiry<S extends Schema>(
 
   try {
     const internal = config.internalEmail(value, meta);
-    const { error } = await resend.emails.send({
+    await sendWithRetry(() => resend.emails.send({
       from: env.mailFrom,
       to: [env.notifyTo],
       replyTo: identity.email,
       subject: internal.subject,
       html: internal.html,
-    });
-    if (error) throw error;
+    }));
   } catch (error) {
-    // The row exists, so the lead is not lost, but the team has not been
-    // told. Say so rather than claiming success.
+    // The enquiry is already safely stored and visible in the admin portal.
+    // An email outage must not tell the visitor their submission failed and
+    // encourage a duplicate submission.
     console.error(`[${config.type}] notification email failed for ${stored.reference}:`, error);
-    return json(
-      {
-        ok: false,
-        error: `We saved your enquiry under reference ${stored.reference}, but could not send the notification. Please email info@taskivetech.tech quoting that reference.`,
-      },
-      502
-    );
   }
 
   try {
     const reply = config.replyEmail(value, meta);
-    const { error } = await resend.emails.send({
+    await sendWithRetry(() => resend.emails.send({
       from: env.mailFrom,
       to: [identity.email],
       replyTo: env.notifyTo,
       subject: reply.subject,
       html: reply.html,
-    });
-    if (error) throw error;
+    }));
   } catch (error) {
     // The team has the lead. A missing auto-responder is not the visitor's
     // problem and must not turn a captured lead into a visible failure.

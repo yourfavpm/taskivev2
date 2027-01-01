@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 
 import "@fontsource/geist-sans/500.css";
 import "@fontsource/geist-sans/600.css";
@@ -11,15 +11,12 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
 
-import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
-import ScrollToTop from "./components/ScrollToTop";
-import RevealOnScroll from "./components/RevealOnScroll";
-import ScrollEffects from "./components/ScrollEffects";
-import ConsentBanner from "./components/ConsentBanner";
+import SiteChrome from "./components/SiteChrome";
 import StructuredData from "./components/StructuredData";
 import { site } from "@/lib/site";
 import { getCmsRecord } from "@/lib/admin/content";
+import { safeSocialImage } from "@/lib/seo";
 import "./brand/tokens.css";
 import "./globals.css";
 import "../public/style.css";
@@ -27,8 +24,8 @@ import "../public/style.css";
 const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Software consulting and product engineering`,
-    template: `%s — ${site.shortName}`,
+    default: `${site.name} â€” Software consulting and product engineering`,
+    template: `%s â€” ${site.shortName}`,
   },
   description: site.description,
   applicationName: site.name,
@@ -49,13 +46,15 @@ const baseMetadata: Metadata = {
     siteName: site.name,
     locale: "en_US",
     url: site.url,
-    title: `${site.name} — Software consulting and product engineering`,
+    title: `${site.name} â€” Software consulting and product engineering`,
     description: site.description,
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Taskive Technologies" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Software consulting and product engineering`,
+    title: `${site.name} â€” Software consulting and product engineering`,
     description: site.description,
+    images: ["/twitter-image.png"],
   },
   robots: {
     index: true,
@@ -67,12 +66,15 @@ const baseMetadata: Metadata = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const global = await getCmsRecord<Record<string, unknown>>('global_config', 'site');
-  const seo = ((global?.status === 'draft' ? global.draft_seo : global?.published_seo) ?? {}) as { title?: string; description?: string; keywords?: string[] };
+  const seo = ((global?.status === 'draft' ? global.draft_seo : global?.published_seo) ?? {}) as { title?: string; description?: string; metaTitle?: string; metaDescription?: string; keywords?: string[]; noIndex?: boolean; openGraphImage?: string; ogImage?: string; ogTitle?: string; ogDescription?: string; canonicalUrl?: string };
   return {
     ...baseMetadata,
-    ...(seo.title ? { title: { default: seo.title, template: `%s — ${site.shortName}` } } : {}),
-    ...(seo.description ? { description: seo.description } : {}),
+    ...(seo.metaTitle || seo.title ? { title: { default: seo.metaTitle || seo.title!, template: `%s â€” ${site.shortName}` } } : {}),
+    ...(seo.metaDescription || seo.description ? { description: seo.metaDescription || seo.description } : {}),
     ...(seo.keywords ? { keywords: seo.keywords } : {}),
+    ...(seo.canonicalUrl ? { alternates: { canonical: seo.canonicalUrl } } : {}),
+    ...(seo.noIndex || global?.status === 'draft' ? { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } } : {}),
+    ...(seo.ogImage || seo.openGraphImage ? { openGraph: { ...baseMetadata.openGraph, title: seo.ogTitle || seo.metaTitle || seo.title || baseMetadata.openGraph?.title, description: seo.ogDescription || seo.metaDescription || seo.description || site.description, images: [{ url: safeSocialImage(seo.ogImage || seo.openGraphImage) }] }, twitter: { ...baseMetadata.twitter, title: seo.ogTitle || seo.metaTitle || seo.title || baseMetadata.twitter?.title, description: seo.ogDescription || seo.metaDescription || seo.description || site.description, images: [safeSocialImage(seo.ogImage || seo.openGraphImage)] } } : {}),
   };
 }
 
@@ -90,18 +92,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <StructuredData />
-        <SiteHeader />
-
-        <main id="main">{children}</main>
-
-        <SiteFooter />
-
-        <ScrollToTop />
-        <RevealOnScroll />
-        <ScrollEffects />
-        <ConsentBanner />
+        <SiteChrome footer={<SiteFooter />} structuredData={<StructuredData />}>
+          {children}
+        </SiteChrome>
       </body>
     </html>
   );
 }
+

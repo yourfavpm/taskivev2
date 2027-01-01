@@ -33,7 +33,7 @@ export function EnquiryShell({
           <p className="enquiry-reference">
             Your reference <strong>{form.reference}</strong>
             <span className="enquiry-reference-note">
-              We have emailed a copy. Quote it if you need to follow up.
+              Quote it if you need to follow up.
             </span>
           </p>
         )}

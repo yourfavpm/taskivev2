@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -6,6 +6,7 @@ import {
   type FieldErrors, type Labels, type Schema, type Infer,
 } from '@/lib/validation';
 import { HONEYPOT_FIELD } from '@/lib/enquiry-handler';
+import { trackEvent } from '@/lib/analytics-client';
 
 /**
  * TASK-077. The behaviour every enquiry form shares.
@@ -74,12 +75,18 @@ export function useEnquiryForm<S extends Schema>(opts: {
   // suspiciously fast submission.
   const startedAt = useRef<number | null>(null);
   const inFlight = useRef(false);
+  const formStarted = useRef(false);
+  const formKind = endpoint.includes('/product-team') ? 'product_team' : endpoint.includes('/contact') ? 'contact' : 'engagement';
 
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
 
   const setValue = useCallback((field: string, value: unknown) => {
+    if (!formStarted.current) {
+      formStarted.current = true;
+      trackEvent(formKind === 'contact' ? 'contact_form_start' : `${formKind}_form_start`, { form_type: formKind });
+    }
     setValues((prev) => ({ ...prev, [field]: value }));
     // Clear the error as soon as the visitor engages with the field again.
     setErrors((prev) => {
@@ -88,7 +95,7 @@ export function useEnquiryForm<S extends Schema>(opts: {
       delete next[field];
       return next;
     });
-  }, []);
+  }, [formKind]);
 
   const checkField = useCallback(
     (field: string) => {
@@ -109,6 +116,7 @@ export function useEnquiryForm<S extends Schema>(opts: {
   const errorFor = useCallback((field: string) => errors[field], [errors]);
 
   const reset = useCallback(() => {
+    formStarted.current = false;
     setValues(initial);
     setErrors({});
     setStatus('idle');
@@ -126,6 +134,7 @@ export function useEnquiryForm<S extends Schema>(opts: {
 
       const local = validate(schema, labels, values);
       if (!local.ok) {
+        trackEvent('form_validation_error', { form_type: formKind, page_path: window.location.pathname });
         setErrors(local.errors);
         setStatus('error');
         setFormError('');
@@ -135,6 +144,7 @@ export function useEnquiryForm<S extends Schema>(opts: {
 
       const cross = crossChecks?.(local.value as Infer<S>) ?? {};
       if (Object.keys(cross).length > 0) {
+        trackEvent('form_validation_error', { form_type: formKind, page_path: window.location.pathname });
         setErrors(cross);
         setStatus('error');
         setFormError('');
@@ -171,6 +181,7 @@ export function useEnquiryForm<S extends Schema>(opts: {
         };
 
         if (response.ok && data.ok) {
+          trackEvent(formKind === 'contact' ? 'contact_form_submit' : `${formKind}_form_submit`, { form_type: formKind });
           setReference(data.reference ?? '');
           setStatus('success');
           setAnnouncement('Your enquiry has been sent.');
@@ -198,7 +209,7 @@ export function useEnquiryForm<S extends Schema>(opts: {
       } catch (error) {
         const timedOut = error instanceof DOMException && error.name === 'AbortError';
         const message = timedOut
-          ? 'That took too long to send. Your answers are still here, so you can try again, or email info@taskivetech.tech.'
+          ? 'That took too long to send. Your answers are still here, so you can try again, or email info@taskive.tech.'
           : 'We could not reach the server. Check your connection and try again; your answers are still here.';
         setFormError(message);
         setStatus('error');
@@ -208,7 +219,7 @@ export function useEnquiryForm<S extends Schema>(opts: {
         inFlight.current = false;
       }
     },
-    [crossChecks, endpoint, labels, schema, trap, values]
+    [crossChecks, endpoint, formKind, labels, schema, trap, values]
   );
 
   const honeypot = useMemo(
@@ -225,3 +236,7 @@ export function useEnquiryForm<S extends Schema>(opts: {
     setValue, checkField, submit, honeypot, errorFor, reset,
   };
 }
+
+
+
+

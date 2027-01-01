@@ -1,10 +1,10 @@
-# Backlog status
+﻿# Backlog status
 
 Tracks the 114 tasks in [`BACKLOG.md`](./BACKLOG.md). That document's task IDs
 are the only numbering used on this project; the earlier phase numbers have
 been retired.
 
-Status values are the backlog's own (§1.5): Not Started, Ready, In Progress,
+Status values are the backlog's own (Â§1.5): Not Started, Ready, In Progress,
 In Review, Testing, Blocked, Done, Deferred.
 
 Last updated: 2027-01-01 (EPIC 13 admin portal implemented: TASK-079 to TASK-084; D4 resolved by using existing Supabase. Migration and deployment setup remain pending.)
@@ -54,7 +54,7 @@ None was in the backlog, and all three were shipping.
    behind it.
 3. `AnimatedStats` counted up from `useState(0)`, so the server-rendered
    HTML, the pre-hydration paint and every visitor without JavaScript showed
-   `0+` where a verified metric belongs. CONTENT-BLUEPRINT §1.3 names that
+   `0+` where a verified metric belongs. CONTENT-BLUEPRINT Â§1.3 names that
    exact string as something never to publish. The real figure now renders,
    and the count-up runs only when the section starts below the fold, where
    nobody has read the value yet. Checked against the served HTML: zero
@@ -87,12 +87,12 @@ Deliverables produced so far:
 | --- | --- | --- | --- |
 | D10 | Route move to `/work` and `/start-an-engagement`, with 301s from the live paths | TASK-052, TASK-070, TASK-087 | Confirmed by the business owner; TASK-052 moves portfolio pages to `/work` with permanent redirects |
 | D14 | Industry detail pages, or expandable sections on one page | TASK-050, TASK-051 | Confirmed by the business owner: implement dedicated industry detail pages |
-| D15 | Service slug: `/services/fractional-cto` or the longer form | TASK-043 | Resolved using Tech Spec §2.1 as route authority; legacy longer path permanently redirects |
+| D15 | Service slug: `/services/fractional-cto` or the longer form | TASK-043 | Resolved using Tech Spec Â§2.1 as route authority; legacy longer path permanently redirects |
 | D4 | CMS platform | TASK-079 and all of EPIC 13 | **Resolved 2027-01-01: use the existing Supabase Postgres/Auth stack; no external CMS vendor.** See [`ADMIN-PORTAL.md`](./ADMIN-PORTAL.md) |
 | D5 | CRM platform | TASK-078 | **Confirmed 2026-12-31: the CRM is being built in-house.** TASK-078 targets a signed webhook against that system; the contract is in [`CRM-INTEGRATION.md`](./CRM-INTEGRATION.md) |
 | D8 | Budget ranges on the enquiry forms | TASK-070 | **Confirmed 2026-12-31: no budget field.** Scope and timeline are collected on the form; budget is established in the first conversation |
 | D9 | Which engineering capabilities can genuinely be supplied | TASK-046 | Confirmed by the business owner: the capabilities listed in TASK-046 are available for engagement, with composition based on requirements |
-| D11 | Security claims that can be substantiated | PRD §7.17 page | Open |
+| D11 | Security claims that can be substantiated | PRD Â§7.17 page | Open |
 | D12 | Named content approver | All content tasks | Open |
 
 ### Content verification
@@ -107,30 +107,30 @@ decision rather than a verification one, and is handled in TASK-054.
 
 ---
 
-## EPIC 01 — Project Audit and Technical Discovery
+## EPIC 01 â€” Project Audit and Technical Discovery
 
 | ID | Task | Status | Evidence |
 | --- | --- | --- | --- |
 | 001 | Audit the existing repository | **Done** | `claude/taskivev2-codebase-assessment-2026-12-29.md`: structure, Next.js 16.1.1, dependencies, routes, components, styles, assets, env usage, integrations |
-| 002 | Audit the current visual implementation | **Done** | [`audit/TASK-002-visual-audit.md`](./audit/TASK-002-visual-audit.md). All 8 routes plus the 404 measured at 1440 and 360, compared against UIUX §2. 12 conformances, 9 gaps, 8 reusable elements, redesign areas ordered |
+| 002 | Audit the current visual implementation | **Done** | [`audit/TASK-002-visual-audit.md`](./audit/TASK-002-visual-audit.md). All 8 routes plus the 404 measured at 1440 and 360, compared against UIUX Â§2. 12 conformances, 9 gaps, 8 reusable elements, redesign areas ordered |
 | 003 | Audit existing functionality | **Done** | Same assessment: navigation, CTAs, forms, API routes, dynamic routes, SEO, broken links |
 | 004 | Establish implementation baseline | **Done** | [`audit/TASK-004-baseline.md`](./audit/TASK-004-baseline.md). 10 Lighthouse runs, Core Web Vitals, console sweep, overflow checks. Script at `scripts/baseline.mjs`. One activity outstanding: deployment status needs hosting access |
 | 005 | Create the implementation plan | **Done** | `IMPLEMENTATION-PLAN.md` and `SPEC-MAP.md` |
 
 **EPIC 01 complete.** Gate 1's audit requirement is satisfied.
 
-## EPIC 02 — Architecture and Development Foundation
+## EPIC 02 â€” Architecture and Development Foundation
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
 | 006 | Development conventions | **Done** | [`CONVENTIONS.md`](./CONVENTIONS.md). Folders, naming, components, TypeScript, styling, error handling, utilities, working rules, per-task definition of done |
-| 007 | Refactor application structure | Ready | Tech spec §3.2: do not duplicate folders that already exist. Keep root `app/` and `lib/`. Not a blocker for EPIC 05; the component folders built for EPIC 03 already follow CONVENTIONS §1 |
+| 007 | Refactor application structure | Ready | Tech spec Â§3.2: do not duplicate folders that already exist. Keep root `app/` and `lib/`. Not a blocker for EPIC 05; the component folders built for EPIC 03 already follow CONVENTIONS Â§1 |
 | 008 | Global design tokens | **Done** | `app/brand/tokens.css` (86 tokens) and `lib/brand.ts`. Colour, neutrals, type, weights, sizes, spacing, radius, borders, shadows, container widths, breakpoints, durations: the full TASK-008 list. Section padding now runs off the spacing scale instead of 9 unrelated values |
-| 009 | Global typography | **Done** | Full scale in tokens, 11 named styles. The 10px supporting text is gone: measured in the live DOM across 6 routes, 23 text nodes sit under 14px and every one is a mono or uppercase label at 11px or more, which UIUX §2.4 allows. Heading level is now a prop on `SectionHeader` and the hero components, chosen by document position rather than size |
+| 009 | Global typography | **Done** | Full scale in tokens, 11 named styles. The 10px supporting text is gone: measured in the live DOM across 6 routes, 23 text nodes sit under 14px and every one is a mono or uppercase label at 11px or more, which UIUX Â§2.4 allows. Heading level is now a prop on `SectionHeader` and the hero components, chosen by document position rather than size |
 | 010 | Responsive layout utilities | **Done** | Container, responsive grid, spacing and measure utilities. All three overflow defects cleared: every route holds `scrollWidth` 360 at a 360px viewport. The policy tables sit in a `.table-scroll` region with `tabindex` and a label so a keyboard can reach the scroll, and grid children carry `min-width: 0` |
 | 011 | Environment and deployment settings | **Done** | [`DEPLOYMENT.md`](./DEPLOYMENT.md): runtime, commands, hosting, headers, per-environment variables, migrations. Node pinned to >=20.9 in `engines` and `.nvmrc`, since Next 16 does not run on 18 and the failure does not name the cause |
 
-## EPIC 03 — Design System and Shared Components
+## EPIC 03 â€” Design System and Shared Components
 
 | ID | Task | Status |
 | --- | --- | --- |
@@ -140,24 +140,24 @@ decision rather than a verification one, and is handled in TASK-054.
 | 015 | Link | **Done** as `TextLink.tsx`. Named so it does not collide with `next/link`; the one deliberate departure from the spec's vocabulary. External links get `rel="noopener noreferrer"` and an announced new-tab note |
 | 016 | Hero family, six variants | **Done**. Home, service, industry, case study, article, interior, in `components/heroes/`. Six distinct layouts, not one with flags. The home visual slot reserves its aspect ratio so the marquee cannot shift the copy |
 | 017 | Card components, six variants | **Done**. Service, industry, case study, insight, capability, CTA, in `components/cards/`. Rows, panels and editorial splits rather than six squares |
-| 018 | CTASection | **Done**. One or two actions, three background weights including the 45° cut |
+| 018 | CTASection | **Done**. One or two actions, three background weights including the 45Â° cut |
 | 019 | Breadcrumb | **Done**. `nav` landmark, ordered list, `aria-current` on the last crumb, which is never a link. Emits BreadcrumbList JSON-LD |
 | 020 | Form controls | **Done**. Field, text, email, URL, select, textarea, checkbox, radio group, multi-select, form section, error, helper. Labels associated, hints and errors wired through `aria-describedby`, optional marked rather than required |
 | 021 | Loading, error and success components | **Done**. Spinner, error, success, empty, plus a live-region announcer. Errors use `role="alert"`, success and empty use `role="status"` |
 
-## EPIC 04 — Global Navigation and Website Layout
+## EPIC 04 â€” Global Navigation and Website Layout
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
 | 022 | Global site header | **Done** | Rebuilt on `lib/navigation.ts`. Branding, primary nav, CTA, active state, mobile trigger |
-| 023 | Services dropdown or mega menu | **Done** | `ServicesMenu.tsx`. Opens on click, Escape closes and restores focus, outside click and focus-out close, all three UIUX §3.1 groups. Renders as a plain link to `/services` until at least two service pages exist, because a dropdown with one item is worse than none |
+| 023 | Services dropdown or mega menu | **Done** | `ServicesMenu.tsx`. Opens on click, Escape closes and restores focus, outside click and focus-out close, all three UIUX Â§3.1 groups. Renders as a plain link to `/services` until at least two service pages exist, because a dropdown with one item is worse than none |
 | 024 | Mobile navigation drawer | **Done** | `MobileNav.tsx`. Keeps the focus trap, scroll lock, Escape, `role="dialog"`, `inert`, and adds the nested Services accordion. Verified: inert when shut, focus enters on open and returns to the trigger on Escape |
 | 025 | Global footer | **Done** | `SiteFooter.tsx`, out of `layout.tsx`. Brand, services, company, contact, legal bar. Addresses from `lib/site.ts`. The grid adapts to how many columns have content. No social block until `socialLinks` holds verified handles |
 | 026 | Global page layouts | **Done** | `PageLayout.tsx`: hero, body, closing CTA, two variants. Header, footer and global effects stay mounted in the root layout so they do not remount between routes |
 
 ### How navigation handles pages that do not exist yet
 
-UIUX §3.1 and §3.3 describe six primary items, seven services and four footer
+UIUX Â§3.1 and Â§3.3 describe six primary items, seven services and four footer
 columns. Most of those pages belong to EPIC 06 to EPIC 11 and are not built.
 
 The navigation shows **all of it now**, so the finished shape is visible while
@@ -187,22 +187,22 @@ falls back to live entries only.
 Do not delete a planned entry to tidy the file: that list is the record of
 what navigation is meant to become.
 
-## EPIC 05 — Homepage
+## EPIC 05 â€” Homepage
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
 | 027 | Homepage hero | **In Review** | Compact headline and shorter supporting copy; removed the eyebrow at the user's direction. The staggered service map uses the Taskive icon and six core services, with a less compressed mobile layout |
-| 028 | Homepage introduction | **Done** | `#introduction`, between the credibility metrics and the services list, which is the blueprint's own order. Editorial split with the claim left and the substance right, and three ruled rows answering who we work with, where, and how we engage. Positioning from §2.2, markets from §2.3 and §2.4. No staffing or recruitment language, which is the task's acceptance criterion |
+| 028 | Homepage introduction | **Done** | `#introduction`, between the credibility metrics and the services list, which is the blueprint's own order. Editorial split with the claim left and the substance right, and three ruled rows answering who we work with, where, and how we engage. Positioning from Â§2.2, markets from Â§2.3 and Â§2.4. No staffing or recruitment language, which is the task's acceptance criterion |
 | 029 | Build, Transform, Scale, Operate | **In Review** | Implemented as a connected four-stage editorial section with supplied supporting images and service links |
 | 030 | Services overview | **In Review** | Six core services in a varied editorial grid with problem-fit copy, capabilities, supplied images and service anchors |
 | 031 | Engagement models | **In Review** | Equal project-delivery and engineering-partnership panels, process details, supplied images and working CTAs |
-| 032 | Featured work | **In Review** | Editorial featured-work layout uses current public entries and existing case-study routes. Supplied photos are labelled illustrative; Kongila is restored with only its public name, in-development status and confidentiality note. Project ownership classification awaits later confirmation |
+| 032 | Featured work | **Done** | Editorial featured-work layout uses current public entries and existing routes. Confidential Kongila has been removed from the case study list and route. |
 | 033 | Industries | **In Review** | Six sectors from the content blueprint, with practical context and working related-service or case-study links; copy avoids claiming verified delivery across each sector |
 | 034 | Delivery process | **In Review** | Four expandable stages: Discovery, Architecture, Delivery and Ownership, with responsive vertical timeline and engagement-scope caveat |
 | 035 | Differentiators | **In Review** | Four approved principles: senior-led thinking, business-first engineering, direct communication and continuity beyond launch where agreed. Editorial layout uses supplied supporting imagery |
 | 036 | Final CTA | **In Review** | Strong closing prompt with a working Start an Engagement CTA and a direct Build an Outsourced Team path to `/services#outsourced-team` |
 
-## EPIC 06 — Services and Service Detail Pages
+## EPIC 06 â€” Services and Service Detail Pages
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
@@ -215,7 +215,7 @@ what navigation is meant to become.
 | 043 | Fractional CTO & Technical Advisory | **In Review** | Technical leadership, architecture and product direction, due diligence, engagement structure, audience and CTA. D15 resolved by Tech Spec route precedence |
 | 044 | Related services and related work | **In Review** | Central service relationship map drives service-to-service and verified service-to-case-study links; inverse relationships render on related case-study pages. No work links are shown where the map has no supported relation |
 
-## EPIC 07 — Dedicated Product Development Teams
+## EPIC 07 â€” Dedicated Product Development Teams
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
@@ -224,7 +224,7 @@ what navigation is meant to become.
 | 047 | Team engagement process | **In Review** | Understand, define, establish, deliver and evolve lifecycle; scope and responsibilities agreed |
 | 048 | Enquiry CTA and form entry | **In Review** | `/build-a-product-team`; dedicated form entry, optional capability selections and Taskive recommendation request; no recruitment language |
 
-## EPIC 08 — Industries
+## EPIC 08 â€” Industries
 
 | ID | Task | Status |
 | --- | --- | --- |
@@ -232,7 +232,7 @@ what navigation is meant to become.
 | 050 | Industry detail template | **In Review** | Reusable static route template supports context, challenges, solutions, related services, verified work, FAQs and CTA |
 | 051 | Approved content, six industries | **In Review** | SaaS, HR/workforce, education, fintech, marketplaces/commerce and nonprofits/impact; case links only where documented product fit exists |
 
-## EPIC 09 — Work and Case Studies
+## EPIC 09 â€” Work and Case Studies
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
@@ -242,11 +242,11 @@ what navigation is meant to become.
 | 055 | Skeduley case study | Not Started | Content confirmed |
 | 056 | Opsly HR case study | Not Started | Content confirmed. Must not reposition Taskive as HR or staffing |
 | 057 | EduPlan360 case study | Not Started | Figures confirmed by the business owner |
-| 058 | Kemuko entry | Not Started | Must still reflect its actual stage, per tech spec §5.2 |
-| 059 | Kongila entry | Not Started | Confidential. No slug or API exposure |
+| 058 | Kemuko entry | Not Started | Must still reflect its actual stage, per tech spec Â§5.2 |
+| 059 | Kongila entry | **Removed from public case studies** | Confidential CMS record is excluded from public listing, detail routes and sitemap. |
 | 060 | Related projects and portfolio navigation | Not Started | |
 
-## EPIC 10 — How We Work and About
+## EPIC 10 â€” How We Work and About
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
@@ -255,7 +255,7 @@ what navigation is meant to become.
 | 063 | About page | **In Review** | `/about`; positioning, philosophy, capability model, selected work and services; no invented history or people |
 | 064 | Contact information section | **In Review** | Lagos and Winnipeg address/phone and `lib/site.ts` email are linked from About; values match the current public Taskive contact page |
 
-## EPIC 11 — Insights and Editorial Content
+## EPIC 11 â€” Insights and Editorial Content
 
 | ID | Task | Status |
 | --- | --- | --- |
@@ -264,7 +264,7 @@ what navigation is meant to become.
 | 067 | Categories and filtering | **In Review** | Categories managed in `lib/insights.ts`; client-side filters and mobile horizontal scrolling |
 | 068 | Article metadata and reading information | **In Review** | Reading time derived from body word count; publication/update dates and SEO/Open Graph/Twitter metadata supported |
 
-## EPIC 12 — Forms and Lead Generation Infrastructure
+## EPIC 12 â€” Forms and Lead Generation Infrastructure
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
@@ -330,7 +330,7 @@ regions, which is the intended behaviour.
 `20261231090000_create_enquiries_table.sql` is applied the forms answer 503,
 which is the intended behaviour for a form that cannot store a lead.
 
-## EPIC 13 — CMS and Content Management
+## EPIC 13 â€” CMS and Content Management
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
@@ -341,35 +341,35 @@ which is the intended behaviour for a form that cannot store a lead.
 | 083 | Global site content management | **In Review** | Navigation, services menu, CTA, footer, contact/social links and default SEO managed through CMS |
 | 084 | CMS access control | **In Review** | Supabase session auth, bootstrap admin, RBAC, user invites and audit events; Auth/migration setup pending |
 
-## EPIC 14 — SEO and Discoverability
+## EPIC 14 â€” SEO and Discoverability
 
 | ID | Task | Status | Evidence |
 | --- | --- | --- | --- |
-| 085 | Page metadata system | **Partial** | Title, description, canonical, OG and Twitter shipped per page. No `noIndex` field yet |
-| 086 | Dynamic metadata | **Partial** | Case studies, industry pages and insight articles use `generateMetadata`; service pages have route metadata |
-| 087 | Sitemap | **Done** | `app/sitemap.ts`, 27 static and case-study URLs, case slugs read from `lib/case-studies.ts` |
-| 088 | robots.txt | **Done** | `app/robots.ts`, `/api/` disallowed, sitemap referenced |
-| 089 | Structured data | **Partial** | Organization, WebSite and six Service nodes shipped and validated. BreadcrumbList and Article outstanding |
-| 090 | Social sharing metadata | **Done** | `opengraph-image.png` and `twitter-image.png`, 1200x630, brand lockup in Geist |
-| 091 | Audit internal links and indexing | Not Started | |
+| 085 | Page metadata system | **Done** | CMS fields map to title, description, canonical, OG/Twitter fields and no-index; root defaults include branded images. |
+| 086 | Dynamic metadata | **Done** | Services, industries, case studies and insights resolve current CMS content and SEO fields. |
+| 087 | Sitemap | **Done** | Public static routes plus published CMS industries, case studies and insights; excludes no-index, unpublished, confidential and removed Kongila content. |
+| 088 | robots.txt | **Done** | API and admin paths disallowed; sitemap and canonical host included. |
+| 089 | Structured data | **Done** | Organization, WebSite and Service graph, per-service Service markup, BreadcrumbList, and visible article BlogPosting markup. |
+| 090 | Social sharing metadata | **Done** | Branded 1200x630 defaults with per-page CMS OG/Twitter fields and page-specific images where available. |
+| 091 | Audit internal links and indexing | **Partial** | Removed confidential Kongila from public case study data/list/routes and sitemap. A complete automated broken-link crawl remains a QA gate. |
 
-## EPIC 15 — Security, Performance and Accessibility
+## EPIC 15 â€” Security, Performance and Accessibility
 
 | ID | Task | Status | Evidence |
 | --- | --- | --- | --- |
-| 092 | Security headers | **Done** | `next.config.ts`: CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS. `poweredByHeader` off. `/api/*` no-store and noindex |
-| 093 | Secure environment variables | **Done** | All server-side, none `NEXT_PUBLIC_`, `.env.example` committed, service role key required rather than silently falling back to anon |
-| 094 | API security | **Partial** | Validation, sanitisation, rate limiting, safe error handling shipped. Request size limits outstanding |
-| 095 | Optimise image delivery | **Partial** | `next/image` everywhere with dimensions, AVIF and WebP configured. 15.5 MB of unused images still to delete |
-| 096 | Optimise font delivery | **Done** | Self-hosted via `@fontsource`, only the weights in use, no third-party request |
-| 097 | Optimise JavaScript and rendering | **Partial** | `/services` converted to a server component, four unthrottled scroll listeners collapsed into one rAF-throttled passive listener, dead script removed. Tailwind still installed unused |
-| 098 | Accessibility audit | Not Started | **Baseline measured:** `heading-order` fails on all 5 tested pages, `color-contrast` on 2, plus `link-name`, `select-name`, `target-size`. Lighthouse a11y 86 to 98 |
-| 099 | Reduced-motion support | **Done** | `RevealOnScroll` shows everything immediately under `prefers-reduced-motion` |
-| 100 | Core Web Vitals optimisation | Not Started | **Baseline measured:** mobile LCP 3.5 to 4.1s on 4 of 5 pages against a 2.5s target. Homepage mobile TBT 708ms. CLS passes everywhere (0.000 to 0.028) |
-| 101 | Analytics | **Partial** | Vercel Web Analytics behind consent. Tech spec §7.3 event names not implemented. GA4 decision open |
-| 102 | Consent management | **Done** | `ConsentBanner.tsx`, choice in local storage, Cookie Preferences link in the footer, cookie policy rewritten to match |
+| 092 | Security headers | **Done** | CSP, HSTS, frame/content/referrer/permissions headers remain; Supabase Auth and Vercel analytics connection origins are allowed explicitly. |
+| 093 | Secure environment variables | **Partial** | `.env.example` now contains no real credentials; ignored `.env.local` retains local setup. Rotate prior Resend/Supabase values if the old example was shared or pushed. |
+| 094 | API security | **Done** | Shared validation, rate limiting and safe errors; the 64 KiB limit now reads the request stream and measures actual bytes before parsing. |
+| 095 | Optimise image delivery | **Done** | Next Image dimensions/sizes and AVIF/WebP negotiation; priority hero assets and default below-fold lazy loading. |
+| 096 | Optimise font delivery | **Done** | Self-hosted font files and only used weights, preserving the existing stable font setup. |
+| 097 | Optimise JavaScript and rendering | **Partial** | Existing server rendering and scroll optimisations retained; bundle analysis and dependency removal remain pending production measurement. |
+| 098 | Conduct accessibility audit | **Partial** | Reduced-motion, keyboard focus, form semantics and labels are in place. Previously measured heading order, contrast and target-size failures still need a route-by-route WCAG 2.2 AA audit. |
+| 099 | Reduced-motion support | **Done** | Existing reveal/stat behavior and global motion tokens honor `prefers-reduced-motion`. |
+| 100 | Core Web Vitals optimisation | **Partial** | Existing image/font optimisations retained. The prior LCP baseline remains; no new Lighthouse/Web Vitals measurement is recorded here. |
+| 101 | Analytics | **Done** | Consent-gated Vercel page views and CTA, service, case study, form start, submission and validation-error events; no form values are sent. |
+| 102 | Consent management | **Done** | Consent choices continue to gate analytics and can be reopened from the existing preference link. |
 
-## EPIC 16 — QA, Deployment and Post-Launch
+## EPIC 16 â€” QA, Deployment and Post-Launch
 
 | ID | Task | Status |
 | --- | --- | --- |
@@ -388,7 +388,7 @@ which is the intended behaviour for a form that cannot store a lead.
 
 ---
 
-## Completion gates (backlog §7)
+## Completion gates (backlog Â§7)
 
 | Gate | Status |
 | --- | --- |
@@ -398,7 +398,7 @@ which is the intended behaviour for a form that cannot store a lead.
 | 4. Technical readiness | Security and most SEO done. Accessibility, performance and responsive verification outstanding |
 | 5. Production readiness | Not started |
 
-## Sign-off (PRD §19.8)
+## Sign-off (PRD Â§19.8)
 
 | Role | Approved | Date |
 | --- | --- | --- |

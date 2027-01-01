@@ -5,6 +5,36 @@ import { revalidatePath } from 'next/cache';
 import { authClient, getAdminContext, serviceClient } from '@/lib/admin/server';
 import { validateContent } from '@/lib/admin/schema';
 
+const FIRST_ADMIN_EMAIL = 'info@taskive.tech';
+
+export async function createFirstAdmin(formData: FormData) {
+  const email = String(formData.get('email') ?? '').trim().toLowerCase();
+  const password = String(formData.get('password') ?? '');
+  const confirmation = String(formData.get('password_confirmation') ?? '');
+  if (email !== FIRST_ADMIN_EMAIL || process.env.ADMIN_INITIAL_ADMIN_EMAIL?.trim().toLowerCase() !== FIRST_ADMIN_EMAIL) {
+    redirect('/admin/setup?error=First+admin+setup+is+not+enabled+for+this+account');
+  }
+  if (password.length < 12) redirect('/admin/setup?error=Use+a+password+with+at+least+12+characters');
+  if (password !== confirmation) redirect('/admin/setup?error=The+passwords+do+not+match');
+  const db = serviceClient();
+  const { count, error: membershipError } = await db.from('admin_memberships').select('user_id', { count: 'exact', head: true });
+  if (membershipError) redirect('/admin/setup?error=Admin+setup+is+not+ready.+Apply+the+admin+portal+migration+first');
+  if (count !== 0) redirect('/admin/login?error=First+admin+setup+has+already+been+claimed');
+  const siteUrl = process.env.ADMIN_SITE_URL?.trim().replace(/\/$/, '');
+  if (!siteUrl || !/^https:\/\//i.test(siteUrl)) redirect('/admin/setup?error=Admin+site+URL+is+not+configured');
+  const auth = await authClient();
+  const { data, error } = await auth.auth.signUp({
+    email: FIRST_ADMIN_EMAIL,
+    password,
+    options: { emailRedirectTo: `${siteUrl}/admin/auth/callback?next=%2Fadmin` },
+  });
+  if (error || !data.user) redirect('/admin/setup?error=Could+not+create+the+first+admin+account');
+  const { error: insertError } = await db.from('admin_memberships').insert({ user_id: data.user.id, email: FIRST_ADMIN_EMAIL, role: 'super_admin' });
+  if (insertError) redirect('/admin/setup?error=Account+created+but+admin+role+could+not+be+saved');
+  await db.from('admin_audit_events').insert({ actor_id: data.user.id, actor_email: FIRST_ADMIN_EMAIL, action: 'bootstrap_admin_signup', entity_type: 'admin_membership', entity_id: data.user.id });
+  redirect('/admin/setup?sent=1');
+}
+
 export async function signIn(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
   const password = String(formData.get('password') ?? '');

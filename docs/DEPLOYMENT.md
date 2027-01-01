@@ -1,4 +1,4 @@
-# Deployment
+﻿# Deployment
 
 **TASK-011.** How this application is configured and shipped.
 
@@ -99,10 +99,18 @@ separately. Two migrations are outstanding at the time of writing:
   forms return 503 until this is applied**, which is deliberate: a form that
   cannot store a lead should fail loudly rather than thank the visitor.
 
-## Known configuration gap
+## Email and admin environment configuration
 
-`lib/site.ts` sets the contact mailbox to `info@taskivetech.tech` while the
-site is served from `taskive.tech`. Both domains appear to be in use. This is a
-business decision rather than a bug, so it has been left as it is, but the
-Resend sending domain must be verified for whichever domain actually sends, or
-the auto-responders will fail SPF and DKIM and be filed as spam.
+Set ADMIN_SITE_URL to https://taskive.tech in production and allow
+https://taskive.tech/admin/auth/callback in Supabase Auth redirect URLs.
+
+All public forms share the same enquiry pipeline. Set LEAD_NOTIFICATION_EMAIL
+to info@taskive.tech. Set RESEND_API_KEY and LEAD_FROM_EMAIL to a
+Resend-verified sender; the sender identity must remain on a domain verified in
+Resend for SPF/DKIM delivery. The branded templates use the Taskive wordmark
+asset and send an internal notification plus a confirmation to the submitter.
+Transient Resend 429 and 5xx responses are retried. The enquiry is saved before
+mail is attempted, so a mail outage cannot erase it or produce a false save
+failure. Check provider credentials, verified sender status and provider logs
+if delivery is rejected; application code cannot override those provider rules.
+

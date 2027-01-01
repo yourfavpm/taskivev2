@@ -1,10 +1,13 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageLayout from "@/app/components/PageLayout";
 import type { Crumb } from "@/app/components/Breadcrumb";
 import { relatedServicesFor, relatedWorkFor, type ServiceSlug } from "@/lib/service-relationships";
 import { getCmsRecord, cmsData } from "@/lib/admin/content";
+import type { Metadata } from "next";
+import { contentMetadata, safeJsonLd, type CmsSeo } from "@/lib/seo";
+import { absoluteUrl, site } from "@/lib/site";
 
 export interface ServiceDetailSpec {
   slug: ServiceSlug;
@@ -38,6 +41,14 @@ export interface ServiceDetailSpec {
   ctaLabel: string;
 }
 
+export async function generateServiceMetadata(fallbackSpec: ServiceDetailSpec): Promise<Metadata> {
+  const row = await getCmsRecord<ServiceDetailSpec>("service", fallbackSpec.slug);
+  const spec = row ? cmsData(row, fallbackSpec) : fallbackSpec;
+  if (row?.status === "unpublished") return { title: "Service not found", robots: { index: false, follow: false } };
+  const pagePath = "/services/" + fallbackSpec.slug;
+  return contentMetadata({ path: pagePath, title: spec?.name ?? fallbackSpec.name, description: spec?.intro ?? fallbackSpec.intro, seo: (row?.status === "draft" ? row.draft_seo : row?.published_seo) as CmsSeo | null, image: spec?.image ?? fallbackSpec.image, imageAlt: spec?.imageAlt ?? fallbackSpec.imageAlt });
+}
+
 export default async function ServiceDetailPage({ spec: fallbackSpec }: { spec: ServiceDetailSpec }) {
   const cms = await getCmsRecord<ServiceDetailSpec>("service", fallbackSpec.slug);
   const spec = cms ? cmsData(cms, fallbackSpec) : fallbackSpec;
@@ -63,13 +74,24 @@ export default async function ServiceDetailPage({ spec: fallbackSpec }: { spec: 
       }}
     >
       <main className="service-detail-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: spec.name,
+          description: spec.intro,
+          serviceType: spec.name,
+          url: absoluteUrl("/services/" + spec.slug),
+          image: absoluteUrl(spec.image),
+          provider: { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: site.name },
+          areaServed: site.offices.map((office) => ({ "@type": "Country", name: office.country })),
+        }) }} />
         <section className="service-detail-hero">
           <div className="wrap service-detail-hero-grid">
             <div className="service-detail-hero-copy reveal">
               <p className="eyebrow"><span className="dot" aria-hidden="true" />{spec.eyebrow}</p>
               <h1>{spec.headline}</h1>
               <p>{spec.intro}</p>
-              <Link href="/start-an-engagement" className="btn btn-primary btn-lg">{spec.ctaLabel} <span aria-hidden="true">→</span></Link>
+              <Link href="/start-an-engagement" className="btn btn-primary btn-lg">{spec.ctaLabel} <span aria-hidden="true">â†’</span></Link>
             </div>
             <figure className="service-detail-hero-image reveal">
               <Image src={spec.image} alt={spec.imageAlt} fill priority sizes="(max-width: 800px) 100vw, 50vw" />
@@ -184,8 +206,8 @@ export default async function ServiceDetailPage({ spec: fallbackSpec }: { spec: 
         {(relatedServices.length > 0 || relatedWork.length > 0) && (
           <section className="service-detail-related">
             <div className="wrap service-related-layout">
-              {relatedServices.length > 0 && <div><p className="eyebrow">Related services</p><div className="service-related-links">{relatedServices.map((item) => <Link href={item.href} key={item.slug}>{item.name}<span aria-hidden="true">↗</span></Link>)}</div></div>}
-              {relatedWork.length > 0 && <div><p className="eyebrow">Related work</p><div className="service-related-work">{relatedWork.map((item) => <Link href={item.href} className="service-related-work-card" key={item.href}><span>{item.industry} · {item.status}</span><strong>{item.title}</strong><p>{item.description}</p><b>View case study ↗</b></Link>)}</div></div>}
+              {relatedServices.length > 0 && <div><p className="eyebrow">Related services</p><div className="service-related-links">{relatedServices.map((item) => <Link href={item.href} key={item.slug}>{item.name}<span aria-hidden="true">â†—</span></Link>)}</div></div>}
+              {relatedWork.length > 0 && <div><p className="eyebrow">Related work</p><div className="service-related-work">{relatedWork.map((item) => <Link href={item.href} className="service-related-work-card" key={item.href}><span>{item.industry} Â· {item.status}</span><strong>{item.title}</strong><p>{item.description}</p><b>View case study â†—</b></Link>)}</div></div>}
             </div>
           </section>
         )}
@@ -202,3 +224,6 @@ export default async function ServiceDetailPage({ spec: fallbackSpec }: { spec: 
     </PageLayout>
   );
 }
+
+
+

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getAdminContext } from '@/lib/admin/server';
+import { randomUUID } from 'node:crypto';
+import { dedupeHash, newReference } from '@/lib/enquiries';
 
 export const runtime = 'nodejs';
 export async function GET() {
@@ -28,4 +30,30 @@ export async function PATCH(req: Request) {
   if (error) return NextResponse.json({ error: 'Could not update lead' }, { status: 400 });
   await ctx.db.from('admin_audit_events').insert({ actor_id: ctx.userId, actor_email: ctx.email, action: 'update_lead', entity_type: 'enquiry', entity_id: id, details: { fields: Object.keys(update) } });
   return NextResponse.json({ lead: data });
+}
+
+export async function POST(req: Request) {
+  const ctx = await getAdminContext(['super_admin', 'sales_admin']);
+  if (!ctx) return NextResponse.json({ error: 'Not authorised' }, { status: 401 });
+  const body = await req.json().catch(() => null) as Record<string, unknown> | null;
+  const fullName = String(body?.full_name ?? '').trim().slice(0, 160);
+  const email = String(body?.email ?? '').trim().toLowerCase().slice(0, 254);
+  const companyName = String(body?.company_name ?? '').trim().slice(0, 180);
+  const phone = String(body?.phone ?? '').trim().slice(0, 80);
+  const type = String(body?.type ?? 'engagement');
+  const notes = String(body?.notes ?? '').trim().slice(0, 6000);
+  if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !['engagement', 'product_team', 'contact'].includes(type)) {
+    return NextResponse.json({ error: 'Enter a name, valid email and supported lead type.' }, { status: 400 });
+  }
+  const payload = { offline: true, phone, notes, source: 'Offline' };
+  const hash = dedupeHash(type as 'engagement' | 'product_team' | 'contact', email, { ...payload, unique: randomUUID() });
+  const reference = newReference();
+  const { data, error } = await ctx.db.from('enquiries').insert({
+    reference, type, status: 'new', submitted_at: new Date().toISOString(), full_name: fullName,
+    email, company_name: companyName || null, payload, source_path: 'offline', dedupe_hash: hash,
+    admin_notes: notes, priority: 'normal', crm_status: 'skipped',
+  }).select('id,reference,type,status,submitted_at,full_name,email,company_name,source_path,qualification_score,priority').single();
+  if (error || !data) return NextResponse.json({ error: 'Could not add this offline lead.' }, { status: 503 });
+  await ctx.db.from('admin_audit_events').insert({ actor_id: ctx.userId, actor_email: ctx.email, action: 'create_offline_lead', entity_type: 'enquiry', entity_id: data.id, details: { type } });
+  return NextResponse.json({ lead: data }, { status: 201 });
 }

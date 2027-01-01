@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 import { servicesForCaseStudy } from "@/lib/service-relationships";
-import { site } from "@/lib/site";
+import { contentMetadata, type CmsSeo } from "@/lib/seo";
 import { cmsData, getCmsRecord } from "@/lib/admin/content";
 import type { CaseStudy } from "@/lib/case-studies";
+import Breadcrumb from "@/app/components/Breadcrumb";
 
 export const dynamic = "force-dynamic";
 
@@ -14,39 +15,18 @@ export function generateStaticParams() {
   return caseStudies.map((caseStudy) => ({ slug: caseStudy.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "kongila") return { title: "Case study not found", robots: { index: false, follow: false } };
   const row = await getCmsRecord<CaseStudy>("case_study", slug);
   const caseStudy = cmsData(row, getCaseStudy(slug) as CaseStudy | undefined);
-  if (!caseStudy) return { title: "Case study not found" };
-
-  const title = `${caseStudy.title} case study`;
-  const path = `/work/${caseStudy.slug}`;
-
-  return {
-    title,
-    description: caseStudy.subtitle,
-    alternates: { canonical: path },
-    openGraph: {
-      type: "article",
-      url: `${site.url}${path}`,
-      title: `${title} — ${site.shortName}`,
-      description: caseStudy.subtitle,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${title} — ${site.shortName}`,
-      description: caseStudy.subtitle,
-    },
-  };
+  if (!caseStudy) return { title: "Case study not found", robots: { index: false, follow: false } };
+  const path = "/work/" + caseStudy.slug;
+  return contentMetadata({ path, title: caseStudy.title + " case study", description: caseStudy.subtitle, seo: (row?.status === "draft" ? row.draft_seo : row?.published_seo) as CmsSeo | null, type: "article", image: "/opengraph-image.png", imageAlt: caseStudy.title + " case study" });
 }
-
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug === "kongila") notFound();
   const row = await getCmsRecord<CaseStudy>("case_study", slug);
   const caseStudy = cmsData(row, getCaseStudy(slug) as CaseStudy | undefined);
 
@@ -57,6 +37,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <>
+      <div className="wrap"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: caseStudy.title }]} /></div>
       <section className="cs-hero">
         <div className="wrap">
           <div className="eyebrow reveal"><span className="dot" style={{ background: caseStudy.color }}></span>{caseStudy.eyebrow}</div>
@@ -152,7 +133,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <h2>Capabilities connected to this project</h2>
             <div className="service-related-links">
               {relatedServices.map((service) => (
-                <Link href={service.href} key={service.slug}>{service.name}<span aria-hidden="true">↗</span></Link>
+                <Link href={service.href} key={service.slug}>{service.name}<span aria-hidden="true">â†—</span></Link>
               ))}
             </div>
           </div>
@@ -162,8 +143,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <section style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="cs-nav reveal">
-            <Link href={caseStudy.prev.href}><div className="label">← Previous</div><div className="name">{caseStudy.prev.label}</div></Link>
-            <Link href={caseStudy.next.href}><div className="label">Next →</div><div className="name">{caseStudy.next.label}</div></Link>
+            <Link href={caseStudy.prev.href}><div className="label">â† Previous</div><div className="name">{caseStudy.prev.label}</div></Link>
+            <Link href={caseStudy.next.href}><div className="label">Next â†’</div><div className="name">{caseStudy.next.label}</div></Link>
           </div>
         </div>
       </section>
@@ -172,10 +153,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <div className="wrap">
           <div className="eyebrow reveal"><span className="dot"></span>START AN ENGAGEMENT</div>
           <h2 className="reveal">Have a system like this to build?</h2>
-          <p className="reveal">Tell us what you’re building. We’ll tell you honestly if we’re the right team for it.</p>
+          <p className="reveal">Tell us what youâ€™re building. Weâ€™ll tell you honestly if weâ€™re the right team for it.</p>
           <Link href="/start-an-engagement" className="btn btn-primary btn-lg reveal">Start an Engagement</Link>
         </div>
       </section>
     </>
   );
 }
+
+
+

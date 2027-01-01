@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Case study content, kept out of the page component so the sitemap and any
  * other route can read the same list without duplicating slugs.
  */
@@ -34,13 +34,13 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "skeduley",
     title: "Skeduley",
-    eyebrow: "VERTICAL SAAS · LIVE IN PRODUCTION",
+    eyebrow: "VERTICAL SAAS Â· LIVE IN PRODUCTION",
     subtitle: "A platform for service businesses to create a booking website in minutes and manage bookings, payments, scheduling, CRM, staff, and more from one place.",
     color: "#0E9F6E",
     industry: "Vertical SaaS",
     engagement: "Full-platform build",
     status: "Live in production",
-    siteLabel: "skeduley.com ↗",
+    siteLabel: "skeduley.com â†—",
     siteHref: "https://www.skeduley.com",
     heroCards: [
       {
@@ -78,25 +78,25 @@ export const caseStudies: CaseStudy[] = [
       { value: "Live", label: "In production with service businesses using it day to day" },
     ],
     stack: ["Next.js", "TypeScript", "Payments API", "CRM workflows", "Staff scheduling", "PostgreSQL", "Real-time scheduling engine"],
-    prev: { label: "Kongila", href: "/work/kongila" },
+    prev: { label: "EduPlan360", href: "/work/eduplan360" },
     next: { label: "Opsly HR", href: "/work/opsly-hr" },
   },
   {
     slug: "opsly-hr",
     title: "Opsly HR",
-    eyebrow: "HR TECH · LIVE IN PRODUCTION",
+    eyebrow: "HR TECH Â· LIVE IN PRODUCTION",
     subtitle: "An enterprise talent-acquisition and outsourcing platform connecting scaling businesses with vetted product and operations professionals.",
     color: "#1F3FE0",
     industry: "HR Tech",
     engagement: "Platform build",
     status: "Live in production",
-    siteLabel: "opslyhr.com ↗",
+    siteLabel: "opslyhr.com â†—",
     siteHref: "https://www.opslyhr.com",
     heroCards: [
       {
         tag: "CANDIDATE MATCH",
         lines: ["Pre-vetted product talent", "Enterprise-ready pipeline"],
-        chip: "Vetted · Product",
+        chip: "Vetted Â· Product",
         chipColor: "var(--signal)",
         chipBg: "var(--signal-dim)",
       },
@@ -134,13 +134,13 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "eduplan360",
     title: "EduPlan360",
-    eyebrow: "EDTECH · LIVE IN PRODUCTION",
+    eyebrow: "EDTECH Â· LIVE IN PRODUCTION",
     subtitle: "A global study-abroad platform guiding international students from university selection through visa approval.",
     color: "#C99A2E",
     industry: "EdTech / Global Services",
     engagement: "Platform + student portal",
     status: "Live in production",
-    siteLabel: "eduplan360.vercel.app ↗",
+    siteLabel: "eduplan360.vercel.app â†—",
     siteHref: "https://eduplan360.vercel.app",
     heroCards: [
       {
@@ -184,13 +184,13 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "kemuko",
     title: "Kemuko",
-    eyebrow: "CONSUMER · EARLY ACCESS",
+    eyebrow: "CONSUMER Â· EARLY ACCESS",
     subtitle: "A consumer waitlist product with early-access growth mechanics ahead of a full public launch.",
     color: "#D6497A",
     industry: "Consumer",
     engagement: "Pre-launch growth build",
     status: "Early access / waitlist",
-    siteLabel: "kemuko.org ↗",
+    siteLabel: "kemuko.org â†—",
     siteHref: "https://www.kemuko.org",
     heroCards: [
       {
@@ -228,45 +228,14 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ["Next.js", "TypeScript", "Email & waitlist automation", "Lightweight CMS"],
     prev: { label: "EduPlan360", href: "/work/eduplan360" },
-    next: { label: "Kongila", href: "/work/kongila" },
-  },
-  {
-    slug: "kongila",
-    title: "Kongila",
-    eyebrow: "CONFIDENTIAL ENGAGEMENT · IN DEVELOPMENT",
-    subtitle: "Currently in active build. Full details are under wraps until launch.",
-    color: "#5B616E",
-    industry: "Confidential",
-    engagement: "In development",
-    status: "Pre-launch",
-    siteLabel: "Not yet public",
-    heroCards: [
-      {
-        tag: "CONFIDENTIAL",
-        lines: ["Details hidden under NDA", "Active build in progress"],
-        chip: "Locked until launch",
-        chipColor: "var(--slate)",
-        chipBg: "var(--paper-dim)",
-      },
-    ],
-    overview: "Kongila is a live engagement currently in active development. We're keeping the details confidential at the client's request until it's ready to be shown publicly.",
-    problem: "The project is under NDA, so the public site needs to acknowledge the work honestly without exposing details prematurely.",
-    built: [
-      "A confidential-project format that still keeps the engagement visible on the site.",
-      "A launch-ready placeholder structure that can be expanded into a full case study later.",
-    ],
-    stats: [
-      { value: "Private", label: "Details remain under wraps until launch" },
-      { value: "Active", label: "Currently in development" },
-      { value: "Reusable", label: "Confidential-project format for future NDA work" },
-    ],
-    stack: ["NDA", "Private build", "Launch-ready placeholder"],
-    prev: { label: "Kemuko", href: "/work/kemuko" },
     next: { label: "Skeduley", href: "/work/skeduley" },
   },
+
 ];
 
 export const caseStudySlugs = caseStudies.map((entry) => entry.slug);
 
 export const getCaseStudy = (slug: string) =>
   caseStudies.find((entry) => entry.slug === slug);
+
+

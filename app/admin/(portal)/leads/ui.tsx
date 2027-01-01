@@ -1,16 +1,43 @@
 'use client';
+
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import OfflineLeadForm from './OfflineLeadForm';
 
-type Lead = { id:string; reference:string; type:string; status:string; submitted_at:string; full_name:string; email:string; company_name:string|null; payload:Record<string,unknown>; qualification_score:number|null; priority:string; admin_notes:string; lost_reason:string|null; crm_status:string; assigned_to:string|null; contract?:{id:string;currency:string;contract_value:number;status:string}|null };
-type Assignee={user_id:string;email:string;role:string};
+type Lead = { id: string; reference: string; type: string; status: string; submitted_at: string; full_name: string; email: string; company_name: string | null; source_path: string | null; qualification_score: number | null; priority: string };
 const stages = ['new','under_review','qualified','discovery_scheduled','discovery_completed','assessment','proposal_issued','negotiation','won','lost','archived'];
+
 export default function LeadsManager() {
-  const [rows,setRows]=useState<Lead[]>([]); const [assignees,setAssignees]=useState<Assignee[]>([]); const [query,setQuery]=useState(''); const [stage,setStage]=useState('all'); const [selected,setSelected]=useState<Lead|null>(null); const [message,setMessage]=useState(''); const [busy,setBusy]=useState(false);
-  async function load(){const [r,a]=await Promise.all([fetch('/api/admin/leads',{cache:'no-store'}),fetch('/api/admin/assignees',{cache:'no-store'})]);if(r.ok){const j=await r.json();setRows(j.leads)}if(a.ok)setAssignees((await a.json()).assignees)}
-  useEffect(()=>{void load()},[]);
-  const visible=useMemo(()=>rows.filter(x=>(stage==='all'||x.status===stage)&&`${x.reference} ${x.full_name} ${x.email} ${x.company_name??''}`.toLowerCase().includes(query.toLowerCase())),[rows,stage,query]);
-  async function update(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!selected)return;setBusy(true);const f=new FormData(e.currentTarget);const payload={id:selected.id,status:f.get('status'),qualification_score:f.get('score')?Number(f.get('score')):null,priority:f.get('priority'),assigned_to:f.get('assigned_to')||null,admin_notes:f.get('notes'),lost_reason:f.get('lost_reason')};const r=await fetch('/api/admin/leads',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});setBusy(false);if(!r.ok){setMessage((await r.json()).error??'Could not save');return}setMessage('Lead updated.');setSelected(null);await load()}
-  async function markContacted(){if(!selected)return;const r=await fetch('/api/admin/leads',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:selected.id,last_contacted_at:new Date().toISOString()})});if(r.ok){setMessage('Contact activity recorded.');await load()}}
-  return <><header className="admin-heading"><div><h1>Lead management</h1><p>Qualify enquiries and move them through the documented sales pipeline.</p></div><span className="admin-pill">{rows.length} leads</span></header>{message&&<p className="admin-message">{message}</p>}<section className="admin-panel"><div className="admin-actions" style={{marginBottom:16}}><input aria-label="Search leads" placeholder="Search name, company or reference" value={query} onChange={e=>setQuery(e.target.value)} style={{padding:11,border:'1px solid #d8ddd2',borderRadius:6,minWidth:240}}/><select aria-label="Filter by stage" value={stage} onChange={e=>setStage(e.target.value)} style={{padding:11,border:'1px solid #d8ddd2',borderRadius:6}}><option value="all">All stages</option>{stages.map(s=><option key={s} value={s}>{s.replaceAll('_',' ')}</option>)}</select></div><table className="admin-table"><thead><tr><th>Lead</th><th>Enquiry</th><th>Stage</th><th>Contract</th><th>Priority</th><th>Score</th><th>Received</th><th></th></tr></thead><tbody>{visible.map(x=><tr key={x.id}><td><b>{x.full_name}</b><br />{x.email}<br />{x.company_name}</td><td>{x.reference}<br /><span className="admin-muted">{x.type.replaceAll('_',' ')}</span></td><td><span className="admin-pill">{x.status.replaceAll('_',' ')}</span></td><td>{x.contract?new Intl.NumberFormat(undefined,{style:'currency',currency:x.contract.currency,maximumFractionDigits:0}).format(Number(x.contract.contract_value)):<span className="admin-muted">—</span>}</td><td>{x.priority}</td><td>{x.qualification_score??'—'}</td><td>{new Date(x.submitted_at).toLocaleDateString()}</td><td><button className="admin-button-secondary" onClick={()=>setSelected(x)}>Open</button></td></tr>)}</tbody></table>{visible.length===0&&<p className="admin-muted">No leads match these filters.</p>}</section>{selected&&<section className="admin-panel"><div className="admin-heading"><div><h2>{selected.full_name} · {selected.reference}</h2><p>{selected.email} · {selected.company_name||'No company provided'} · CRM: {selected.crm_status}</p></div><div className="admin-actions">{selected.status==='won'&&!selected.contract&&<Link className="admin-button" href={`/admin/contracts?lead=${selected.id}`}>Add contract value</Link>}{selected.contract&&<Link className="admin-button-secondary" href="/admin/contracts">View contract</Link>}<button className="admin-button-secondary" onClick={()=>void markContacted()}>Record contact</button><button className="admin-button-secondary" onClick={()=>setSelected(null)}>Close</button></div></div><div className="admin-grid" style={{gridTemplateColumns:'1fr 1fr'}}><article><h3>Submitted details</h3><pre style={{whiteSpace:'pre-wrap',fontSize:12}}>{JSON.stringify(selected.payload,null,2)}</pre></article><form className="admin-form" onSubmit={update}><label>Pipeline stage<select name="status" defaultValue={selected.status}>{stages.map(s=><option key={s} value={s}>{s.replaceAll('_',' ')}</option>)}</select></label><label>Qualification score (0–100)<input name="score" type="number" min="0" max="100" defaultValue={selected.qualification_score??''}/></label><label>Priority<select name="priority" defaultValue={selected.priority}><option>low</option><option>normal</option><option>high</option></select></label><label>Assigned to<select name="assigned_to" defaultValue={selected.assigned_to??""}><option value="">Unassigned</option>{assignees.map((user)=><option key={user.user_id} value={user.user_id}>{user.email}</option>)}</select></label><label>Lost reason<input name="lost_reason" defaultValue={selected.lost_reason??''}/></label><label className="admin-span">Internal notes<textarea name="notes" defaultValue={selected.admin_notes}/></label><div className="admin-span"><button className="admin-button" disabled={busy}>{busy?'Saving…':'Save lead'}</button></div></form></div></section>}</>;
+  const [rows, setRows] = useState<Lead[]>([]);
+  const [query, setQuery] = useState('');
+  const [stage, setStage] = useState('all');
+  const [loadError, setLoadError] = useState('');
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/leads', { cache: 'no-store' }).then(async (response) => {
+      if (!response.ok) throw new Error('Could not load enquiries. Refresh the page or check your admin access.');
+      const body = await response.json();
+      if (active) setRows(body.leads ?? []);
+    }).catch((error: unknown) => { if (active) setLoadError(error instanceof Error ? error.message : 'Could not load enquiries.'); });
+    return () => { active = false; };
+  }, []);
+  const visible = useMemo(() => rows.filter((lead) => (stage === 'all' || lead.status === stage)
+    && `${lead.reference} ${lead.full_name} ${lead.email} ${lead.company_name ?? ''} ${lead.source_path ?? ''}`.toLowerCase().includes(query.toLowerCase())), [rows, stage, query]);
+
+  return <>
+    <header className="admin-heading"><div><h1>Leads & enquiries</h1><p>Open a record to review the full submission and take the next action.</p></div><span className="admin-pill">{rows.length} records</span></header>
+    {loadError && <p className="admin-message admin-error" role="alert">{loadError}</p>}
+    <OfflineLeadForm onCreated={(lead) => setRows((current) => [lead, ...current])} />
+    <section className="admin-panel"><div className="admin-actions lead-list-controls">
+      <input aria-label="Search enquiries" placeholder="Search name, company, reference or page" value={query} onChange={(event) => setQuery(event.target.value)} />
+      <select aria-label="Filter by stage" value={stage} onChange={(event) => setStage(event.target.value)}><option value="all">All stages</option>{stages.map((value) => <option key={value} value={value}>{value.replaceAll('_', ' ')}</option>)}</select>
+    </div>
+      {visible.length ? <table className="admin-table lead-table"><thead><tr><th>Lead</th><th>Enquiry type</th><th>Stage</th><th>Priority / score</th><th>Submitted from</th><th>Received</th></tr></thead><tbody>{visible.map((lead) => <tr key={lead.id}>
+        <td><Link className="lead-record-link" href={`/admin/leads/${lead.id}`}><b>{lead.full_name}</b><span>{lead.company_name || lead.email}</span><small>{lead.reference}</small></Link></td>
+        <td>{lead.type.replaceAll('_', ' ')}</td><td><span className="admin-pill">{lead.status.replaceAll('_', ' ')}</span></td>
+        <td>{lead.priority}<small className="lead-subline">Score: {lead.qualification_score ?? 'not scored'}</small></td>
+        <td><code>{lead.source_path || 'Not recorded'}</code></td><td>{new Date(lead.submitted_at).toLocaleDateString()}</td>
+      </tr>)}</tbody></table> : <p className="admin-muted">{rows.length ? 'No enquiries match these filters.' : 'No enquiries have been received yet.'}</p>}
+    </section>
+  </>;
 }

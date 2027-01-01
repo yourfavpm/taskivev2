@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CTASection from "@/app/components/CTASection";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
   openGraph: {
     url: `${site.url}/services`,
-    title: `Software Engineering & Technology Services — ${site.shortName}`,
+    title: `Software Engineering & Technology Services â€” ${site.shortName}`,
     description: "Explore Taskive's product strategy, software engineering, modernization, automation, integration and technical advisory services.",
   },
 };
@@ -61,7 +61,7 @@ const catalogue = [
   },
   {
     id: "modernization", index: "03", name: "Platform Modernization", short: "Improve what exists with a proportionate, staged plan.",
-    summary: "Assess architecture, code, dependencies and operational constraints to identify improvements that fit the platform’s actual needs.",
+    summary: "Assess architecture, code, dependencies and operational constraints to identify improvements that fit the platformâ€™s actual needs.",
     capabilities: ["Technical assessment", "Codebase improvement", "Architecture redesign", "Migration and performance planning"],
     examples: "A platform that is difficult to change, a migration under consideration or a system with growing maintenance complexity.",
     deliverables: ["Current-state assessment", "Modernization roadmap", "Agreed platform improvements"],
@@ -98,9 +98,9 @@ const catalogue = [
 ];
 
 const work = [
-  { name: "Skeduley", type: "Scheduling · Payments · Vertical SaaS", text: "A service-business platform for bookings, payments, scheduling and customer relationships.", href: "/work/skeduley", image: "/images/website-assets/WhatsApp Image 2026-12-30 at 10.13.03 PM.jpeg", alt: "Tablet displaying a project board" },
-  { name: "Opsly HR", type: "HR technology · Talent operations", text: "An HR technology and talent operations platform for growing businesses.", href: "/work/opsly-hr", image: "/images/website-assets/WhatsApp Image 2026-12-30 at 10.13.04 PM (2).jpeg", alt: "Team collaborating around a table" },
-  { name: "EduPlan360", type: "Education · Student portal", text: "A study-abroad platform for destination discovery and the student journey.", href: "/work/eduplan360", image: "/images/website-assets/WhatsApp Image 2026-12-30 at 10.13.04 PM (1).jpeg", alt: "Laptop displaying a calendar interface" },
+  { name: "Skeduley", type: "Scheduling Â· Payments Â· Vertical SaaS", text: "A service-business platform for bookings, payments, scheduling and customer relationships.", href: "/work/skeduley", image: "/images/website-assets/WhatsApp Image 2026-12-30 at 10.13.03 PM.jpeg", alt: "Tablet displaying a project board" },
+  { name: "Opsly HR", type: "HR technology Â· Talent operations", text: "An HR technology and talent operations platform for growing businesses.", href: "/work/opsly-hr", image: "/images/website-assets/WhatsApp Image 2026-12-30 at 10.13.04 PM (2).jpeg", alt: "Team collaborating around a table" },
+  { name: "EduPlan360", type: "Education Â· Student portal", text: "A study-abroad platform for destination discovery and the student journey.", href: "/work/eduplan360", image: "/images/website-assets/WhatsApp Image 2026-12-30 at 10.13.04 PM (1).jpeg", alt: "Laptop displaying a calendar interface" },
 ];
 
 export default async function ServicesPage() {
@@ -131,8 +131,8 @@ export default async function ServicesPage() {
               <h1>Engineering the systems your business depends on.</h1>
               <p>From product strategy and custom software to platform modernization, integrations and technical leadership, Taskive helps businesses address complex technology problems with practical engineering.</p>
               <div className="services-hero-actions">
-                <Link href="/start-an-engagement" className="btn btn-primary btn-lg">Discuss Your Requirements <span aria-hidden="true">→</span></Link>
-                <Link href="#service-catalogue" className="btn btn-ghost btn-lg">Explore Services <span aria-hidden="true">↓</span></Link>
+                <Link href="/start-an-engagement" className="btn btn-primary btn-lg">Discuss Your Requirements <span aria-hidden="true">â†’</span></Link>
+                <Link href="#service-catalogue" className="btn btn-ghost btn-lg">Explore Services <span aria-hidden="true">â†“</span></Link>
               </div>
             </div>
             <figure className="services-hero-visual reveal">
@@ -144,14 +144,14 @@ export default async function ServicesPage() {
         </section>
 
         <nav className="service-anchor-nav" aria-label="Services on this page">
-          <div className="wrap service-anchor-scroll">{serviceNav.map((item) => <a href={item.href} key={item.label}>{item.label}<span aria-hidden="true">↘</span></a>)}</div>
+          <div className="wrap service-anchor-scroll">{serviceNav.map((item) => <a href={item.href} key={item.label}>{item.label}<span aria-hidden="true">â†˜</span></a>)}</div>
         </nav>
 
         <section className="services-problems">
           <div className="wrap">
             <div className="section-head reveal"><p className="eyebrow">Start with the business problem</p><h2>Find the challenge that sounds familiar.</h2><p>Choose a starting point. The right engagement may involve more than one service, based on the requirements and agreed scope.</p></div>
             <div className="services-problem-grid">
-              {problems.map((item, index) => <Link href={item.href} className="services-problem reveal" key={item.text}><span>{String(index + 1).padStart(2, "0")}</span><p>{item.text}</p><strong>{item.label}<span aria-hidden="true">↗</span></strong></Link>)}
+              {problems.map((item, index) => <Link href={item.href} className="services-problem reveal" key={item.text}><span>{String(index + 1).padStart(2, "0")}</span><p>{item.text}</p><strong>{item.label}<span aria-hidden="true">â†—</span></strong></Link>)}
             </div>
           </div>
         </section>
@@ -168,7 +168,7 @@ export default async function ServicesPage() {
                   <h3>{service.name}</h3>
                   <p className="service-catalogue-summary">{service.summary}</p>
                   <div className="service-catalogue-details"><div><h4>Relevant capabilities</h4><ul>{service.capabilities.map((capability) => <li key={capability}>{capability}</li>)}</ul></div><div><h4>Examples</h4><p>{service.examples}</p><h4 className="service-catalogue-output-heading">Possible outputs</h4><ul>{service.deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}</ul></div></div>
-                  <Link href={service.href} className="service-catalogue-link">{service.cta}<span aria-hidden="true">↗</span></Link>
+                  <Link href={service.href} className="service-catalogue-link">{service.cta}<span aria-hidden="true">â†—</span></Link>
                 </div>
               </article>)}
             </div>
@@ -179,8 +179,8 @@ export default async function ServicesPage() {
           <div className="wrap">
             <div className="section-head reveal"><p className="eyebrow">Ways to work together</p><h2>One defined challenge or an ongoing roadmap.</h2></div>
             <div className="services-model-grid">
-              <article className="services-model reveal"><span>01 / PROJECT DELIVERY</span><h3>Project-based delivery</h3><p>For a defined product, platform requirement or technical challenge. The work can include discovery, architecture, engineering, testing and release planning as agreed.</p><Link href="/start-an-engagement">Discuss a project <span aria-hidden="true">↗</span></Link></article>
-              <article className="services-model reveal"><span>02 / ENGINEERING PARTNERSHIP</span><h3>Long-term product development</h3><p>For businesses that need consistent product and engineering capacity working within an ongoing roadmap, with responsibilities and collaboration agreed together.</p><Link href="/dedicated-product-teams">Explore a dedicated team <span aria-hidden="true">↗</span></Link></article>
+              <article className="services-model reveal"><span>01 / PROJECT DELIVERY</span><h3>Project-based delivery</h3><p>For a defined product, platform requirement or technical challenge. The work can include discovery, architecture, engineering, testing and release planning as agreed.</p><Link href="/start-an-engagement">Discuss a project <span aria-hidden="true">â†—</span></Link></article>
+              <article className="services-model reveal"><span>02 / ENGINEERING PARTNERSHIP</span><h3>Long-term product development</h3><p>For businesses that need consistent product and engineering capacity working within an ongoing roadmap, with responsibilities and collaboration agreed together.</p><Link href="/dedicated-product-teams">Explore a dedicated team <span aria-hidden="true">â†—</span></Link></article>
             </div>
           </div>
         </section>
@@ -189,17 +189,17 @@ export default async function ServicesPage() {
           <div className="wrap">
             <div className="section-head reveal"><p className="eyebrow">How services work together</p><h2>Connected problems can need connected capabilities.</h2><p>These examples show possible combinations. They are not fixed packages; the right scope depends on the business need.</p></div>
             <div className="services-scenarios">
-              <article className="services-scenario reveal"><span className="services-scenario-label">Example / New SaaS product</span><p>Product discovery</p><span aria-hidden="true">→</span><p>Software engineering</p><span aria-hidden="true">→</span><p>Payment integration</p><span aria-hidden="true">→</span><p>Ongoing product development</p></article>
-              <article className="services-scenario reveal"><span className="services-scenario-label">Example / Existing enterprise platform</span><p>Technical assessment</p><span aria-hidden="true">→</span><p>Architecture redesign</p><span aria-hidden="true">→</span><p>Integration work</p><span aria-hidden="true">→</span><p>Technical oversight</p></article>
+              <article className="services-scenario reveal"><span className="services-scenario-label">Example / New SaaS product</span><p>Product discovery</p><span aria-hidden="true">â†’</span><p>Software engineering</p><span aria-hidden="true">â†’</span><p>Payment integration</p><span aria-hidden="true">â†’</span><p>Ongoing product development</p></article>
+              <article className="services-scenario reveal"><span className="services-scenario-label">Example / Existing enterprise platform</span><p>Technical assessment</p><span aria-hidden="true">â†’</span><p>Architecture redesign</p><span aria-hidden="true">â†’</span><p>Integration work</p><span aria-hidden="true">â†’</span><p>Technical oversight</p></article>
             </div>
           </div>
         </section>
 
         <section className="services-work">
           <div className="wrap">
-            <div className="section-head row reveal"><div className="section-head-copy"><p className="eyebrow">Selected work</p><h2>Explore products and platforms in context.</h2><p>Open a public case study for the product description and project stage.</p></div><Link href="/work" className="btn btn-ghost">All case studies <span aria-hidden="true">↗</span></Link></div>
+            <div className="section-head row reveal"><div className="section-head-copy"><p className="eyebrow">Selected work</p><h2>Explore products and platforms in context.</h2><p>Open a public case study for the product description and project stage.</p></div><Link href="/work" className="btn btn-ghost">All case studies <span aria-hidden="true">â†—</span></Link></div>
             <div className="services-work-grid">
-              {work.map((item) => <article className="services-work-card reveal" key={item.name}><Link href={item.href} className="services-work-image" aria-label={`View ${item.name} case study`}><Image src={item.image} alt={item.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /></Link><div className="services-work-copy"><span>{item.type}</span><h3>{item.name}</h3><p>{item.text}</p><Link href={item.href}>View case study <b aria-hidden="true">↗</b></Link></div></article>)}
+              {work.map((item) => <article className="services-work-card reveal" key={item.name}><Link href={item.href} className="services-work-image" aria-label={`View ${item.name} case study`}><Image src={item.image} alt={item.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /></Link><div className="services-work-copy"><span>{item.type}</span><h3>{item.name}</h3><p>{item.text}</p><Link href={item.href}>View case study <b aria-hidden="true">â†—</b></Link></div></article>)}
             </div>
           </div>
         </section>
@@ -213,14 +213,14 @@ export default async function ServicesPage() {
 
         <section className="services-delivery">
           <div className="wrap">
-            <div className="section-head row reveal"><div className="section-head-copy"><p className="eyebrow">A connected delivery process</p><h2>Discovery through ownership.</h2><p>The activities and responsibilities are agreed around each engagement.</p></div><Link href="/#process" className="btn btn-ghost">How We Work <span aria-hidden="true">↗</span></Link></div>
+            <div className="section-head row reveal"><div className="section-head-copy"><p className="eyebrow">A connected delivery process</p><h2>Discovery through ownership.</h2><p>The activities and responsibilities are agreed around each engagement.</p></div><Link href="/#process" className="btn btn-ghost">How We Work <span aria-hidden="true">â†—</span></Link></div>
             <ol className="services-delivery-flow"><li><span>01</span><strong>Discovery</strong></li><li><span>02</span><strong>Architecture</strong></li><li><span>03</span><strong>Delivery</strong></li><li><span>04</span><strong>Ownership</strong></li></ol>
           </div>
         </section>
 
         <section className="services-team-intro">
           <div className="wrap services-team-grid">
-            <div className="services-team-copy reveal"><p className="eyebrow">Dedicated product teams</p><h2>Extend your product and engineering capability.</h2><p>For an ongoing roadmap, explore a dedicated engineering partnership with responsibilities and capabilities assessed against your product requirements.</p><ul><li>Agreed product priorities</li><li>Defined communication routines</li><li>Shared delivery visibility</li><li>Work within your tools and repositories where agreed</li><li>Scope and team composition confirmed together</li></ul><Link className="btn btn-primary" href="/dedicated-product-teams">Explore the partnership <span aria-hidden="true">↗</span></Link></div>
+            <div className="services-team-copy reveal"><p className="eyebrow">Dedicated product teams</p><h2>Extend your product and engineering capability.</h2><p>For an ongoing roadmap, explore a dedicated engineering partnership with responsibilities and capabilities assessed against your product requirements.</p><ul><li>Agreed product priorities</li><li>Defined communication routines</li><li>Shared delivery visibility</li><li>Work within your tools and repositories where agreed</li><li>Scope and team composition confirmed together</li></ul><Link className="btn btn-primary" href="/dedicated-product-teams">Explore the partnership <span aria-hidden="true">â†—</span></Link></div>
             <figure className="services-team-visual reveal"><Image src="/images/website-assets/WhatsApp Image 2026-12-30 at 10.13.04 PM (2).jpeg" alt="Colleagues working together" fill sizes="(max-width: 800px) 100vw, 48vw" /></figure>
           </div>
         </section>
@@ -229,10 +229,11 @@ export default async function ServicesPage() {
           <div className="wrap services-faq-layout"><div className="section-head reveal"><p className="eyebrow">A few common questions</p><h2>Start with the question you have.</h2></div><div className="services-faq-list reveal">
             <details><summary>Do I need to know which service I need?</summary><p>No. Share the business situation and what needs to change. The first conversation can help clarify the right technical direction.</p></details>
             <details><summary>Can an engagement combine multiple services?</summary><p>Yes, where the work requires it. The scope and sequence are agreed around the specific problem, rather than treating every capability as a fixed package.</p></details>
-            <details><summary>Can Taskive work with an existing team?</summary><p>Yes. Collaboration, tools, responsibilities and delivery visibility are agreed to fit the engagement and the client’s existing working environment.</p></details>
+            <details><summary>Can Taskive work with an existing team?</summary><p>Yes. Collaboration, tools, responsibilities and delivery visibility are agreed to fit the engagement and the clientâ€™s existing working environment.</p></details>
           </div></div>
         </section>
       </main>
     </PageLayout>
   );
 }
+

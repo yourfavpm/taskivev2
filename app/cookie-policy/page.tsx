@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cookie-policy" },
   openGraph: {
     url: `${site.url}/cookie-policy`,
-    title: `Cookie policy — ${site.shortName}`,
+    title: `Cookie policy â€” ${site.shortName}`,
     description:
       "What Taskive Technologies stores in your browser, why, and how to change your analytics preference at any time.",
   },
@@ -29,7 +29,7 @@ export default function CookiePolicyPage() {
           <div className="eyebrow reveal"><span className="dot"></span>LEGAL</div>
           <h1 className="reveal" style={{ fontSize: 'clamp(32px,4.6vw,50px)', margin: '16px 0 14px' }}>Cookie Policy</h1>
           <p className="reveal" style={{ color: 'var(--slate)', fontSize: '16px', maxWidth: '640px' }}>
-            Last updated: <strong style={{ color: 'var(--ink)' }}>August 3, 2026</strong> · Effective date: <strong style={{ color: 'var(--ink)' }}>August 3, 2026</strong>
+            Last updated: <strong style={{ color: 'var(--ink)' }}>August 3, 2026</strong> Â· Effective date: <strong style={{ color: 'var(--ink)' }}>August 3, 2026</strong>
           </p>
         </div>
       </section>
@@ -100,7 +100,7 @@ export default function CookiePolicyPage() {
                   <td>Marketing / Advertising</td>
                   <td>Not currently used on the Site. Reserved for future use if the Site adopts retargeting or ad-tracking tools.</td>
                   <td>Not currently applicable</td>
-                  <td>—</td>
+                  <td>â€”</td>
                   <td>Yes, where applicable</td>
                 </tr>
               </tbody>
@@ -114,12 +114,12 @@ export default function CookiePolicyPage() {
             <p>You have several ways to control or limit how cookies are used on your device:</p>
             <ul>
               <li><strong>Cookie consent tool.</strong> You can update your preferences at any time via the &apos;Cookie Preferences&apos; link in the site footer.</li>
-              <li><strong>Browser settings.</strong> Most browsers allow you to refuse or delete cookies through their settings. Refer to your browser&apos;s help documentation for instructions — settings are typically found under &quot;Privacy,&quot; &quot;Security,&quot; or &quot;Cookies&quot;:
+              <li><strong>Browser settings.</strong> Most browsers allow you to refuse or delete cookies through their settings. Refer to your browser&apos;s help documentation for instructions â€” settings are typically found under &quot;Privacy,&quot; &quot;Security,&quot; or &quot;Cookies&quot;:
                 <ul>
-                  <li>Chrome: Settings → Privacy and security → Cookies and other site data</li>
-                  <li>Safari: Preferences → Privacy → Manage Website Data</li>
-                  <li>Firefox: Settings → Privacy &amp; Security → Cookies and Site Data</li>
-                  <li>Edge: Settings → Cookies and site permissions</li>
+                  <li>Chrome: Settings â†’ Privacy and security â†’ Cookies and other site data</li>
+                  <li>Safari: Preferences â†’ Privacy â†’ Manage Website Data</li>
+                  <li>Firefox: Settings â†’ Privacy &amp; Security â†’ Cookies and Site Data</li>
+                  <li>Edge: Settings â†’ Cookies and site permissions</li>
                 </ul>
               </li>
               <li><strong>Declining analytics.</strong> Choosing Decline in the cookie notice, or in Cookie Preferences, stops the analytics script from loading at all. Nothing is sent to measure your visit.</li>
@@ -136,7 +136,7 @@ export default function CookiePolicyPage() {
               <span style={{ fontWeight: 400, color: 'var(--slate)' }}>
                 44, Commercial Avenue, Sabo, Yaba, Lagos, Nigeria<br />
                 167, Lombard Ave, Winnipeg, Canada<br />
-                Email: <a href="mailto:info@taskivetech.tech" style={{ color: 'var(--signal)', fontWeight: 600 }}>info@taskivetech.tech</a>
+                Email: <a href="mailto:info@taskive.tech" style={{ color: 'var(--signal)', fontWeight: 600 }}>info@taskive.tech</a>
               </span>
             </p>
 
@@ -147,3 +147,4 @@ export default function CookiePolicyPage() {
     </div>
   );
 }
+
