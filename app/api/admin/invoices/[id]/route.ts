@@ -44,7 +44,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const record = await loadInvoice(ctx, id);
   if (!record) return NextResponse.json({ error: 'Invoice not found.' }, { status: 404 });
-  const file = createInvoicePdf(record.pdf);
+  const file = await createInvoicePdf(record.pdf);
   return new Response(new Uint8Array(file), {
     headers: {
       'Content-Type': 'application/pdf',

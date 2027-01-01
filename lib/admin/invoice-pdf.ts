@@ -1,3 +1,6 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import sharp from 'sharp';
 import { site } from '@/lib/site';
 
 export type InvoicePdfData = {
@@ -47,11 +50,16 @@ function wrap(value: string, max = 76): string[] {
 }
 
 /** A compact, single-page A4 invoice PDF with vector branding and no PDF dependency. */
-export function createInvoicePdf(data: InvoicePdfData): Buffer {
+export async function createInvoicePdf(data: InvoicePdfData): Promise<Buffer> {
+  const navbarWordmark = await readFile(join(process.cwd(), 'public/brand/logos/taskive-wordmark-chartreuse.svg'));
+  const logoJpeg = await sharp(navbarWordmark).flatten({ background: '#10120f' }).jpeg({ quality: 100 }).toBuffer();
+  const logoMetadata = await sharp(logoJpeg).metadata();
+  const logoWidth = logoMetadata.width ?? 462;
+  const logoHeight = logoMetadata.height ?? 183;
   let page = '';
   page += `${ink} rg 0 742 595 100 re f\n`;
   page += `${lime} rg 0 738 595 4 re f\n`;
-  page += text('TASKIVE', 44, 798, 24, lime, 'F2');
+  page += `q 120 0 0 ${120 * logoHeight / logoWidth} 44 770 cm /TaskiveLogo Do Q\n`;
   page += text('SOFTWARE CONSULTING & PRODUCT ENGINEERING', 44, 778, 8, '0.83 0.84 0.86');
   page += text('INVOICE', 416, 796, 19, '1 1 1', 'F2');
   page += text(data.invoiceNumber, 416, 777, 9, lime, 'F2');
@@ -92,23 +100,29 @@ export function createInvoicePdf(data: InvoicePdfData): Buffer {
   page += text('Thank you for working with Taskive.', 44, 54, 10, ink, 'F2');
   page += text(`${site.url}  |  ${site.email}`, 44, 38, 8, gray);
 
-  const objects = [
+  const objects: Array<string | Buffer> = [
     '<< /Type /Catalog /Pages 2 0 R >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> /XObject << /TaskiveLogo 7 0 R >> >> /Contents 6 0 R >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
-    `<< /Length ${Buffer.byteLength(page, 'ascii')} >>\nstream\n${page}endstream`,
+    Buffer.from(`<< /Length ${Buffer.byteLength(page, 'ascii')} >>\nstream\n${page}endstream`, 'ascii'),
+    Buffer.concat([
+      Buffer.from(`<< /Type /XObject /Subtype /Image /Width ${logoWidth} /Height ${logoHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logoJpeg.length} >>\nstream\n`, 'ascii'),
+      logoJpeg,
+      Buffer.from('\nendstream', 'ascii'),
+    ]),
   ];
-  let output = '%PDF-1.4\n%Taskive Invoice\n';
+  const chunks: Buffer[] = [Buffer.from('%PDF-1.4\n%Taskive Invoice\n', 'ascii')];
   const offsets = [0];
   objects.forEach((object, index) => {
-    offsets.push(Buffer.byteLength(output, 'ascii'));
-    output += `${index + 1} 0 obj\n${object}\nendobj\n`;
+    offsets.push(chunks.reduce((sum, chunk) => sum + chunk.length, 0));
+    chunks.push(Buffer.from(`${index + 1} 0 obj\n`, 'ascii'), typeof object === 'string' ? Buffer.from(object, 'ascii') : object, Buffer.from('\nendobj\n', 'ascii'));
   });
-  const xref = Buffer.byteLength(output, 'ascii');
-  output += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-  for (const offset of offsets.slice(1)) output += `${String(offset).padStart(10, '0')} 00000 n \n`;
-  output += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
-  return Buffer.from(output, 'ascii');
+  const xref = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+  let trailer = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const offset of offsets.slice(1)) trailer += `${String(offset).padStart(10, '0')} 00000 n \n`;
+  trailer += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  chunks.push(Buffer.from(trailer, 'ascii'));
+  return Buffer.concat(chunks);
 }

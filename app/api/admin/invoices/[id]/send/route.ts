@@ -53,7 +53,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
       replyTo: process.env.LEAD_NOTIFICATION_EMAIL || site.email,
       subject: `Invoice ${data.invoice_number} · ${contract.title}`,
       html: contractInvoiceEmail({ clientName: contract.client_name, invoiceNumber: data.invoice_number, contractTitle: contract.title, milestoneName: milestone.name, currency: data.currency, amount: formattedAmount, dueDate: data.due_date, paymentDetails }),
-      attachments: [{ filename: `${data.invoice_number}.pdf`, content: createInvoicePdf(pdf).toString('base64') }],
+      attachments: [{ filename: `${data.invoice_number}.pdf`, content: (await createInvoicePdf(pdf)).toString('base64') }],
     });
     if (sendError) throw sendError;
   } catch (sendError) {
