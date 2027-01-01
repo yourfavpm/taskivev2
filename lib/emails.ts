@@ -549,6 +549,7 @@ export function contractInvoiceEmail(input: {
   currency: string;
   amount: string;
   dueDate: string | null;
+  paymentDetails: string[];
 }): string {
   const firstName = input.clientName.trim().split(/\s+/)[0] || input.clientName;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F0EA;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
@@ -564,6 +565,8 @@ export function contractInvoiceEmail(input: {
           <tr><td style="padding:10px 0;color:${MUTED};">Amount due</td><td style="padding:10px 0;color:${INK};text-align:right;font-weight:bold;">${e(input.amount)}</td></tr>
           <tr><td style="padding:10px 0;color:${MUTED};">Due date</td><td style="padding:10px 0;color:${INK};text-align:right;">${e(input.dueDate || 'Per contract terms')}</td></tr>
         </table>
+        <h2 style="margin:22px 0 8px;color:${INK};font-size:16px;">Payment details (${e(input.currency)})</h2>
+        <div style="padding:14px 16px;background:#F7F7F3;border:1px solid ${RULE};color:${INK};font-size:13px;line-height:1.7;">${input.paymentDetails.map((line) => e(line)).join('<br>')}</div>
         <p style="margin:20px 0 0;color:${MUTED};font-size:13px;line-height:1.6;">If you have a question about this invoice, reply to this email and we will help.</p>
       </td></tr>
     </table></td></tr>

@@ -91,6 +91,7 @@ export default async function AdminHome() {
   const contentPublished = docs.filter((doc) => doc.status === 'published').length;
 
   const revenue = new Map<string, { booked: number; received: number; outstanding: number; overdue: number; invoiced: number; bookedMonthly: number[]; receivedMonthly: number[] }>();
+  for (const currency of ['USD', 'NGN']) revenue.set(currency, { booked: 0, received: 0, outstanding: 0, overdue: 0, invoiced: 0, bookedMonthly: Array(12).fill(0), receivedMonthly: Array(12).fill(0) });
   const dueItems: { client: string; currency: string; name: string; amount: number; due: string; status: string }[] = [];
   for (const contract of contracts) {
     const stats = revenue.get(contract.currency) ?? { booked: 0, received: 0, outstanding: 0, overdue: 0, invoiced: 0, bookedMonthly: Array(12).fill(0), receivedMonthly: Array(12).fill(0) };
@@ -126,15 +127,14 @@ export default async function AdminHome() {
   const revenueRows = [...revenue.entries()].sort(([a], [b]) => a.localeCompare(b));
   dueItems.sort((a, b) => a.due.localeCompare(b.due));
   const milestoneCount = contracts.reduce((sum, contract) => sum + (contract.contract_milestones?.length ?? 0), 0);
-  const allReceived = revenueRows.reduce((sum, [, data]) => sum + data.received, 0);
-  const allBooked = revenueRows.reduce((sum, [, data]) => sum + data.booked, 0);
+  const currencySummary = (field: 'booked' | 'received') => ['USD', 'NGN'].map((currency) => money(revenue.get(currency)?.[field] ?? 0, currency)).join(' · ');
 
   return <>
     <header className="admin-heading"><div><span className="admin-stat-label">Business pulse · rolling 12 months</span><h1>Admin overview</h1><p>A clear view of leads, sales pipeline, signed work and cash recorded so far.</p></div><span className="admin-pill">Updated {now.toLocaleDateString()}</span></header>
 
     <section className="admin-grid overview-kpis" aria-label="Business summary">
       {canSales && <><article className="admin-card"><span className="admin-stat-label">New leads · 12 months</span><strong className="admin-stat">{recentLeadCount}</strong><p className="admin-muted">{openCount} currently open in the pipeline</p></article><article className="admin-card"><span className="admin-stat-label">Qualified pipeline</span><strong className="admin-stat">{qualifiedCount}</strong><p className="admin-muted">{wonCount} won · {leads.filter((lead) => lead.status === 'lost').length} lost, all time</p></article><article className="admin-card"><span className="admin-stat-label">Average qualification</span><strong className="admin-stat">{avgScore === null ? '—' : `${avgScore}/100`}</strong><p className="admin-muted">Across scored leads</p></article></>}
-      {canFinance && <><article className="admin-card"><span className="admin-stat-label">Signed contract value · all time</span><strong className="admin-stat">{revenueRows.length === 1 ? money(allBooked, revenueRows[0][0]) : revenueRows.length > 1 ? `${revenueRows.length} currencies` : money(0, 'USD')}</strong><p className="admin-muted">{revenueRows.length > 1 ? 'See separate currency totals below' : 'Active and completed signed work'}</p></article><article className="admin-card"><span className="admin-stat-label">Payments recorded · all time</span><strong className="admin-stat">{revenueRows.length === 1 ? money(allReceived, revenueRows[0][0]) : revenueRows.length > 1 ? `${revenueRows.length} currencies` : money(0, 'USD')}</strong><p className="admin-muted">{milestoneCount} milestones across {contracts.length} contracts</p></article><article className="admin-card"><span className="admin-stat-label">Overdue milestones</span><strong className="admin-stat">{dueItems.filter((item) => item.status === 'overdue').length}</strong><p className="admin-muted">{revenueRows.map(([currency, data]) => money(data.overdue, currency)).join(' · ') || 'No overdue amounts recorded'}</p></article></>}
+      {canFinance && <><article className="admin-card"><span className="admin-stat-label">Signed contract value · all time</span><strong className="admin-stat" style={{fontSize:18}}>{currencySummary('booked')}</strong><p className="admin-muted">USD and NGN are kept separate</p></article><article className="admin-card"><span className="admin-stat-label">Payments recorded · all time</span><strong className="admin-stat" style={{fontSize:18}}>{currencySummary('received')}</strong><p className="admin-muted">{milestoneCount} milestones across {contracts.length} contracts</p></article><article className="admin-card"><span className="admin-stat-label">Overdue milestones</span><strong className="admin-stat">{dueItems.filter((item) => item.status === 'overdue').length}</strong><p className="admin-muted">{['USD', 'NGN'].map((currency) => money(revenue.get(currency)?.overdue ?? 0, currency)).join(' · ')}</p></article></>}
       {canContent && <article className="admin-card"><span className="admin-stat-label">Content library</span><strong className="admin-stat">{docs.length}</strong><p className="admin-muted">{contentDrafts} drafts · {contentPublished} published</p></article>}
     </section>
 

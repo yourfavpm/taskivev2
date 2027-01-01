@@ -93,3 +93,6 @@
 .lead-action-form{grid-template-columns:1fr}
 @media(max-width:900px){.lead-detail-grid{grid-template-columns:1fr}.lead-actions-panel{margin-top:0!important}}
 @media(max-width:600px){.lead-contact-grid,.lead-payload-grid{grid-template-columns:1fr}.lead-payload-wide{grid-column:auto}.lead-list-controls{display:grid;grid-template-columns:1fr}.lead-list-controls input{min-width:0}.admin-marketing-link{margin-top:0}.admin-sidebar .admin-logout{position:absolute;right:12px;top:11px}.overview-kpis .admin-card{padding:12px}.overview-kpis .admin-stat{font-size:21px}}
+
+.billing-account-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+@media(max-width:760px){.billing-account-grid{grid-template-columns:1fr}}

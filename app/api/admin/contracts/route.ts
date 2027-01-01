@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   if (!ctx) return NextResponse.json({ error: 'Not authorised' }, { status: 401 });
   const body = await req.json().catch(() => null) as Record<string, unknown> | null;
   const client_name = String(body?.client_name ?? '').trim(); const title = String(body?.title ?? '').trim(); const currency = String(body?.currency ?? '').trim().toUpperCase(); const contract_value = Number(body?.contract_value);
-  if (!client_name || !title || !/^[A-Z]{3}$/.test(currency) || !Number.isFinite(contract_value) || contract_value <= 0) return NextResponse.json({ error: 'Enter a client, title, three-letter currency and positive contract value.' }, { status: 400 });
+  if (!client_name || !title || !['USD', 'NGN'].includes(currency) || !Number.isFinite(contract_value) || contract_value <= 0) return NextResponse.json({ error: 'Enter a client, title, USD or NGN currency and positive contract value.' }, { status: 400 });
   const clientEmail = String(body?.client_email ?? '').trim().toLowerCase();
   if (clientEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) return NextResponse.json({ error: 'Enter a valid client email address.' }, { status: 400 });
   let resolvedClientEmail = clientEmail;

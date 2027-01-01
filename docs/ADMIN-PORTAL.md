@@ -65,7 +65,7 @@ scheduled/completed, assessment, proposal issued, negotiation, won, lost and
 archived. The portal adds priority, qualification score, assignment, notes,
 lost reason and contact activity. A won lead can be linked to a contract.
 
-Contracts store the entered value, client email and ISO 4217 currency. A
+Contracts store the entered value, client email and either USD or NGN currency. A
 payment schedule can contain up to twelve named milestones; amounts must add
 up to the contract value and the final milestone is identified. Finance admins
 record payment dates and an optional reference by hand. An unpaid milestone
@@ -92,8 +92,11 @@ restricted by role but no individual approver is hard-coded. The migration and
 Auth setup are deployment steps and have not been applied to a remote Supabase
 project from this workspace.
 
-Invoice support requires applying
+Invoice and billing settings require applying
 [`20270101130000_contract_invoices.sql`](../supabase/migrations/20270101130000_contract_invoices.sql)
-to the target Supabase project. Invoice email delivery also requires the
+and [`20270101150000_billing_accounts.sql`](../supabase/migrations/20270101150000_billing_accounts.sql)
+to the target Supabase project. Finance admins can then save separate USD and
+NGN bank details; an invoice uses the details matching its contract currency.
+Invoice email delivery also requires the
 server-side `RESEND_API_KEY` and a verified sender configured through
 `LEAD_FROM_EMAIL` (or the project’s existing default sender).

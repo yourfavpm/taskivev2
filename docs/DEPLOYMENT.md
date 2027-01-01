@@ -114,3 +114,9 @@ mail is attempted, so a mail outage cannot erase it or produce a false save
 failure. Check provider credentials, verified sender status and provider logs
 if delivery is rejected; application code cannot override those provider rules.
 
+Apply `20270101130000_contract_invoices.sql` and
+`20270101150000_billing_accounts.sql` before using invoice generation or the
+admin billing settings page. Finance admins must save the USD and NGN account
+name, bank and account number before emailing invoices in those currencies;
+each invoice uses the details matching its contract currency.
+

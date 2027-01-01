@@ -3,6 +3,7 @@ import { Resend } from 'resend';
 import { getAdminContext } from '@/lib/admin/server';
 import { createInvoicePdf, type InvoicePdfData } from '@/lib/admin/invoice-pdf';
 import { contractInvoiceEmail } from '@/lib/emails';
+import { billingPaymentLines } from '@/lib/admin/billing';
 import { site } from '@/lib/site';
 
 export const runtime = 'nodejs';
@@ -25,6 +26,11 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   }
   if (!clientEmail) return NextResponse.json({ error: 'Add the client email to this contract before sending its invoice.' }, { status: 400 });
   if (data.status === 'paid' || data.status === 'void') return NextResponse.json({ error: 'This invoice is already paid or void.' }, { status: 409 });
+  const { data: billingAccount, error: billingError } = await ctx.db.from('billing_accounts').select('*').eq('currency', data.currency).maybeSingle();
+  if (billingError || !billingAccount?.account_name || !billingAccount?.bank_name || !billingAccount?.account_number) {
+    return NextResponse.json({ error: `Save complete ${data.currency} bank details in Admin → Billing settings before emailing this invoice.` }, { status: 409 });
+  }
+  const paymentDetails = billingPaymentLines(billingAccount);
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return NextResponse.json({ error: 'Invoice email is not configured. Set RESEND_API_KEY on the server.' }, { status: 503 });
 
@@ -33,7 +39,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
     clientName: contract.client_name, clientEmail, companyName: contract.client_name,
     contractTitle: contract.title, milestoneName: milestone.name,
     description: milestone.description || contract.notes || 'Milestone delivery under the agreed contract.',
-    currency: data.currency, amount: Number(data.amount), contractValue: Number(contract.contract_value),
+    currency: data.currency, amount: Number(data.amount), contractValue: Number(contract.contract_value), paymentDetails,
   };
   let formattedAmount: string;
   try { formattedAmount = new Intl.NumberFormat('en', { style: 'currency', currency: data.currency }).format(Number(data.amount)); }
@@ -46,7 +52,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
       to: [clientEmail],
       replyTo: process.env.LEAD_NOTIFICATION_EMAIL || site.email,
       subject: `Invoice ${data.invoice_number} · ${contract.title}`,
-      html: contractInvoiceEmail({ clientName: contract.client_name, invoiceNumber: data.invoice_number, contractTitle: contract.title, milestoneName: milestone.name, currency: data.currency, amount: formattedAmount, dueDate: data.due_date }),
+      html: contractInvoiceEmail({ clientName: contract.client_name, invoiceNumber: data.invoice_number, contractTitle: contract.title, milestoneName: milestone.name, currency: data.currency, amount: formattedAmount, dueDate: data.due_date, paymentDetails }),
       attachments: [{ filename: `${data.invoice_number}.pdf`, content: createInvoicePdf(pdf).toString('base64') }],
     });
     if (sendError) throw sendError;

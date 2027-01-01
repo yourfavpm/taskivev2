@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getAdminContext } from '@/lib/admin/server';
 import { createInvoicePdf, type InvoicePdfData } from '@/lib/admin/invoice-pdf';
+import { billingPaymentLines } from '@/lib/admin/billing';
 
 export const runtime = 'nodejs';
 
@@ -13,6 +14,7 @@ async function loadInvoice(ctx: Awaited<ReturnType<typeof getAdminContext>>, id:
   const contract = Array.isArray(data.contracts) ? data.contracts[0] : data.contracts;
   const milestone = Array.isArray(data.contract_milestones) ? data.contract_milestones[0] : data.contract_milestones;
   if (!contract || !milestone) return null;
+  const { data: account } = await ctx.db.from('billing_accounts').select('*').eq('currency', data.currency).maybeSingle();
   let clientEmail = contract.client_email;
   if (!clientEmail && contract.enquiry_id) {
     const { data: enquiry } = await ctx.db.from('enquiries').select('email').eq('id', contract.enquiry_id).maybeSingle();
@@ -31,6 +33,7 @@ async function loadInvoice(ctx: Awaited<ReturnType<typeof getAdminContext>>, id:
     currency: data.currency,
     amount: Number(data.amount),
     contractValue: Number(contract.contract_value),
+    paymentDetails: billingPaymentLines(account),
   };
   return { data, contract, milestone, pdf };
 }

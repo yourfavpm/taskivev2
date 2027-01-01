@@ -13,6 +13,7 @@ export type InvoicePdfData = {
   currency: string;
   amount: number;
   contractValue: number;
+  paymentDetails?: string[];
 };
 
 const ink = '0.039 0.043 0.051';
@@ -82,9 +83,11 @@ export function createInvoicePdf(data: InvoicePdfData): Buffer {
   page += text('AMOUNT DUE', 340, 278, 9, ink, 'F2');
   page += text(money(data.amount, data.currency), 422, 274, 18, ink, 'F2');
   page += `${ink} rg 44 220 507 1 re f\n`;
-  page += text('Payment', 44, 194, 10, ink, 'F2');
-  page += text('Please use the payment instructions agreed in your contract.', 44, 176, 9, gray);
-  page += text('Questions about this invoice? Reply to the email that came with it.', 44, 160, 9, gray);
+  page += text('Payment details', 44, 194, 10, ink, 'F2');
+  let paymentY = 176;
+  for (const detail of (data.paymentDetails?.length ? data.paymentDetails : ['Please contact Taskive for payment details.'])) {
+    for (const line of wrap(detail, 94)) { page += text(line, 44, paymentY, 7, gray); paymentY -= 10; }
+  }
   page += `${lime} rg 44 76 507 3 re f\n`;
   page += text('Thank you for working with Taskive.', 44, 54, 10, ink, 'F2');
   page += text(`${site.url}  |  ${site.email}`, 44, 38, 8, gray);
